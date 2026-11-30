@@ -43,11 +43,11 @@ export function ArabicRecorder({recorder, actions, busy}: {recorder: ArabicRecor
     idle: 'اضغط على الميكروفون واقرأ الجملة بصوت واضح.', starting: 'جارٍ طلب الإذن باستخدام الميكروفون…',
     recording: 'جارٍ التسجيل…', ready: 'تسجيلك جاهز للإرسال.', uploading: 'جارٍ إرسال التسجيل…',
     saved: 'تسجيلك محفوظ على هذا الجهاز وجاهز لإعادة الإرسال.', reconciling: 'نتحقق من استلام التسجيل قبل إعادة الإرسال…',
-    denied: 'لم يُسمح باستخدام الميكروفون. اسمح به من إعدادات المتصفح ثم حاول مجدداً.', unavailable: 'الميكروفون غير متاح. تحقق من توصيله وحاول مجدداً.',
+    denied: 'لم يُسمح باستخدام الميكروفون. اسمح به من إعدادات المتصفح ثم حاول مجدداً.', unavailable: 'تعذر بدء التسجيل. افتح الصفحة في متصفح يدعم التسجيل، وتحقق من الميكروفون ثم حاول مجدداً.',
   }[state];
-  return <section className={`ar-recorder ${state === 'recording' ? 'ar-recording' : ''}`} aria-label="تسجيل القراءة">
+  return <section aria-busy={inFlight} className={`ar-recorder ${state === 'recording' ? 'ar-recording' : ''}`} aria-label="تسجيل القراءة">
     <div className="ar-recorder-copy"><p role={state === 'denied' || state === 'unavailable' ? 'alert' : 'status'}>{text}</p>
-      <span className="ar-muted">الحد الأقصى: {arabicNumber(ARABIC_RECORDING_LIMITS.maxAssessmentSeconds)} ثانية</span>
+      <span className="ar-muted">الحد الأقصى: {arabicNumber(ARABIC_RECORDING_LIMITS.maxAssessmentSeconds / 60)} دقائق</span>
       {(state === 'recording' || state === 'ready') && <bdi className="ar-time" aria-label={`مدة التسجيل ${arabicTime(recorder.seconds)}`}>{arabicTime(recorder.seconds)}</bdi>}
     </div>
     <div className="ar-button-row">

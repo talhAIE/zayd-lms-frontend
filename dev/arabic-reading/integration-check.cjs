@@ -3,10 +3,12 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
 const base=process.env.ARABIC_INTEGRATION_QA_URL||'http://127.0.0.1:5196';assert(['127.0.0.1','localhost'].includes(new URL(base).hostname));
 const report={checks:0,scenarios:[],errors:[],forbidden:[]},check=(v,m)=>{assert(v,m);report.checks++;};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const scenarioFilter=process.argv.find(arg=>arg.startsWith('--scenario='))?.slice('--scenario='.length);
 const phase=process.argv.includes('--pilot')?9:process.argv.includes('--phase8')?8:process.argv.includes('--phase7')?7:6;
 (async()=>{
   const browser=await chromium.launch({channel:'chrome',headless:true});
   async function scenario(name,work,pilot=false){
+    if(scenarioFilter&&!name.includes(scenarioFilter))return;
     const viewport=phase>=8&&report.scenarios.length%2?{width:1280,height:800}:{width:390,height:844};
     const context=await browser.newContext({locale:'ar-SA',viewport});
     if(phase>=8)(report.viewportRuns??=[]).push({name,...viewport});
@@ -86,7 +88,7 @@ const phase=process.argv.includes('--pilot')?9:process.argv.includes('--phase8')
         Object.defineProperty(proto,'timeout',{get:timeout.get,set(value){if(this.__arabicUrl?.endsWith('/audio')){window.__timeouts.push(value);timeout.set.call(this,350);}else timeout.set.call(this,value);}});
       });
       await t.page.getByRole('button',{name:'إرسال التسجيل',exact:true}).click();await t.page.getByRole('button',{name:'إعادة إرسال التسجيل',exact:true}).waitFor();
-      check(await t.page.evaluate(()=>window.__timeouts.includes(180000)),'Upload config retains the 180-second transport timeout');
+      check(await t.page.evaluate(()=>window.__timeouts.includes(420000)),'Upload timeout accommodates two full-length speech passes');
       check(JSON.stringify((await t.pending())[0])===JSON.stringify(before),'Timeout never creates a fresh attempt ID or bytes');
       await t.page.getByRole('button',{name:'حذف التسجيل والمحاولة مجدداً',exact:true}).click();await t.page.getByRole('button',{name:'تسجيل قراءة الجملة',exact:true}).waitFor();
       await t.control({release:true});await sleep(100);check((await t.state()).sessions[0].revision===1,'Timed-out work cannot grade after discard');
@@ -114,10 +116,10 @@ const phase=process.argv.includes('--pilot')?9:process.argv.includes('--phase8')
     });
     await scenario('browser playback rejection can retry without losing the owned session',async t=>{
       await t.open();await t.page.evaluate(()=>{window.__originalPlay=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=()=>Promise.reject(new DOMException('synthetic autoplay','NotAllowedError'));});
-      await t.page.getByRole('button',{name:'تشغيل الاستماع إلى النص',exact:true}).click();await t.page.getByText('تعذر تشغيل الصوت. حاول مجدداً.',{exact:true}).waitFor();
+      await t.page.getByRole('button',{name:'تشغيل الاستماع إلى النص',exact:true}).click();await t.page.getByText('تعذر تشغيل الصوت. يرجى المحاولة مجدداً.',{exact:true}).waitFor();
       check(await t.page.locator('.ar-passage').isVisible(),'Native play failure does not become an authorization failure');
-      check(await t.page.evaluate(()=>window.__urls.size)===0,'Failed playback blob revoked');await t.page.evaluate(()=>{HTMLMediaElement.prototype.play=window.__originalPlay;});
-      await t.page.getByRole('button',{name:'إعادة تحميل الاستماع إلى النص',exact:true}).click();await t.page.getByRole('button',{name:'التالي: القراءة بصوت عالٍ'}).click();await t.page.getByRole('button',{name:'تسجيل قراءة الجملة',exact:true}).waitFor();
+      check(await t.page.evaluate(()=>window.__urls.size)===1,'Blocked autoplay retains one owned blob for a direct tap');const mediaBefore=(await t.state()).mediaCalls;await t.page.evaluate(()=>{HTMLMediaElement.prototype.play=window.__originalPlay;});
+      await t.page.getByRole('button',{name:'تشغيل الاستماع إلى النص',exact:true}).click();check((await t.state()).mediaCalls===mediaBefore,'Direct playback retry does not refetch and lose user activation');await t.page.getByRole('button',{name:'التالي: القراءة بصوت عالٍ'}).click();await t.page.getByRole('button',{name:'تسجيل قراءة الجملة',exact:true}).waitFor();
       check(await t.page.evaluate(()=>window.__urls.size)===0,'Phase transition revokes narration URL');
     });
     await scenario('two tabs share one exact pending attempt without duplicate grading',async t=>{
@@ -150,9 +152,10 @@ const phase=process.argv.includes('--pilot')?9:process.argv.includes('--phase8')
       await t.page.evaluate(()=>{window.__micMode='deferred';});await t.page.getByRole('button',{name:'تسجيل قراءة الجملة'}).click();await t.page.getByRole('button',{name:'إلغاء طلب الميكروفون'}).click();
       await t.page.evaluate(()=>window.__releaseMic());await sleep(50);check(await t.page.evaluate(()=>window.__tracksStopped)===1,'Late permission stream stopped');check((await t.state()).evaluations===0,'No mic failure upload');
     });
-    await scenario('30-second client limit auto-stops and releases the synthetic microphone',async t=>{
+    await scenario('three-minute client limit auto-stops and releases the synthetic microphone',async t=>{
       await t.open();await t.listen();await t.page.evaluate(()=>{window.__clock=0;performance.now=()=>window.__clock;});await t.page.getByRole('button',{name:'تسجيل قراءة الجملة'}).click();await t.page.getByRole('button',{name:'إيقاف التسجيل',exact:true}).waitFor();
-      await t.page.evaluate(()=>{window.__clock=30010;});await t.page.getByRole('button',{name:'إرسال التسجيل',exact:true}).waitFor();
+      await t.page.evaluate(()=>{window.__clock=30010;});await sleep(150);check(await t.page.getByRole('button',{name:'إيقاف التسجيل',exact:true}).isVisible(),'Recording continues after thirty seconds');
+      await t.page.evaluate(()=>{window.__clock=180010;});await t.page.getByRole('button',{name:'إرسال التسجيل',exact:true}).waitFor();
       check(await t.page.evaluate(()=>window.__tracksStopped)===1,'Client timer released microphone tracks');check((await t.state()).evaluations===0,'Auto-stop persists only, no automatic grade');
     });
     await scenario('corrupted local bytes are never uploaded and can be safely discarded',async t=>{
@@ -231,7 +234,10 @@ const phase=process.argv.includes('--pilot')?9:process.argv.includes('--phase8')
     if(phase===9)for(const [activity,total]of [[0,10],[1,6],[2,9]])await scenario('tester pilot passage '+(activity+1)+' reading, quiz, completion and retake',async t=>{
       await t.quiz(activity);
       for(let i=0;i<total;i++){
+        const numeral=String(i+1).replace(/[0-9]/g,n=>'٠١٢٣٤٥٦٧٨٩'[Number(n)]);
+        await t.page.locator('.ar-quiz .ar-badge').filter({hasText:new RegExp('^السؤال '+numeral+' من ')}).waitFor();
         await t.page.getByRole('radio').first().check();await t.page.getByRole('button',{name:'تحقّق من الإجابة'}).click();
+        await t.page.waitForFunction(()=>document.querySelector('.ar-view')?.getAttribute('aria-busy')==='false');
         if(activity===0&&i===5){await t.page.getByRole('status').filter({hasText:'هذا السؤال للمراجعة فقط ولا يُحتسب في النتيجة.'}).waitFor();check(await t.page.locator('.ar-option-correct,.ar-option-wrong').count()===0,'Q6 has no false verdict styling');}
         else await t.page.getByText('إجابة صحيحة. يمكنك المتابعة.',{exact:true}).waitFor();
         if(i<total-1)await t.page.getByRole('button',{name:'السؤال التالي'}).click();
@@ -242,6 +248,46 @@ const phase=process.argv.includes('--pilot')?9:process.argv.includes('--phase8')
       await t.page.getByRole('button',{name:'إعادة النشاط',exact:true}).click();await t.page.getByRole('button',{name:'بدء محاولة جديدة'}).click();await t.page.getByRole('button',{name:'تشغيل الاستماع إلى النص',exact:true}).waitFor();
       check((await t.state()).sessions.length===2,'Pilot retake preserves original run');
     },true);
+    await scenario('mobile MP4 native defaults records and sends through real Arabic HTTP',async t=>{
+      await t.open();await t.listen();
+      await t.page.evaluate(()=>{
+        window.MediaRecorder=class {
+          static isTypeSupported(type){return type.startsWith('audio/mp4');}
+          state='inactive';mimeType='audio/mp4;codecs=mp4a.40.2';
+          constructor(_stream,options){if(options)throw new DOMException('Native defaults only','NotSupportedError');}
+          start(){this.state='recording';}
+          stop(){this.state='inactive';queueMicrotask(()=>{const bytes=new Uint8Array(512);bytes.set([0,0,0,24,102,116,121,112,105,115,111,109]);this.ondataavailable?.({data:new Blob([bytes],{type:this.mimeType})});this.onstop?.();});}
+        };
+      });
+      await t.capture();check((await t.pending())[0].size===512,'MP4 blob saved before dispatch');
+      const upload=t.page.waitForRequest(r=>r.url().endsWith('/audio')&&r.method()==='POST');
+      await t.send();const sent=await upload;
+      check(sent.headers()['content-type'].startsWith('multipart/form-data; boundary='),'Browser supplies multipart boundary');
+      check(sent.postDataBuffer().includes(Buffer.from('reading.mp4')),'Actual MP4 container uploaded as MP4');
+      check((await t.state()).evaluations===1,'Mobile recording assessed exactly once');check((await t.pending()).length===0,'Confirmed mobile recording cleared');
+    });
+    await scenario('mobile permission backgrounding does not cancel the microphone request',async t=>{
+      await t.open();await t.listen();await t.page.evaluate(()=>window.__micMode='deferred');
+      await t.page.getByRole('button',{name:'تسجيل قراءة الجملة',exact:true}).click();
+      await t.page.evaluate(()=>{
+        Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});document.dispatchEvent(new Event('visibilitychange'));
+        Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'});window.__releaseMic();
+      });
+      await t.page.getByRole('button',{name:'إيقاف التسجيل',exact:true}).waitFor();
+      check(await t.page.evaluate(()=>window.__micCalls)===1,'Same permission request survives mobile dialog');
+      await t.page.getByRole('button',{name:'إيقاف التسجيل',exact:true}).click();await t.page.getByRole('button',{name:'إرسال التسجيل',exact:true}).waitFor();await t.send();
+      check((await t.state()).evaluations===1,'Recording after permission dialog can be sent');
+    });
+    await scenario('proxy service failure preserves recording and retry request identity',async t=>{
+      await t.open();await t.listen();await t.capture();const original=(await t.pending())[0];
+      await t.page.route('**/sessions/*/audio',route=>route.fulfill({status:503,contentType:'text/html',body:'Synthetic gateway unavailable'}));
+      await t.send();await t.page.getByRole('button',{name:'إعادة إرسال التسجيل',exact:true}).waitFor();
+      check((await t.pending())[0].requestId===original.requestId,'Gateway failure preserves original recording UUID');
+      check(await t.page.getByText('اقرأ الجملة التالية',{exact:true}).isVisible(),'Gateway error keeps reading screen open');
+      await t.page.unroute('**/sessions/*/audio');await t.page.getByRole('button',{name:'إعادة إرسال التسجيل',exact:true}).click();
+      await t.page.waitForFunction(()=>Array.from(document.querySelectorAll('.ar-sentence')).some(n=>n.textContent==='بلغت النسبة ١٢٪.'));
+      check((await t.state()).evaluations===1,'Explicit retry grades once after gateway recovery');
+    });
     check(report.errors.length===0,'No browser exceptions');check(report.forbidden.length===0,'No normal LMS endpoints/heartbeat/socket');
     await fs.mkdir(path.join(__dirname,'test-results'),{recursive:true});await fs.writeFile(path.join(__dirname,`test-results/phase${phase}-integration.json`),JSON.stringify(report,null,2)+'\n');
     console.log(JSON.stringify({passed:true,checks:report.checks,scenarios:report.scenarios.length}));

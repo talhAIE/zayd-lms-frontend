@@ -166,3 +166,36 @@
 @media (prefers-reduced-motion: reduce) {
   .arabic-reading *, .arabic-reading *::before, .arabic-reading *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Match the normal Reading workspace: compact step rail, passage card,
+   scrollable chat bubbles and a separate microphone/send composer. */
+.arabic-reading .ar-workspace { grid-template-columns: 180px minmax(0,1fr); gap: 20px; }
+.arabic-reading .ar-practice { background: #f8f9fa; border: 1px solid var(--ar-line); border-radius: 16px; padding: 20px 24px; min-width: 0; }
+.arabic-reading .ar-practice > .ar-notice { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 12px 16px; color: #1e40af; font-size: 13px; }
+.arabic-reading .ar-practice > .ar-notice h2 { font-size: 14px; }
+.arabic-reading .ar-history { max-height: min(38dvh, 360px); overflow-y: auto; overscroll-behavior: contain; padding: 4px; margin-block: 16px; scrollbar-gutter: stable; }
+.arabic-reading .ar-message { max-width: 85%; font-size: 14px; line-height: 1.9; border-start-start-radius: 4px; box-shadow: 0 1px 3px #00000008; }
+.arabic-reading .ar-message-learner { border-start-start-radius: 14px; border-end-end-radius: 4px; }
+.arabic-reading .ar-message-actions { gap: 8px; }
+.arabic-reading .ar-message-actions .ar-secondary { border: 0; padding-inline: 8px; font-size: 12px; }
+.arabic-reading .ar-message-actions .ar-text-button { font-size: 12px; }
+.arabic-reading .ar-current-sentence { list-style: none; flex-shrink: 0; border-start-start-radius: 4px; box-shadow: 0 1px 3px #00000008; }
+.arabic-reading .ar-current-sentence h3 { font-size: 14px; }
+.arabic-reading .ar-current-sentence .ar-sentence { font-size: 18px; line-height: 2; }
+.arabic-reading .ar-recorder { position: relative; z-index: 1; box-shadow: 0 2px 12px #0f145012; padding-bottom: max(16px,env(safe-area-inset-bottom)); }
+.arabic-reading .ar-recorder-copy { border: 1px solid var(--ar-line); border-radius: 10px; padding: 10px 14px; }
+.arabic-reading .ar-recorder-copy .ar-muted { font-size: 12px; }
+.arabic-reading .ar-recording .ar-recorder-copy { color: #c2410c; border-color: #fdba74; background: #fff7ed; }
+.arabic-reading .ar-feedback-status { display: block; margin-block: 4px; font-size: 12px; font-weight: 600; }
+.arabic-reading .ar-feedback-correct { color: #166534; }
+.arabic-reading .ar-feedback-retry { color: #92400e; }
+.arabic-reading .ar-feedback-incorrect { color: #b91c1c; }
+@media (max-width: 759px) {
+  .arabic-reading .ar-workspace { grid-template-columns: minmax(0,1fr); }
+  .arabic-reading .ar-practice { padding: 12px; }
+  .arabic-reading .ar-message { max-width: 95%; }
+  .arabic-reading .ar-recorder { bottom: 0; gap: 10px; padding: 12px; padding-bottom: max(12px,env(safe-area-inset-bottom)); }
+  .arabic-reading .ar-recorder-copy { flex-basis: 100%; }
+  .arabic-reading .ar-recorder .ar-button-row { width: 100%; justify-content: flex-end; }
+  .arabic-reading .ar-recorder .ar-primary, .arabic-reading .ar-recorder .ar-secondary { flex: 1; }
+}

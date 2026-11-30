@@ -1,8 +1,8 @@
 /** Learner-safe Arabic Reading v1 contract. No authoring records or answer keys. */
 export const ARABIC_READING_API = '/api/v1/arabic-reading' as const;
 export const ARABIC_READING_ENTRY = '/student/arabic-reading' as const;
-/** Arabic pilot rejects decoded recordings over 30 seconds; transport cap remains 8 MiB / 180 seconds. */
-export const ARABIC_RECORDING_LIMITS = {maxBytes: 8 * 1024 * 1024, transportMaxSeconds: 180, maxAssessmentSeconds: 30} as const;
+/** Arabic recordings share the normal Reading limit: 8 MiB / 180 seconds. */
+export const ARABIC_RECORDING_LIMITS = {maxBytes: 8 * 1024 * 1024, transportMaxSeconds: 180, maxAssessmentSeconds: 180} as const;
 /** POST /sessions/:sessionId/media with ArabicMediaRequest returns private audio/mpeg bytes.
  * Fetch with bearer auth, then use a client-owned blob URL. No token/signed URL in routes.
  */

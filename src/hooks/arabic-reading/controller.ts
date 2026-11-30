@@ -64,7 +64,13 @@ export class ArabicReadingController {
     void this.load();
   }
   private offline=()=>{this.media?.pause();this.patch({notice:'AR_OFFLINE',playback:{...this.state.playback,state:this.media?'paused':'idle'}});};
-  private visibility=()=>{if(document.visibilityState==='hidden'){this.media?.pause();if(this.state.recorder.state==='recording')this.device.stop();if(this.state.recorder.state==='starting')this.device.cancel();}};
+  private visibility=()=>{
+    if(document.visibilityState!=='hidden')return;
+    this.media?.pause();
+    if(this.state.recorder.state==='recording')this.device.stop();
+    // Permission dialogs can background a mobile page. Let the pending request
+    // resolve; explicit cancel, account changes and disposal still release it.
+  };
   load=()=>this.job(async()=>{
     if(!this.activityId){const data=await this.request(s=>this.api.discovery(s));this.patch({screen:{kind:'chooser',activities:data.activities}});return;}
     const result=await this.request(s=>this.api.overview(this.activityId!,s));
@@ -106,6 +112,16 @@ export class ArabicReadingController {
     if(JSON.stringify(this.state.playback.target)===JSON.stringify(target)&&this.media&&this.state.playback.state==='playing'){
       this.media.pause();this.patch({playback:{...this.state.playback,state:'paused'}});return;
     }
+    if(same&&this.media&&this.state.playback.state==='paused'){
+      // Reuse the authorized audio element on the tap itself. A mobile browser
+      // may block the initial play after an async download; refetching on every
+      // retry would lose user activation again and make playback impossible.
+      const audio=this.media,epoch=this.mediaEpoch;
+      if(audio.ended)audio.currentTime=0;
+      try{await audio.play();if(this.current()&&epoch===this.mediaEpoch)this.patch({notice:null,playback:{...this.state.playback,state:'playing'}});}
+      catch{if(this.current()&&epoch===this.mediaEpoch)this.patch({notice:'AR_MEDIA_UNAVAILABLE'});}
+      return;
+    }
     this.stopAudio();const epoch=this.mediaEpoch;this.patch({playback:{...this.state.playback,target,state:'loading'}});
     try{
       const blob=await this.request(s=>this.api.media(row.id,target,s));if(epoch!==this.mediaEpoch||!this.current())return;
@@ -116,17 +132,21 @@ export class ArabicReadingController {
       audio.onended=()=>{if(!valid())return;this.patch({playback:{...this.state.playback,state:'paused',passageEnded:this.state.playback.passageEnded||target.kind==='passage'}});};
       audio.onerror=()=>{if(valid()){this.stopAudio();this.patch({playback:{...this.state.playback,target,state:'unavailable'},notice:'AR_MEDIA_UNAVAILABLE'});}};
       audio.src=url;await audio.play();if(valid())this.patch({playback:{...this.state.playback,target,state:'playing'}});else audio.pause();
-    }catch(error){if(epoch!==this.mediaEpoch||!this.current())return;this.stopAudio();const e=error instanceof ArabicClientError?error:new ArabicClientError('AR_MEDIA_UNAVAILABLE');
+    }catch(error){if(epoch!==this.mediaEpoch||!this.current())return;
+      if((error as {name?:string})?.name==='NotAllowedError'&&this.media){this.patch({playback:{...this.state.playback,state:'paused'},notice:'AR_MEDIA_UNAVAILABLE'});return;}
+      this.stopAudio();const e=error instanceof ArabicClientError?error:new ArabicClientError('AR_MEDIA_UNAVAILABLE');
       if(this.fatal(e.code))this.error(e);else this.patch({playback:{...this.state.playback,target,state:'unavailable'},notice:'AR_MEDIA_UNAVAILABLE'});}
   };
   seek=(position:number)=>{if(this.media&&this.current()&&Number.isFinite(position))this.media.currentTime=Math.max(0,Math.min(position,this.media.duration||0));};
-  record=()=>this.job(async()=>{
-    if(!this.session||this.session.phase!=='reading')return;
-    this.pending=await this.store.load(this.owner.key,this.activityId!);if(this.pending){this.patch({recorder:{state:'saved',seconds:0}});throw new ArabicClientError('AR_PENDING_RECORDING');}
-    const previous=this.session,latest=await this.request(s=>this.api.session(previous.id,s));this.adopt(latest);
-    if(latest.phase!=='reading'||latest.revision!==previous.revision)throw new ArabicClientError('AR_SESSION_CHANGED');
-    this.stopAudio();this.recordTarget=latest;void this.device.start();
-  });
+  record=()=>{
+    if(!this.current()||this.state.busy||!this.session||this.session.phase!=='reading'||
+      !['idle','denied','unavailable'].includes(this.state.recorder.state))return;
+    if(this.pending){this.patch({recorder:{state:'saved',seconds:0},notice:'AR_PENDING_RECORDING'});return;}
+    // Request permission directly in the tap handler. Awaiting HTTP/IndexedDB here
+    // loses user activation on mobile. Capture/upload still bind to this exact
+    // revision and the server rechecks ownership, phase and pending receipts.
+    this.stopAudio();this.recordTarget=this.session;this.patch({notice:null});void this.device.start();
+  };
   stop=()=>this.device.stop();cancel=()=>{this.recordTarget=null;this.device.cancel();};
   private async capture(blob:Blob,format:ArabicPending['format'],seconds:number){
     if(!this.current())return;const target=this.recordTarget;this.recordTarget=null;
