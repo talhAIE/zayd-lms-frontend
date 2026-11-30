@@ -5,35 +5,44 @@ import {
   stepService,
   sameStepOwner,
   stepOwnerKey,
+  stepErrorCode,
   type StepOwner,
 } from "@/services/stepService";
 import type { StepCourseSummary } from "@/types/step.contract";
 import { useStepOwner } from "./StepSession";
 import { stepLink } from "./StepShell";
+import { useAppSelector } from "@/redux/hooks";
+import { stepEnrollmentPreviewEligible } from "./enrollmentPreview";
+import { StepEnrollmentCard } from "./StepEnrollmentCard";
 
-export type StepDiscoveryState = "loading" | "hidden" | "available" | "error";
+export type StepDiscoveryState = "loading" | "hidden" | "available" | "locked" | "error";
 export function StepCourseCard({
   onStatusChange,
 }: {
   onStatusChange?: (status: StepDiscoveryState) => void;
 }) {
   const owner = useStepOwner();
+  const user = useAppSelector(state => state.auth.user);
+  const previewEligible = stepEnrollmentPreviewEligible(user);
   useEffect(() => {
     if (!owner) onStatusChange?.("hidden");
   }, [owner, onStatusChange]);
   return owner ? (
     <Card
-      key={stepOwnerKey(owner)}
+      key={`${stepOwnerKey(owner)}:${previewEligible}`}
       owner={owner}
+      previewEligible={previewEligible}
       onStatusChange={onStatusChange}
     />
   ) : null;
 }
 function Card({
   owner,
+  previewEligible,
   onStatusChange,
 }: {
   owner: StepOwner;
+  previewEligible: boolean;
   onStatusChange?: (status: StepDiscoveryState) => void;
 }) {
   const [course, setCourse] = useState<StepCourseSummary>();
@@ -49,13 +58,20 @@ function Card({
       .then((value) => {
         if (!sameStepOwner(owner, controller.signal)) return;
         const course = value.courses[0];
-        const next = course ? "available" : "hidden";
+        const next = course ? "available" : previewEligible ? "locked" : "hidden";
         setCourse(course);
         setState(next);
         onStatusChange?.(next);
       })
-      .catch(() => {
+      .catch((error: unknown) => {
         if (sameStepOwner(owner, controller.signal)) {
+          // STEP learning storage is currently ROW-only. The enrollment notice
+          // is still visible to eligible Saudi-region students without granting access.
+          if (previewEligible && owner.region === "SAUDI" && stepErrorCode(error) === "STEP_UNAVAILABLE") {
+            setState("locked");
+            onStatusChange?.("locked");
+            return;
+          }
           setState("error");
           onStatusChange?.("error");
         }
@@ -64,9 +80,10 @@ function Card({
       controller.abort();
       onStatusChange?.("hidden");
     };
-  }, [owner, retry, onStatusChange]);
+  }, [owner, previewEligible, retry, onStatusChange]);
   // The courses page owns the shared discovery loading message.
   if (state === "loading") return null;
+  if (state === "locked") return <StepEnrollmentCard />;
   if (state === "error")
     return (
       <div
