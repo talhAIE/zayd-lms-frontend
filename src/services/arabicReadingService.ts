@@ -50,7 +50,7 @@ export class ArabicReadingApi {
   private async request(method:'GET'|'POST',path:string,data:unknown,signal:AbortSignal,binary=false) {
     if(!this.current())throw new ArabicClientError('AR_UNAUTHORIZED');
     try {
-      const config:AxiosRequestConfig & {scienceSession:()=>boolean}={method,url:prefix+path,data,signal,timeout:binary?60000:data instanceof FormData?180000:30000,
+      const config:AxiosRequestConfig & {scienceSession:()=>boolean}={method,url:prefix+path,data,signal,timeout:binary?60000:data instanceof FormData?420000:30000,
         responseType:binary?'blob':'json',headers:data instanceof FormData?{'Content-Type':undefined}:undefined,scienceSession:this.current};
       const response=await this.client.request(config);
       if(!this.current())throw new ArabicClientError('AR_UNAUTHORIZED');
@@ -66,7 +66,13 @@ export class ArabicReadingApi {
       const e=error as {response?:{data?:unknown;status?:number}};let body=e.response?.data;
       if(body instanceof Blob && body.size<16384){try{body=JSON.parse(await body.text());}catch{/* Localized fallback only. */}}
       if(!this.current()||e.response?.status===401)throw new ArabicClientError('AR_UNAUTHORIZED');
-      if(e.response)throw new ArabicClientError(this.code(body));
+      if(e.response){
+        // A proxy 5xx/HTML response is a recoverable service failure. Preserve
+        // the pending attempt instead of treating it as a region/access denial.
+        const known=(body as {error?:{code?:unknown}})?.error?.code;
+        if((e.response.status??0)>=500&&typeof known!=='string'&&path.includes('/audio'))throw new ArabicClientError('AR_SPEECH_UNAVAILABLE');
+        throw new ArabicClientError(this.code(body));
+      }
       throw new ArabicClientError('AR_OFFLINE');
     }
   }

@@ -62,6 +62,18 @@ function ArabicQuiz({session, actions, busy}: {session: Extract<ArabicSessionVie
 }
 function ArabicPlayer({session, actions, playback, recorder, busy}: {session: ArabicSessionView; actions: ArabicReadingActions; playback: ArabicPlayback; recorder: ArabicRecorderView; busy?: boolean}) {
   const [feedback, setFeedback] = useState<ArabicReadingFeedback | null>(null), [retake, setRetake] = useState(false);
+  const history = useRef<HTMLOListElement>(null);
+  const sentence = useRef<HTMLLIElement>(null);
+  const lastMessageId = session.messages.at(-1)?.id;
+  useEffect(() => {const node=history.current;if(node)node.scrollTop=node.scrollHeight;}, [lastMessageId]);
+  const currentChunkId = session.phase === 'reading' ? session.currentChunk.id : null;
+  useEffect(() => {
+    if (!currentChunkId) return;
+    // Bring the current prompt and the following recorder into the mobile
+    // viewport after parent heading focus, without covering either with a bar.
+    const frame = requestAnimationFrame(() => sentence.current?.scrollIntoView({block:'center'}));
+    return () => cancelAnimationFrame(frame);
+  }, [currentChunkId]);
   return <div className="ar-workspace">
     <ArabicSteps phase={session.phase} />
     <div className="ar-player-content">
@@ -78,15 +90,16 @@ function ArabicPlayer({session, actions, playback, recorder, busy}: {session: Ar
         {session.phase === 'reading' && <>
           <section className="ar-practice" aria-label="تدريب القراءة">
             <div className="ar-notice"><h2>تدرّب على القراءة</h2><p>استمع إلى الجملة، ثم اقرأ جميع كلماتها وأعدادها بصوت واضح باستخدام الميكروفون.</p></div>
-            <ol className="ar-history" aria-label="محادثة القراءة">{session.messages.map(message => <li key={message.id} className={`ar-message ar-message-${message.sender}`}>
-              <span className="ar-message-label">{message.sender === 'learner' ? 'قراءتك' : 'معلّم القراءة'}</span><p dir="auto"><ArabicSourceText text={message.text} /></p>
+            <ol ref={history} className="ar-history" aria-label="محادثة القراءة" tabIndex={0}>{session.messages.map(message => <li key={message.id} className={`ar-message ar-message-${message.sender}`}>
+              <span className="ar-message-label">{message.sender === 'learner' ? 'قراءتك' : 'معلّم القراءة'}</span>
+              {message.feedback && <span className={`ar-feedback-status ar-feedback-${message.feedback.status}`}>{message.feedback.status === 'correct' ? 'قراءة صحيحة' : message.feedback.status === 'retry' ? 'حاول مرة أخرى' : 'تحتاج إلى مراجعة'}</span>}<p dir="auto"><ArabicSourceText text={message.text} /></p>
               {message.sender === 'coach' && <div className="ar-message-actions"><ArabicAudioControl target={{kind:'message',messageId:message.id}} playback={playback} actions={actions} label="الاستماع إلى الملاحظات" busy={busy || recorder.state === 'recording' || recorder.state === 'starting'} />
                 {message.feedback && <button type="button" className="ar-text-button" onClick={() => setFeedback(message.feedback)}><MessageCircle aria-hidden="true" /> عرض الملاحظات</button>}</div>}
-            </li>)}</ol>
-            <div className="ar-current-sentence"><div className="ar-section-heading"><h3>اقرأ الجملة التالية</h3><span className="ar-badge">{arabicNumber(session.acceptedCount + session.failedCount + 1)} من {arabicNumber(session.totalChunks)}</span></div>
+            </li>)}
+            <li ref={sentence} className="ar-current-sentence"><div className="ar-section-heading"><h3>اقرأ الجملة التالية</h3><span className="ar-badge">{arabicNumber(session.acceptedCount + session.failedCount + 1)} من {arabicNumber(session.totalChunks)}</span></div>
               <p className="ar-sentence" dir="rtl"><ArabicSourceText text={session.currentChunk.text} /></p>
               <ArabicAudioControl target={{kind:'chunk',chunkId:session.currentChunk.id}} playback={playback} actions={actions} label="الاستماع إلى الجملة" busy={busy || recorder.state === 'recording' || recorder.state === 'starting'} />
-            </div>
+            </li></ol>
           </section>
           <ArabicRecorder recorder={recorder} actions={actions} busy={busy} />
         </>}

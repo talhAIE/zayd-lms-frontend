@@ -45,7 +45,7 @@ export const ARABIC_ERROR_TEXT: Record<ArabicErrorCode, string> = {
   AR_REVISION_CONFLICT: 'تغيّرت الجلسة. حمّل المحفوظ قبل المتابعة.', AR_REQUEST_CONFLICT: 'تعذر إعادة الطلب بمحتوى مختلف.',
   AR_PHASE_CONFLICT: 'أكمل الخطوة الحالية أولاً.', AR_NO_SPEECH: 'لم يُرصد صوت واضح. سجّل الجملة مجدداً.',
   AR_UNCLEAR_SPEECH: 'اقرأ الجملة مجدداً بصوت واضح.', AR_RECORDING_TOO_LARGE: 'التسجيل أكبر من المسموح. سجّل مقطعاً أقصر.',
-  AR_RECORDING_TOO_LONG: 'المدة المسموحة للتسجيل هي ٣٠ ثانية. سجّل مقطعاً أقصر.',
+  AR_RECORDING_TOO_LONG: 'المدة المسموحة للتسجيل هي ٣ دقائق. سجّل مقطعاً أقصر.',
   AR_SPEECH_UNAVAILABLE: 'خدمة الصوت غير متاحة مؤقتاً. احتفظ بتسجيلك وحاول مجدداً.',
   AR_MEDIA_UNAVAILABLE: 'تعذر تشغيل الصوت. يرجى المحاولة مجدداً.', AR_RATE_LIMITED: 'انتظر قليلاً ثم حاول مجدداً.',
 };
