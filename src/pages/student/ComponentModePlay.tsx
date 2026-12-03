@@ -76,7 +76,8 @@ const RETRYABLE_COMPONENT_TYPES = new Set([
 const hasIncompletePracticeAttempt = (components: LearningComponent[]) =>
   components.some(
     (component) =>
-      component.attempt !== null && !component.attempt.completedAt,
+      (component.attempt !== null && !component.attempt.completedAt) ||
+      (component.content?.reviewMode === 'ai_grammar' && !component.isComplete),
   );
 
 export default function ComponentModePlay({ demo }: { demo?: GrammarDemo } = {}) {
