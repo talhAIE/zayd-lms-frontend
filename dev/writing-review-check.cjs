@@ -33,6 +33,7 @@ visit(source);
 assert.equal(declarations.length, 4);
 const events = [];
 const savedParagraphs = [];
+const reviewed = [];
 let releaseSave;
 const saveGate = new Promise(resolve => { releaseSave = resolve; });
 const noop = () => {};
@@ -45,7 +46,7 @@ const dependencies = {
   setLocalResponses: update => { localResponses = update(localResponses); }, setComponents: noop, setWritingReviewFeedback: noop, setIsSubmittingMode: noop,
   saveComponentAttempt: async (_, payload) => { savedParagraphs.push(payload.response.paragraph); events.push('save:start'); await saveGate; events.push('save:end'); return component; },
   compileWritingParagraph: async () => { events.push('compile'); return { paragraphComponent: component }; },
-  submitWriting: async () => { events.push('review'); return { id: 'review', status: 'reviewed', review: { rubricMetrics: [] } }; },
+  submitWriting: async (id, response, options) => { reviewed.push({id,response,key:options.idempotencyKey}); events.push('review'); return { id: 'review', status: 'reviewed', review: { rubricMetrics: [] } }; },
   refreshModeState: async () => {}, toast: { error: noop, success: noop, info: noop },
 };
 const handlers = new Function(...Object.keys(dependencies), compile(declarations.join('\n')) + '; return {handleComponentChange, handleWritingParagraphSubmit, handleWritingRetry};')(...Object.values(dependencies));
@@ -68,5 +69,18 @@ const handlers = new Function(...Object.keys(dependencies), compile(declarations
   handlers.handleWritingRetry(component.id);
   assert.equal(localResponses[component.id].paragraph, 'A newer saved paragraph.');
   assert.equal(dependencies.writingRequestKey.current, null);
+  const grammar = { ...component, id: 'grammar-question', content: { prompt: 'Write your own sentence.', reviewMode: 'ai_grammar', minimumCharacters: 1 }, attempt: { response: { text: 'My sentence.' } } };
+  const before = events.length;
+  await handlers.handleWritingParagraphSubmit(grammar, 'Final draft');
+  assert.deepEqual(events.slice(before), ['review']);
+  assert.deepEqual(reviewed[1].response, {text: 'Final draft'});
+  assert.notEqual(reviewed[0].key, reviewed[1].key);
+  const retryHtml = renderToStaticMarkup(React.createElement(Component, {component: grammar, reviewFeedback: {reviewStatus:'needs_review', retryable:true, comment:'Review unavailable.'}, onRetry() {}}));
+  assert.match(retryHtml, /Edit and Retry Review/);
+  assert.match(retryHtml, /Review Needs Attention/);
+  assert.doesNotMatch(retryHtml, /Great job|demonstrated clear understanding/);
+  const feedbackHtml = renderToStaticMarkup(React.createElement(Component, {component: grammar, reviewFeedback: {reviewStatus:'reviewed', comment:'Correct comma placement.', fieldResults:[{key:'grammar',label:'Grammar',score:90,feedback:'Clear sentence.'}],modelAnswer:'Private example after review.'}}));
+  assert.match(feedbackHtml, /Grammar: 90%/);
+  assert.match(feedbackHtml, /Private example after review/);
   console.log('PASS: failed review retry UI, preserved scores, ordered draft saves, blocked late saves, and duplicate submit guard');
 })().catch(error => { console.error(error); process.exitCode = 1; });

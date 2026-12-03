@@ -281,12 +281,12 @@ export default function ComponentModePlay({ demo }: { demo?: GrammarDemo } = {})
         }));
         setComponents(sorted);
 
-        const paragraphComponent = sorted.find(
+        const reviewComponents = sorted.filter(
           (component) =>
             component.componentType === 'open_input' &&
-            component.content?.presentation === 'compiled_paragraph',
+            (component.content?.presentation === 'compiled_paragraph' || component.content?.reviewMode === 'ai_grammar'),
         );
-        if (paragraphComponent) {
+        for (const paragraphComponent of reviewComponents) {
           const latestSubmission = await fetchLatestWritingSubmission(
             paragraphComponent.id,
           ).catch(() => null);
@@ -295,7 +295,9 @@ export default function ComponentModePlay({ demo }: { demo?: GrammarDemo } = {})
           // approved three-category version.
           if (
             latestSubmission &&
-            latestSubmission.contentVersion === paragraphComponent.contentVersion
+            latestSubmission.contentVersion === paragraphComponent.contentVersion &&
+            (paragraphComponent.content?.reviewMode !== 'ai_grammar' ||
+              JSON.stringify(latestSubmission.response) === JSON.stringify(paragraphComponent.attempt?.response))
           ) {
             const feedback = latestSubmission.review?.feedback;
             const comment =
@@ -507,24 +509,27 @@ export default function ComponentModePlay({ demo }: { demo?: GrammarDemo } = {})
   ) => {
     if (!modeId) throw new Error('Writing Mode is unavailable.');
     if (!paragraph.trim()) {
-      toast.error('Build your paragraph before requesting feedback.');
+      toast.error('Enter your response before requesting feedback.');
       throw new Error('Writing paragraph is empty.');
     }
 
     try {
       await Promise.all([...draftSaves.current.values()]);
-      const compilation = await compileWritingParagraph(modeId);
-      setComponents((currentComponents) =>
-        currentComponents.map((item) =>
-          item.id === compilation.paragraphComponent.id
-            ? compilation.paragraphComponent
-            : item,
-        ),
-      );
-      if (writingRequestKey.current?.paragraph !== paragraph) {
-        writingRequestKey.current = { paragraph, key: `writing-${crypto.randomUUID()}` };
+      if (component.content?.presentation === 'compiled_paragraph') {
+        const compilation = await compileWritingParagraph(modeId);
+        setComponents((currentComponents) =>
+          currentComponents.map((item) =>
+            item.id === compilation.paragraphComponent.id
+              ? compilation.paragraphComponent
+              : item,
+          ),
+        );
       }
-      const review = await submitWriting(component.id, { paragraph }, { idempotencyKey: writingRequestKey.current.key });
+      const requestIdentity = component.id + ':' + paragraph;
+      if (writingRequestKey.current?.paragraph !== requestIdentity) {
+        writingRequestKey.current = { paragraph: requestIdentity, key: `writing-${crypto.randomUUID()}` };
+      }
+      const review = await submitWriting(component.id, component.content?.reviewMode === 'ai_grammar' ? { text: paragraph } : { paragraph }, { idempotencyKey: writingRequestKey.current.key });
       const reviewFeedback = review.review?.feedback;
       const feedbackText =
         reviewFeedback && typeof reviewFeedback === 'object' &&
@@ -573,7 +578,7 @@ export default function ComponentModePlay({ demo }: { demo?: GrammarDemo } = {})
       if (demo && submitError.name === 'AbortError' && !demo.api.isOpen()) return;
       toast.error(
         submitError.response?.data?.message ||
-          'Unable to build and review your paragraph.',
+          'Unable to review your response.',
       );
       throw submitError;
     }
@@ -889,7 +894,7 @@ export default function ComponentModePlay({ demo }: { demo?: GrammarDemo } = {})
                 // rather than a generic text response. Checking its content
                 // contract also keeps an old direct URL safe if Redux reloads.
                 const isWritingParagraph =
-                  comp.content?.presentation === 'compiled_paragraph';
+                  (comp.content?.presentation === 'compiled_paragraph' || comp.content?.reviewMode === 'ai_grammar');
                 let defaultText = '';
                 if (comp.content?.presentation === 'compiled_paragraph') {
                   const tableComp = components.find(c => c.componentType === 'writing_table');
@@ -975,7 +980,7 @@ export default function ComponentModePlay({ demo }: { demo?: GrammarDemo } = {})
           })()}
 
           <div className="flex flex-col gap-3">
-            {currentComp && currentComp.componentType !== 'flashcards' && currentComp.content?.presentation !== 'compiled_paragraph' && (
+            {currentComp && currentComp.componentType !== 'flashcards' && currentComp.content?.presentation !== 'compiled_paragraph' && currentComp.content?.reviewMode !== 'ai_grammar' && (
               <ComponentAttemptFeedback
                 key={`feedback-${currentComp.id}`}
                 component={currentComp}
@@ -1067,14 +1072,14 @@ export default function ComponentModePlay({ demo }: { demo?: GrammarDemo } = {})
                     : localResponses[currentComp.id] ?? currentComp.attempt?.response;
                   const isWritingParagraph =
                     currentComp.componentType === 'open_input' &&
-                    currentComp.content?.presentation === 'compiled_paragraph';
+                    (currentComp.content?.presentation === 'compiled_paragraph' || currentComp.content?.reviewMode === 'ai_grammar');
                   if (isWritingParagraph) {
                     const paragraph =
                       typeof currentResponse?.paragraph === 'string'
                         ? currentResponse.paragraph
-                        : '';
+                        : typeof currentResponse?.text === 'string' ? currentResponse.text : '';
                     if (!paragraph.trim()) {
-                      toast.error('Build your paragraph before requesting feedback.');
+                      toast.error('Enter your response before requesting feedback.');
                       return;
                     }
                     setIsSubmittingMode(true);
