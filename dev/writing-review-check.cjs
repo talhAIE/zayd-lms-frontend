@@ -23,14 +23,14 @@ assert.match(saved, /Your writing changed/);
 assert.match(saved, /Edit and Retry Review/);
 
 const source = ts.createSourceFile('ComponentModePlay.tsx', fs.readFileSync(path.join(root, 'src/pages/student/ComponentModePlay.tsx'), 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-const wanted = new Set(['handleComponentChange', 'submitWritingParagraph', 'handleWritingParagraphSubmit', 'handleWritingRetry']);
+const wanted = new Set(['hasIncompletePracticeAttempt', 'handleComponentChange', 'submitWritingParagraph', 'handleWritingParagraphSubmit', 'handleWritingRetry']);
 const declarations = [];
 const visit = node => {
   if (ts.isVariableDeclaration(node) && wanted.has(node.name.getText(source))) declarations.push('const ' + node.getText(source) + ';');
   ts.forEachChild(node, visit);
 };
 visit(source);
-assert.equal(declarations.length, 4);
+assert.equal(declarations.length, 5);
 const events = [];
 const savedParagraphs = [];
 const reviewed = [];
@@ -49,7 +49,7 @@ const dependencies = {
   submitWriting: async (id, response, options) => { reviewed.push({id,response,key:options.idempotencyKey}); events.push('review'); return { id: 'review', status: 'reviewed', review: { rubricMetrics: [] } }; },
   refreshModeState: async () => {}, toast: { error: noop, success: noop, info: noop },
 };
-const handlers = new Function(...Object.keys(dependencies), compile(declarations.join('\n')) + '; return {handleComponentChange, handleWritingParagraphSubmit, handleWritingRetry};')(...Object.values(dependencies));
+const handlers = new Function(...Object.keys(dependencies), compile(declarations.join('\n')) + '; return {hasIncompletePracticeAttempt, handleComponentChange, handleWritingParagraphSubmit, handleWritingRetry};')(...Object.values(dependencies));
 (async () => {
   const draft = handlers.handleComponentChange(component.id, { paragraph: 'My paragraph.' });
   await new Promise(resolve => setImmediate(resolve));
@@ -69,6 +69,8 @@ const handlers = new Function(...Object.keys(dependencies), compile(declarations
   handlers.handleWritingRetry(component.id);
   assert.equal(localResponses[component.id].paragraph, 'A newer saved paragraph.');
   assert.equal(dependencies.writingRequestKey.current, null);
+  assert.equal(handlers.hasIncompletePracticeAttempt([{attempt:null, content:{reviewMode:'ai_grammar'}, isComplete:false}]),true);
+  assert.equal(handlers.hasIncompletePracticeAttempt([{attempt:{completedAt:'today'},content:{},isComplete:true}]),false);
   const grammar = { ...component, id: 'grammar-question', content: { prompt: 'Write your own sentence.', reviewMode: 'ai_grammar', minimumCharacters: 1 }, attempt: { response: { text: 'My sentence.' } } };
   const before = events.length;
   await handlers.handleWritingParagraphSubmit(grammar, 'Final draft');
