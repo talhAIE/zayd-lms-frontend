@@ -3,7 +3,7 @@ import fs from "node:fs";
 const png = process.env.STEP_CHART_PNG
   ? "data:image/png;base64," +
     fs.readFileSync(process.env.STEP_CHART_PNG).toString("base64")
-  : "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl6J6sAAAAASUVORK5CYII=";
+  : "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAEElEQVR4nGNgaPj/H4xhDABS0gn5PEa22gAAAABJRU5ErkJggg==";
 for (const width of [390, 1440])
   test(`Reading chart placement and navigation at ${width}px`, async ({
     page,
