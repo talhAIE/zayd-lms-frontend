@@ -14,6 +14,15 @@ if (
 localStorage.setItem("AiTutorUser", JSON.stringify(user));
 const kind = new URLSearchParams(location.search).get("kind") || "grammar";
 const data = attempt(kind as StepSectionKind);
+if (data.passage && new URLSearchParams(location.search).has("chart")) {
+  const chart = sessionStorage.getItem("step-qa-chart");
+  if (chart)
+    data.passage.image = {
+      dataUrl: chart,
+      alt: "Monthly Average Temperature",
+      afterParagraph: 1,
+    };
+}
 function Preview() {
   const [index, setIndex] = useState(0),
     [answers, setAnswers] = useState<Record<string, string>>({}),
