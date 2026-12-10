@@ -160,8 +160,8 @@ export class PracticeSession {
     if (restored) {
       this.dirty = new Map(Object.entries(restored.choices));
       this.pending = restored.pending;
-      this.state.selections = { ...this.state.selections, ...restored.choices };
       this.state.needsCheck = new Set(restored.needsCheck);
+      this.acceptRead(initial);
       if (this.pending?.kind === "check")
         this.state.needsCheck.add(this.pending.questionId);
       this.state.status = this.pending
@@ -234,8 +234,14 @@ export class PracticeSession {
       this.state.selections = {};
       this.state.needsCheck.clear();
     } else {
+      const saved = choices(session);
+      for (const check of session.latestChecks) {
+        if (check.optionId !== saved[check.questionId]) continue;
+        this.dirty.delete(check.questionId);
+        this.state.needsCheck.delete(check.questionId);
+      }
       this.state.selections = {
-        ...choices(session),
+        ...saved,
         ...Object.fromEntries(this.dirty),
       };
       session.latestChecks.forEach((c) => this.seen.add(c.responseId));
@@ -267,10 +273,24 @@ export class PracticeSession {
       ["saved", "saving"].includes(this.state.status)
     );
   }
+  private checked(q: string) {
+    const session = this.state.session;
+    return (
+      session.state === "in_progress" &&
+      session.latestChecks.some(
+        (check) =>
+          check.questionId === q &&
+          session.selections.some(
+            (s) => s.questionId === q && s.optionId === check.optionId,
+          ),
+      )
+    );
+  }
   select(q: string, o: string) {
     if (
       !this.editable() ||
       this.state.session.state !== "in_progress" ||
+      this.checked(q) ||
       !validChoice(this.state.session, q, o)
     )
       return;
@@ -393,6 +413,7 @@ export class PracticeSession {
     if (this.disposed) return;
     const c = code(e);
     if (
+      c === "NAFS_PRACTICE_ANSWER_LOCKED" ||
       c === "NAFS_PRACTICE_REVISION_CONFLICT" ||
       c === "NAFS_PRACTICE_REQUEST_CONFLICT" ||
       c === "NAFS_PRACTICE_COMPLETED" ||
@@ -422,6 +443,7 @@ export class PracticeSession {
     if (
       !this.editable() ||
       this.state.session.state !== "in_progress" ||
+      this.checked(q) ||
       !this.state.session.questions.some(
         (v) => v.id === q && hasPracticeResponse(v, this.state.selections[q]),
       )

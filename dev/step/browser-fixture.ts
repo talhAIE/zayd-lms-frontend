@@ -163,6 +163,18 @@ export async function mock(page: Page) {
         topics: [overview(kind)],
       });
     }
+    if (p.startsWith("/step/practice/topics/") && p.endsWith("/start") && method === "POST") {
+      const kind = p.split("/")[4] as StepSectionKind;
+      if (!state.attempts.has(kind)) {
+        state.attempts.set(kind, attempt(kind));
+        state.created++;
+      }
+      if (state.lostStart) {
+        state.lostStart = false;
+        return route.abort();
+      }
+      return json(state.attempts.get(kind));
+    }
     if (p.startsWith("/step/practice/topics/")) {
       const kind = p.split("/").pop() as StepSectionKind;
       const meta = overview(kind);

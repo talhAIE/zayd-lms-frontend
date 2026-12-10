@@ -101,7 +101,7 @@ async function fixture(
         attemptId: state.started ? uid(50) : null,
         groups: view.groups,
       });
-    if (path === `/step/topics/${uid(20)}/attempt`) {
+    if (path === `/step/practice/topics/${uid(20)}/start`) {
       state.started = true;
       return send(view.attempt);
     }
@@ -141,6 +141,9 @@ async function fixture(
             questionId: q.id,
             optionId: body.optionId,
             isCorrect: body.optionId === q.options[0].id,
+            ...(body.optionId !== q.options[0].id
+              ? { correctOptionId: q.options[0].id }
+              : {}),
             responseId: body.requestId,
             revision: view.attempt.revision,
             ...(kind !== "listening"
@@ -227,24 +230,22 @@ for (const width of [1440, 390])
     await enter(page);
     await check(page, "B. Choice B");
     await expect(
-      page.getByText("Incorrect — try again.", { exact: true }),
+      page.getByText("Incorrect. This answer is locked.", { exact: true }),
     ).toBeVisible();
     await expect(page.locator('[data-answer-result="false"]')).toHaveClass(
       /answer-feedback-shake/,
     );
+    await expect(page.getByText("Correct answer", { exact: true })).toBeVisible();
+    await expect(page.getByRole("radio", { name: "A. Choice A", exact: true })).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Check Answer", exact: true })).toBeDisabled();
+    await page.reload();
+    await expect(page.getByText("Incorrect. This answer is locked.", { exact: true })).toBeVisible();
+    await expect(page.locator('[data-answer-result="false"]')).not.toHaveClass(/answer-feedback-shake/);
+    await expect(page.getByRole("radio", { name: "B. Choice B", exact: true })).toBeChecked();
+    await page.getByRole("button", { name: "Next", exact: true }).click();
     await check(page, "A. Choice A");
     await expect(page.getByText("Correct", { exact: true })).toBeVisible();
-    await expect(page.locator('[data-answer-result="true"]')).toHaveClass(
-      /answer-feedback-pop/,
-    );
-    await page.reload();
-    await expect(page.getByText("Correct", { exact: true })).toBeVisible();
-    await expect(page.locator('[data-answer-result="true"]')).not.toHaveClass(
-      /answer-feedback-pop/,
-    );
-    await expect(
-      page.getByRole("radio", { name: "A. Choice A", exact: true }),
-    ).toBeChecked();
+    await expect(page.locator('[data-answer-result="true"]')).toHaveClass(/answer-feedback-pop/);
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
@@ -416,16 +417,13 @@ test("source explanation appears only after checking and remains static after re
   await expect(explanation).toContainText("هذا شرح المصدر.");
   await expect(explanation).toContainText("Hint: Identify a noun.");
   await expect(explanation).not.toHaveClass(/answer-feedback|animate/);
-  await page.getByRole("radio", { name: "A. Choice A", exact: true }).check();
-  await expect(explanation).toHaveCount(0);
-  await page.getByRole("button", { name: "Check Answer", exact: true }).click();
-  await expect(explanation).toBeVisible();
+  await expect(page.getByRole("radio", { name: "A. Choice A", exact: true })).toBeDisabled();
   await page.reload();
   await expect(explanation).toContainText(
     "This is the supplied noun explanation.",
   );
-  await expect(page.locator('[data-answer-result="true"]')).not.toHaveClass(
-    /answer-feedback-pop/,
+  await expect(page.locator('[data-answer-result="false"]')).not.toHaveClass(
+    /answer-feedback-shake/,
   );
 });
 

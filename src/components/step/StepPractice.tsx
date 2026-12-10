@@ -15,12 +15,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { stepPracticeService } from "@/services/stepPracticeService";
-import {
-  sameStepOwner,
-  stepOwnerKey,
-  stepService,
-  type StepOwner,
-} from "@/services/stepService";
+import { sameStepOwner, stepOwnerKey, type StepOwner } from "@/services/stepService";
 import type {
   StepPracticeView,
   StepPracticeAttemptView,
@@ -54,19 +49,24 @@ export function StepPracticeTopicPage() {
     lifetime.current = controller;
     return () => controller.abort();
   }, [owner, topicId]);
-  async function open(groupId: string) {
+  async function open(groupId: string, repeat = false) {
     const signal = lifetime.current?.signal;
     if (!data || !signal || busyRef.current) return;
     busyRef.current = true;
     setBusy(true);
     setIssue("");
     try {
-      const attempt = data.attemptId
-        ? { id: data.attemptId }
-        : await stepService.start(owner, signal, topicId);
+      const attempt =
+        repeat && data.attemptId
+          ? await stepPracticeService.repeat(owner, signal, data.attemptId)
+          : await stepPracticeService.start(owner, signal, topicId);
+      const attemptId = "id" in attempt ? attempt.id : attempt.attemptId;
+      const view = repeat ? await stepPracticeService.attempt(owner, signal, attemptId) : undefined;
+      const nextGroup = view && "groups" in view ? view.groups[0]?.id : groupId;
       if (sameStepOwner(owner, signal))
         navigate(
-          `/student/step/attempts/${encodeURIComponent("id" in attempt ? attempt.id : attempt.attemptId)}?group=${encodeURIComponent(groupId)}`,
+          "/student/step/attempts/" + encodeURIComponent(attemptId) +
+            (nextGroup ? "?group=" + encodeURIComponent(nextGroup) : ""),
         );
     } catch {
       if (sameStepOwner(owner, signal))
@@ -78,12 +78,7 @@ export function StepPracticeTopicPage() {
       if (sameStepOwner(owner, signal)) setBusy(false);
     }
   }
-  if (!data)
-    return error ? (
-      <StepFailure error={error} retry={retry} />
-    ) : (
-      <StepLoading />
-    );
+  if (!data) return error ? <StepFailure error={error} retry={retry} /> : <StepLoading />;
   return (
     <StepFrame
       backTo={`/student/step/sections/${encodeURIComponent(data.sectionId)}`}
@@ -93,8 +88,33 @@ export function StepPracticeTopicPage() {
       <p className="text-slate-600 mb-5">
         {data.groups.length > 1
           ? "Choose a subtopic to practise. Each subtopic has its own questions and completion."
-          : "Check each answer for correct or incorrect feedback. You can try again before completing."}
+          : "Choose an answer and check it. Each checked answer is final for this attempt."}
       </p>
+      {!!data.attemptNumber && (
+        <p>
+          Attempt {data.attemptNumber} of {data.maxAttempts}
+        </p>
+      )}
+      <Link to="/student/practice-gradebook" className="inline-block underline my-2">
+        Practice gradebook
+      </Link>
+      {data.bestGrade && (
+        <p>
+          Best score {data.bestGrade.earnedMarks} / {data.bestGrade.totalMarks}
+        </p>
+      )}
+      {data.state === "submitted" &&
+        data.attemptNumber !== undefined &&
+        data.maxAttempts !== undefined &&
+        data.attemptNumber < data.maxAttempts && (
+          <Button
+            className="my-4"
+            disabled={busy}
+            onClick={() => void open(data.groups[0].id, true)}
+          >
+            Start next attempt
+          </Button>
+        )}
       {issue && (
         <p role="alert" className="text-red-700 my-4">
           {issue}
@@ -148,16 +168,8 @@ export function StepPracticeAttemptPage() {
   const [params] = useSearchParams();
   const groupId = params.get("group");
   const owner = useStepSession();
-  const { data, error, retry } = useStepResource(
-    attemptId,
-    stepPracticeService.attempt,
-  );
-  if (!data)
-    return error ? (
-      <StepFailure error={error} retry={retry} />
-    ) : (
-      <StepLoading />
-    );
+  const { data, error, retry } = useStepResource(attemptId, stepPracticeService.attempt);
+  if (!data) return error ? <StepFailure error={error} retry={retry} /> : <StepLoading />;
   if ("state" in data) return <StepResultView result={data} />;
   const group =
     data.groups.find((g) => g.id === groupId) ??
@@ -234,7 +246,10 @@ function PracticeSession({
         const choices = Object.fromEntries(
           Object.entries(draft.choices ?? {}).filter(([qid, oid]) =>
             questions.some(
-              (q) => q.id === qid && q.options.some((o) => o.id === oid),
+              (q) =>
+                q.id === qid &&
+                q.options.some((o) => o.id === oid) &&
+                !initial.feedback.some((feedback) => feedback.questionId === qid),
             ),
           ),
         );
@@ -430,6 +445,7 @@ function PracticeSession({
     }
   }
   const locked = busy || !ready || needsRetry || conflict;
+  const questionChecked = view.feedback.some((r) => r.questionId === question?.id);
   const allChecked = questions.every((q) =>
     view.feedback.some(
       (r) => r.questionId === q.id && r.optionId === selections[q.id],
@@ -504,6 +520,7 @@ function PracticeSession({
           completed
             ? undefined
             : (qid, oid) => {
+                if (view.feedback.some((r) => r.questionId === qid)) return;
                 setSelections((old) => ({ ...old, [qid]: oid }));
                 setAnimationKey(null);
               }
@@ -520,7 +537,7 @@ function PracticeSession({
             },
           })
         }
-        checkDisabled={completed}
+        checkDisabled={completed || questionChecked}
         onSubmit={
           completed
             ? undefined
@@ -541,8 +558,7 @@ function PracticeSession({
         <DialogContent>
           <DialogTitle>Complete this subtopic?</DialogTitle>
           <DialogDescription>
-            Your checked answers will be final for this subtopic. You can keep
-            practising before completing.
+            Your score for this subtopic will be recorded in this attempt.
           </DialogDescription>
           <DialogFooter>
             <Button variant="outline" onClick={() => setConfirm(false)}>
