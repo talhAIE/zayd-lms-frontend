@@ -49,7 +49,9 @@ function Passage({ passage }: { passage: StepPassage }) {
         {passage.title}
       </h3>
       <div className="space-y-4 text-[15px] leading-7 text-slate-700">
-        {passage.image?.afterParagraph === 0 && <PassageImage image={passage.image} />}
+        {passage.image?.afterParagraph === 0 && (
+          <PassageImage image={passage.image} />
+        )}
         {passage.paragraphs.map((p, i) => (
           <Fragment key={i}>
             <p
