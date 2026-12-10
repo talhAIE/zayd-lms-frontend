@@ -49,9 +49,7 @@ function Passage({ passage }: { passage: StepPassage }) {
         {passage.title}
       </h3>
       <div className="space-y-4 text-[15px] leading-7 text-slate-700">
-        {passage.image?.afterParagraph === 0 && (
-          <PassageImage image={passage.image} />
-        )}
+        {passage.image?.afterParagraph === 0 && <PassageImage image={passage.image} />}
         {passage.paragraphs.map((p, i) => (
           <Fragment key={i}>
             <p
@@ -115,6 +113,7 @@ export function StepPlayer({
     (f) =>
       f.questionId === question.id && f.optionId === selections[question.id],
   );
+  const answerLocked = practice && !!checked;
   const go = (next: number) => {
     if (!busy)
       onNavigate(Math.max(0, Math.min(attempt.questions.length - 1, next)));
@@ -241,7 +240,7 @@ export function StepPlayer({
                       value={option.id}
                       aria-label={`${option.label}. ${option.text}`}
                       checked={selected}
-                      disabled={readOnly || busy}
+                      disabled={readOnly || busy || answerLocked}
                       onChange={() => onSelect?.(question.id, option.id)}
                       className="mt-1 h-4 w-4 shrink-0 accent-[#4F8DFB]"
                     />
@@ -253,6 +252,11 @@ export function StepPlayer({
                       className="min-w-0 whitespace-pre-wrap text-sm leading-6 [overflow-wrap:anywhere]"
                     >
                       {option.text}
+                      {checked?.correctOptionId === option.id && (
+                        <span className="block text-emerald-700 font-semibold">
+                          Correct answer
+                        </span>
+                      )}
                     </span>
                   </label>
                 </GradedAnswerSurface>
@@ -274,7 +278,7 @@ export function StepPlayer({
                     ? "Correct"
                     : completed
                       ? "Incorrect"
-                      : "Incorrect — try again."}
+                      : "Incorrect. This answer is locked."}
                 </p>
               )}
               {checked?.explanation && (
@@ -360,7 +364,7 @@ export function StepPlayer({
           {readOnly
             ? "Your saved answers are shown above."
             : practice
-              ? "Check every answer before completing. You can try again before completion."
+              ? "Check every answer before completing. Checking an answer locks it."
               : "Answer every question. Marks appear after submission."}
         </p>
         <Button

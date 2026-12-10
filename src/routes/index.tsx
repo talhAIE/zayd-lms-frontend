@@ -14,6 +14,7 @@ import ChineseContactUs from "@/pages/public/chinese/ChineseContactUs";
 
 // Student Pages
 import StudentCourses from "@/pages/student/courses";
+import { PracticeGradebook } from "@/components/PracticeGradebook";
 import { PrimaryPage } from '@/pages/student/primary';
 import { NafsStudentSession } from "@/components/nafs/NafsSession";
 import { NafsAttemptPage, NafsOverviewPage } from "@/pages/student/nafs/NafsStudent";
@@ -205,6 +206,16 @@ const AppRoutes = () => {
           <StudentRoute>
             <StudentLayout>
               <StudentCourses />
+            </StudentLayout>
+          </StudentRoute>
+        }
+      />
+      <Route
+        path="/student/practice-gradebook"
+        element={
+          <StudentRoute>
+            <StudentLayout>
+              <PracticeGradebook />
             </StudentLayout>
           </StudentRoute>
         }

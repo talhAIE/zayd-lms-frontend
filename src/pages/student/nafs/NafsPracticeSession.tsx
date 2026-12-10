@@ -61,13 +61,7 @@ export function NafsPracticeSessionPage() {
     </section>
   );
 }
-function Session({
-  owner,
-  sessionId,
-}: {
-  owner: PracticeOwner;
-  sessionId: string;
-}) {
+function Session({ owner, sessionId }: { owner: PracticeOwner; sessionId: string }) {
   const [session, setSession] = useState<PracticeSessionView>();
   const [error, setError] = useState("");
   const [retry, setRetry] = useState(0);
@@ -159,7 +153,7 @@ function PracticeResult({
   }, [owner, session]);
   async function repeat() {
     const c = lifetime.current;
-    if (!c || sending.current) return;
+    if (!c || sending.current || session.runNumber >= 3) return;
     sending.current = true;
     setBusy(true);
     setError("");
@@ -193,7 +187,7 @@ function PracticeResult({
   return (
     <section className={`${practicePanel} text-center`}>
       <p className="text-sm text-blue-700 font-semibold">
-        NAFS · Quizzes · Run {session.runNumber}
+        NAFS · Quizzes · Attempt {session.runNumber}
       </p>
       <h1 className="text-3xl font-bold my-5">Practice finished</h1>
       <p>Your final marks</p>
@@ -212,18 +206,20 @@ function PracticeResult({
           {error}
         </p>
       )}
-      <Button
-        disabled={busy}
-        className="min-h-11 mb-5"
-        onClick={() => void repeat()}
-      >
-        {busy
-          ? "Opening practice…"
-          : error
-            ? "Retry opening practice"
-            : "Practice again"}
-      </Button>
-      <br />
+      {session.runNumber < 3 && (
+        <Button disabled={busy} className="min-h-11 mb-5" onClick={() => void repeat()}>
+          {busy
+            ? "Opening practice…"
+            : error
+              ? "Retry opening practice"
+              : "Start next attempt"}
+        </Button>
+      )}
+      <p>
+        <Link to="/student/practice-gradebook" className="underline">
+          Practice gradebook
+        </Link>
+      </p>
       <Link
         to={`/student/nafs/practice/collections/${session.collectionId}`}
         className="underline inline-flex items-center min-h-11"
@@ -253,9 +249,7 @@ function RecoveryGate({
     primary !== undefined || !backups.length ? { draft: primary } : undefined,
   );
   if (chosen)
-    return (
-      <LivePlayer initial={initial} owner={owner} recovered={chosen.draft} />
-    );
+    return <LivePlayer initial={initial} owner={owner} recovered={chosen.draft} />;
   return (
     <section className={practicePanel}>
       <h1 className="text-2xl font-bold mb-4">Recover local practice</h1>
@@ -453,9 +447,8 @@ function LivePlayer({
         <DialogContent className="rounded-2xl max-w-[calc(100vw-2rem)] sm:max-w-lg [&>button]:min-h-12 [&>button]:min-w-12 [&>button]:flex [&>button]:items-center [&>button]:justify-center">
           <DialogTitle className="pr-12">Finish this practice?</DialogTitle>
           <DialogDescription>
-            All current answers have been checked. Your final marks will use
-            each question’s latest checked answer. This run will be locked; you
-            can explicitly start a new run afterward.
+            Every answer has been checked. This attempt’s score will be saved. The
+            gradebook uses your highest completed score.
           </DialogDescription>
           <DialogFooter>
             <Button
