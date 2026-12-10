@@ -1,5 +1,9 @@
 /** STEP practice DTOs. Keys stay server-side; feedback is scoped to checked choices. */
-import type { StepInProgressAttempt, StepResult, StepTopicState } from './step.contract';
+import type {
+  StepInProgressAttempt,
+  StepResult,
+  StepTopicState,
+} from './step.contract';
 export interface StepPracticeFeedback {
   questionId: string;
   optionId: string;
@@ -8,6 +12,7 @@ export interface StepPracticeFeedback {
   responseId: string;
   /** Supplied source explanation, only for this checked choice. Absent if not authored. */
   explanation?: string;
+  correctOptionId?: string;
 }
 export interface StepPracticeGroup {
   id: string;
@@ -23,6 +28,9 @@ export interface StepPracticeTopic {
   title: string;
   state: StepTopicState;
   attemptId: string | null;
+  attemptNumber?: number;
+  maxAttempts?: number;
+  bestGrade?: { earnedMarks: number; totalMarks: number } | null;
   groups: StepPracticeGroup[];
 }
 export interface StepPracticeView {

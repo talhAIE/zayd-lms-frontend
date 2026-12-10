@@ -6,12 +6,24 @@
 export type StepSectionKind = 'grammar' | 'listening' | 'reading';
 export type StepTopicState = 'not_started' | 'in_progress' | 'submitted';
 export type StepOptionLabel = 'A' | 'B' | 'C' | 'D';
-export interface StepEnvelope<T> { status: true; data: T }
+export interface StepEnvelope<T> {
+  status: true;
+  data: T;
+}
 export interface StepError {
   statusCode: number;
-  code: 'STEP_DISABLED' | 'STEP_NOT_FOUND' | 'STEP_UNAVAILABLE'
-    | 'STEP_INVALID_REQUEST' | 'STEP_INVALID_ANSWER' | 'STEP_REVISION_CONFLICT'
-    | 'STEP_REQUEST_CONFLICT' | 'STEP_INCOMPLETE' | 'STEP_SUBMITTED'
+  code:
+    | 'STEP_DISABLED'
+    | 'STEP_NOT_FOUND'
+    | 'STEP_UNAVAILABLE'
+    | 'STEP_INVALID_REQUEST'
+    | 'STEP_INVALID_ANSWER'
+    | 'STEP_REVISION_CONFLICT'
+    | 'STEP_ANSWER_LOCKED'
+    | 'STEP_ATTEMPT_LIMIT'
+    | 'STEP_REQUEST_CONFLICT'
+    | 'STEP_INCOMPLETE'
+    | 'STEP_SUBMITTED'
     | 'STEP_NOT_SUBMITTED';
   message: string;
   // Only for an owned, enrolled, unfinished attempt; no correctness data.
@@ -74,7 +86,11 @@ export interface StepGrouping {
   title: string;
   level: 'A1' | 'A2' | 'B1' | 'B2' | 'C1';
 }
-export interface StepOption { id: string; label: StepOptionLabel; text: string }
+export interface StepOption {
+  id: string;
+  label: StepOptionLabel;
+  text: string;
+}
 export interface StepQuestion {
   id: string;
   displayOrder: number;
@@ -83,7 +99,18 @@ export interface StepQuestion {
   grouping: StepGrouping | null;
   options: StepOption[]; // Exactly four; IDs belong only to this question.
 }
-export interface StepPassage { id: string; title: string; paragraphs: string[] }
+export interface StepPassageImage {
+  // Original PNG embedded in the versioned passage; never a remote or executable URL.
+  dataUrl: string;
+  alt: string;
+  afterParagraph: number; // Number of text paragraphs preceding the image.
+}
+export interface StepPassage {
+  id: string;
+  title: string;
+  paragraphs: string[];
+  image?: StepPassageImage;
+}
 export interface StepAudio {
   id: string;
   title: string;
@@ -94,7 +121,10 @@ export interface StepAudioAccess {
   url: string; // Read-only HTTPS blob SAS, scoped to exactly one STEP audio blob.
   expiresAt: string; // At most five minutes. Never persist in a draft or log it.
 }
-export interface StepSelection { questionId: string; optionId: string }
+export interface StepSelection {
+  questionId: string;
+  optionId: string;
+}
 export interface StepInProgressAttempt {
   id: string;
   topicId: string;
@@ -131,4 +161,6 @@ export interface StepSubmitRequest {
   requestId: string;
   answers: StepSelection[]; // Exact complete snapshot, one valid option/question.
 }
-export interface StepCoursesView { courses: StepCourseSummary[] }
+export interface StepCoursesView {
+  courses: StepCourseSummary[];
+}

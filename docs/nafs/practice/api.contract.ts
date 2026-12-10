@@ -20,7 +20,10 @@ export type PracticeOptionLabel = 'A' | 'B' | 'C' | 'D';
 export type PracticeProgress = 'not_started' | 'in_progress' | 'completed';
 export type PracticeFeedbackPolicy = 'checked_option_correctness_only';
 
-export interface PracticeEnvelope<T> { status: true; data: T }
+export interface PracticeEnvelope<T> {
+  status: true;
+  data: T;
+}
 export interface PracticeOwner {
   id: string;
   username: string;
@@ -37,7 +40,9 @@ export type PracticeErrorCode =
   | 'NAFS_PRACTICE_REQUEST_CONFLICT'
   | 'NAFS_PRACTICE_INCOMPLETE'
   | 'NAFS_PRACTICE_NOT_COMPLETED'
-  | 'NAFS_PRACTICE_COMPLETED';
+  | 'NAFS_PRACTICE_COMPLETED'
+  | 'NAFS_PRACTICE_ANSWER_LOCKED'
+  | 'NAFS_PRACTICE_ATTEMPT_LIMIT';
 export interface PracticeError {
   statusCode: number;
   code: PracticeErrorCode;
@@ -56,8 +61,9 @@ export interface NafsModesView {
   practice: { available: boolean };
 }
 export interface PracticeCoursesView {
-  courses: Array<Pick<NafsModesView,
-    'courseId' | 'courseTitle' | 'subject' | 'gradeLabel'>>;
+  courses: Array<
+    Pick<NafsModesView, 'courseId' | 'courseTitle' | 'subject' | 'gradeLabel'>
+  >;
 }
 export interface PracticeCollectionSummary {
   id: string;
@@ -68,6 +74,7 @@ export interface PracticeCollectionSummary {
   state: PracticeProgress;
   activeSessionId: string | null;
   latestCompletedSessionId: string | null;
+  bestGrade?: { earnedMarks: number; totalMarks: number } | null;
 }
 export interface PracticeCollectionsView {
   courseId: string;
@@ -85,7 +92,7 @@ export interface PracticePolicy {
 }
 export interface PracticeCollectionOverview extends PracticeCollectionSummary {
   instructions: string[];
-  policy: PracticePolicy;
+  policy: PracticePolicy | PracticeRunPolicy;
 }
 
 export interface PracticeAssetView {
@@ -110,8 +117,14 @@ export interface PracticeTextLayout {
   width: number;
   height: number;
   glyphs: Array<{
-    text: string; x: number; y: number; width: number; size: number;
-    serif: boolean; italic: boolean; bold: boolean;
+    text: string;
+    x: number;
+    y: number;
+    width: number;
+    size: number;
+    serif: boolean;
+    italic: boolean;
+    bold: boolean;
   }>;
   rules: Array<{ x: number; y: number; length: number; angle: number }>;
 }
@@ -139,13 +152,17 @@ export interface PracticePassageView {
 }
 /** optionId retains its v1 name: an option id, canonical JSON array of selected ids,
  * or canonical JSON {text:string} for written responses. Never a grading key. */
-export interface PracticeSelection { questionId: string; optionId: string }
+export interface PracticeSelection {
+  questionId: string;
+  optionId: string;
+}
 export interface PracticeCheckView extends PracticeSelection {
   /** Stable accepted event identity; fresh responses animate, restores do not. */
   responseId: string;
   sequence: number;
   isCorrect: boolean;
   checkedAt: string;
+  correctAnswer?: { optionIds: string[] } | { text: string };
 }
 export interface PracticeInProgressSession {
   id: string;
@@ -165,7 +182,7 @@ export interface PracticeInProgressSession {
   latestChecks: PracticeCheckView[];
   /** Count only selections that match their latest accepted check. */
   checkedCount: number;
-  policy: PracticePolicy;
+  policy: PracticePolicy | PracticeRunPolicy;
 }
 export interface PracticeCompletedSession {
   id: string;
@@ -181,9 +198,12 @@ export interface PracticeCompletedSession {
   totalMarks: number;
   completedAt: string;
 }
-export type PracticeSessionView = PracticeInProgressSession | PracticeCompletedSession;
+export type PracticeSessionView =
+  PracticeInProgressSession | PracticeCompletedSession;
 
-export interface PracticeStartRequest { requestId: string }
+export interface PracticeStartRequest {
+  requestId: string;
+}
 export interface PracticeMutationRequest {
   requestId: string;
   expectedRevision: number;
@@ -224,3 +244,13 @@ export interface PracticeApiResponses {
   check: PracticeEnvelope<{ checked: PracticeCheckedAnswer }>;
   complete: PracticeEnvelope<{ session: PracticeCompletedSession }>;
 }
+
+export type PracticeRunPolicy = Omit<
+  PracticePolicy,
+  'retries' | 'scoring' | 'feedback'
+> & {
+  retries: 'none';
+  feedback: 'correct_answer_after_incorrect_check';
+  maxAttempts: 3;
+  scoring: 'locked_checked_answer_one_mark';
+};

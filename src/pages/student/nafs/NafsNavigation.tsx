@@ -131,9 +131,7 @@ function Course({ courseId }: { courseId: string }) {
     return () => controller.abort();
   }, [owner, courseId, retry]);
   if (oldBackend && legacy)
-    return (
-      <Navigate replace to={`/student/nafs/courses/${courseId}/simulator`} />
-    );
+    return <Navigate replace to={`/student/nafs/courses/${courseId}/simulator`} />;
   return (
     <section className={panel}>
       <Back />
@@ -351,13 +349,7 @@ function MissingRegion() {
     </section>
   );
 }
-function Collections({
-  owner,
-  courseId,
-}: {
-  owner: PracticeOwner;
-  courseId: string;
-}) {
+function Collections({ owner, courseId }: { owner: PracticeOwner; courseId: string }) {
   const [collections, setCollections] = useState<PracticeCollectionSummary[]>();
   const [title, setTitle] = useState("NAFS course");
   const [error, setError] = useState("");
@@ -547,10 +539,15 @@ function Overview({
               {collection.title}
             </h1>
             <p className="mt-2 text-slate-600">
-              {collection.questionCount} questions · {collection.totalMarks}{" "}
-              marks
+              {collection.questionCount} questions · {collection.totalMarks} marks
             </p>
             <p className="text-sm text-slate-600 mt-2">{status(collection)}</p>
+            {collection.bestGrade && (
+              <p>
+                Best score {collection.bestGrade.earnedMarks} /{" "}
+                {collection.bestGrade.totalMarks}
+              </p>
+            )}
           </header>
           <h2 className="text-lg font-semibold mb-3">Before you begin</h2>
           <ul className="list-disc pl-5 space-y-2 text-slate-600">
@@ -562,17 +559,14 @@ function Overview({
               correct or incorrect.
             </li>
             <li>
-              You can retry answers. Changing a selection requires another
-              check.
+              Checking locks your answer. If it is incorrect, you can see the correct
+              answer and move on.
             </li>
             <li>Move between questions yourself. There is no time limit.</li>
+            <li>Check every answer before finishing.</li>
             <li>
-              Check every current answer before finishing. Your final marks use
-              each question’s latest checked answer.
-            </li>
-            <li>
-              You can explicitly start a new run after completing practice.
-              Earlier runs remain saved.
+              You can complete up to three attempts. The gradebook shows your highest
+              completed score.
             </li>
           </ul>
           {openError && (

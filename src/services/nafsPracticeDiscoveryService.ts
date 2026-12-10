@@ -1,4 +1,5 @@
 import axios, { type AxiosRequestConfig } from "axios";
+import type { PracticeGradebookRow } from "@/types/practice-gradebook";
 import apiClient from "@/config/ApiConfig";
 import type { NafsOwner } from "./nafsService";
 import { sameNafsOwner } from "./nafsService";
@@ -39,6 +40,10 @@ async function read<T>(
   return response.data.data;
 }
 export const nafsPracticeDiscoveryService = {
+  gradebook: (owner: PracticeOwner, signal: AbortSignal) =>
+    read<{ grades: PracticeGradebookRow[] }>("/nafs/practice/gradebook", signal, () =>
+      samePracticeOwner(owner, signal),
+    ),
   modes: (owner: NafsOwner, signal: AbortSignal, courseId: string) => {
     const region = storedRegion();
     return read<NafsModesView>(

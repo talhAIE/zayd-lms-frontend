@@ -34,6 +34,8 @@ export default function SemanticReviewComponent({
   const minimumCharacters = component.content?.minimumCharacters || 10;
   const placeholder = component.content?.placeholder || '';
   const isCompiledParagraph = component.content?.presentation === 'compiled_paragraph';
+  const isAiGrammar = component.content?.reviewMode === 'ai_grammar';
+  const usesAiReview = isCompiledParagraph || isAiGrammar;
 
   const [text, setText] = useState<string>(() => {
     if (component.attempt?.response?.paragraph) {
@@ -56,7 +58,7 @@ export default function SemanticReviewComponent({
     // A compiled paragraph receives its feedback from the Writing Review API.
     // Never render a generic component-attempt acknowledgement as fake AI
     // feedback when an older direct launch submitted it through the wrong path.
-    if (!isCompiledParagraph && component.attempt?.feedback) {
+    if (!usesAiReview && component.attempt?.feedback) {
       return component.attempt.feedback;
     }
     return null;
@@ -71,11 +73,11 @@ export default function SemanticReviewComponent({
       setFeedback(reviewFeedback);
       return;
     }
-    if (isCompiledParagraph) setFeedback(null);
-    if (!isCompiledParagraph && component.attempt?.feedback) {
+    if (usesAiReview) setFeedback(null);
+    if (!usesAiReview && component.attempt?.feedback) {
       setFeedback(component.attempt.feedback);
     }
-  }, [component.attempt?.feedback, isCompiledParagraph, reviewFeedback]);
+  }, [component.attempt?.feedback, usesAiReview, reviewFeedback]);
 
   useEffect(() => {
     if (showModelAnswer) {
@@ -210,7 +212,7 @@ export default function SemanticReviewComponent({
               <Copy className="w-3 h-3" /> Copy
             </button>
           </div>
-          <div className="p-5 text-[14px] text-[#475569] leading-relaxed">
+          <div className="p-5 whitespace-pre-wrap text-[14px] text-[#475569] leading-relaxed">
             {text}
           </div>
         </div>
@@ -312,7 +314,7 @@ export default function SemanticReviewComponent({
                 </div>
                 <h3 className="text-[16px] font-bold text-[#0F172A]">{modelAnswerHeading}</h3>
               </div>
-              <p className="text-[14px] text-[#0F172A] leading-relaxed">
+              <p className="whitespace-pre-wrap text-[14px] text-[#0F172A] leading-relaxed">
                 {modelAnswerText}
               </p>
             </div>
@@ -387,15 +389,27 @@ export default function SemanticReviewComponent({
       </div>
 
       {/* Feedback Card if present */}
-      {(feedback || (isSubmitted && component.attempt?.feedback)) && (
+      {(feedback || (!usesAiReview && isSubmitted && component.attempt?.feedback)) && (
         <div className="mt-2 p-4 rounded-[14px] bg-[#F0FDF4] border border-[#BBF7D0] flex flex-col gap-2 animate-in fade-in slide-in-from-top-2">
           <div className="flex items-center gap-2 text-[#16A34A] font-bold text-[14px]">
             <CheckCircle2 className="w-4 h-4" />
-            <span>AI Review Feedback</span>
+            <span>{isAiGrammar && feedback?.reviewStatus !== 'reviewed' ? 'Review Needs Attention' : 'AI Review Feedback'}</span>
           </div>
           <p className="text-[13px] text-[#166534] leading-relaxed">
-            {typeof feedback === 'string' ? feedback : feedback?.comment || component.attempt?.feedback || 'Great job! Your explanation demonstrated clear understanding.'}
+            {typeof feedback === 'string' ? feedback : feedback?.comment || 'Your response has been saved.'}
           </p>
+          {isAiGrammar && feedback?.fieldResults?.map((metric: any) => (
+            <p key={metric.key} className="text-sm text-[#166534]">
+              <strong>{metric.label}{typeof metric.score === 'number' ? `: ${metric.score}%` : ''}</strong> — {metric.feedback}
+            </p>
+          ))}
+          {isAiGrammar && feedback?.completion?.message && <p role="alert">{feedback.completion.message}</p>}
+          {isAiGrammar && feedback?.reviewStatus === 'reviewed' && feedback?.modelAnswer && (
+            <p className="whitespace-pre-wrap text-sm"><strong>Example response:</strong> {feedback.modelAnswer}</p>
+          )}
+          {isAiGrammar && (feedback?.retryable || feedback?.completion?.status === 'needs_resubmission') && onRetry && (
+            <button type="button" disabled={disabled || isAnalyzing} onClick={() => { setFeedback(null); onRetry(); }} className="self-start rounded-full bg-[#4F8DFB] px-5 py-2 text-sm font-bold text-white disabled:opacity-50">Edit and Retry Review</button>
+          )}
         </div>
       )}
     </div>

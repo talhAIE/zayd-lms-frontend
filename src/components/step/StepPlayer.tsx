@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { GradedAnswerSurface } from "@/components/learning/AnswerFeedback";
 import type { StepPracticeFeedback } from "@/types/step-practice.contract";
 import { type ReactNode, useEffect, useRef } from "react";
@@ -28,6 +29,15 @@ export interface StepPlayerProps {
   backTo?: string;
   backLabel?: string;
 }
+function PassageImage({ image }: { image: NonNullable<StepPassage["image"]> }) {
+  return (
+    <img
+      src={image.dataUrl}
+      alt={image.alt}
+      className="mx-auto block h-auto max-w-full rounded border border-slate-200"
+    />
+  );
+}
 function Passage({ passage }: { passage: StepPassage }) {
   return (
     <>
@@ -39,14 +49,19 @@ function Passage({ passage }: { passage: StepPassage }) {
         {passage.title}
       </h3>
       <div className="space-y-4 text-[15px] leading-7 text-slate-700">
+        {passage.image?.afterParagraph === 0 && <PassageImage image={passage.image} />}
         {passage.paragraphs.map((p, i) => (
-          <p
-            key={i}
-            dir="auto"
-            className="whitespace-pre-wrap [overflow-wrap:anywhere]"
-          >
-            {p}
-          </p>
+          <Fragment key={i}>
+            <p
+              dir="auto"
+              className="whitespace-pre-wrap [overflow-wrap:anywhere]"
+            >
+              {p}
+            </p>
+            {passage.image?.afterParagraph === i + 1 && (
+              <PassageImage image={passage.image} />
+            )}
+          </Fragment>
         ))}
       </div>
     </>
@@ -98,6 +113,7 @@ export function StepPlayer({
     (f) =>
       f.questionId === question.id && f.optionId === selections[question.id],
   );
+  const answerLocked = practice && !!checked;
   const go = (next: number) => {
     if (!busy)
       onNavigate(Math.max(0, Math.min(attempt.questions.length - 1, next)));
@@ -224,7 +240,7 @@ export function StepPlayer({
                       value={option.id}
                       aria-label={`${option.label}. ${option.text}`}
                       checked={selected}
-                      disabled={readOnly || busy}
+                      disabled={readOnly || busy || answerLocked}
                       onChange={() => onSelect?.(question.id, option.id)}
                       className="mt-1 h-4 w-4 shrink-0 accent-[#4F8DFB]"
                     />
@@ -236,6 +252,11 @@ export function StepPlayer({
                       className="min-w-0 whitespace-pre-wrap text-sm leading-6 [overflow-wrap:anywhere]"
                     >
                       {option.text}
+                      {checked?.correctOptionId === option.id && (
+                        <span className="block text-emerald-700 font-semibold">
+                          Correct answer
+                        </span>
+                      )}
                     </span>
                   </label>
                 </GradedAnswerSurface>
@@ -257,7 +278,7 @@ export function StepPlayer({
                     ? "Correct"
                     : completed
                       ? "Incorrect"
-                      : "Incorrect — try again."}
+                      : "Incorrect. This answer is locked."}
                 </p>
               )}
               {checked?.explanation && (
@@ -343,7 +364,7 @@ export function StepPlayer({
           {readOnly
             ? "Your saved answers are shown above."
             : practice
-              ? "Check every answer before completing. You can try again before completion."
+              ? "Check every answer before completing. Checking an answer locks it."
               : "Answer every question. Marks appear after submission."}
         </p>
         <Button

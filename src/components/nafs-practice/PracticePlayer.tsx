@@ -98,6 +98,7 @@ export function PracticePlayer({
   const question = session.questions[index];
   const passage = session.passages.find((p) => p.id === question.passageId);
   const checked = matchingCheck(session, selections, dirty, question.id);
+  const correctAnswer = checked?.correctAnswer;
   const checkedCount = session.questions.filter((q) =>
     matchingCheck(session, selections, dirty, q.id),
   ).length;
@@ -119,7 +120,7 @@ export function PracticePlayer({
       <div className="flex flex-wrap gap-3 justify-between items-start my-5">
         <div>
           <p className="text-sm font-semibold text-blue-700">
-            NAFS · Quizzes · Run {session.runNumber}
+            NAFS · Quizzes · Attempt {session.runNumber}
           </p>
           <h1
             className="text-xl md:text-2xl font-bold mt-2"
@@ -242,6 +243,7 @@ export function PracticePlayer({
                 <textarea
                   id="practice-written"
                   className="w-full min-h-40 border rounded-lg p-3"
+                  disabled={!!checked}
                   maxLength={4000}
                   value={writtenPracticeText(selections[question.id])}
                   onChange={(e) =>
@@ -303,6 +305,7 @@ export function PracticePlayer({
                         name={`practice-${question.id}`}
                         value={option.id}
                         checked={selected}
+                        disabled={!!checked}
                         aria-label={`${option.label}. ${option.text || option.image?.alt || "Image option"}`}
                         onChange={() =>
                           onSelect(
@@ -328,6 +331,13 @@ export function PracticePlayer({
                       <span className="min-w-0 whitespace-pre-wrap break-words leading-7">
                         <span className="font-semibold mr-2" aria-hidden="true">
                           {option.label}.
+                          {correctAnswer &&
+                            "optionIds" in correctAnswer &&
+                            correctAnswer.optionIds.includes(option.id) && (
+                              <span className="block text-emerald-700 text-xs">
+                                Correct answer
+                              </span>
+                            )}
                         </span>
                         {option.textLayout ? (
                           <PracticeNativeText layout={option.textLayout} />
@@ -361,17 +371,24 @@ export function PracticePlayer({
             {checked
               ? checked.isCorrect
                 ? "Correct!"
-                : "Incorrect. You can try again."
+                : "Incorrect. This answer is locked."
               : selections[question.id]
                 ? "Check this answer to see your feedback."
                 : question.responseKind === "written"
                   ? "Write an answer, then check it."
                   : "Choose an answer, then check it."}
           </p>
+          {correctAnswer && "text" in correctAnswer && (
+            <p className="mb-4 whitespace-pre-wrap" role="status">
+              <strong>Correct answer</strong> {correctAnswer.text}
+            </p>
+          )}
           <Button
             className={primary}
             disabled={
-              locked || !hasPracticeResponse(question, selections[question.id])
+              locked ||
+              !!checked ||
+              !hasPracticeResponse(question, selections[question.id])
             }
             onClick={() => onCheck(question.id)}
           >

@@ -1,8 +1,10 @@
+import type { PracticeGradebookRow } from "@/types/practice-gradebook";
 import apiClient from "@/config/ApiConfig";
 import axios from "axios";
-import { sameStepOwner, type StepOwner } from "./stepService";
+import { sameStepOwner, stepUnavailable, type StepOwner } from "./stepService";
 import type {
   StepEnvelope,
+  StepAttemptView,
   StepSaveAnswerRequest,
 } from "@/types/step.contract";
 import type {
@@ -32,8 +34,24 @@ async function request<T>(
 }
 const id = encodeURIComponent;
 export const stepPracticeService = {
+  gradebook: async (owner: StepOwner, signal: AbortSignal) => {
+    try {
+      return await request<{ grades: PracticeGradebookRow[] }>(
+        owner,
+        signal,
+        "/gradebook",
+      );
+    } catch (error) {
+      if (sameStepOwner(owner, signal) && stepUnavailable(error)) return { grades: [] };
+      throw error;
+    }
+  },
   topic: (owner: StepOwner, signal: AbortSignal, topicId: string) =>
     request<StepPracticeTopic>(owner, signal, `/topics/${id(topicId)}`),
+  start: (owner: StepOwner, signal: AbortSignal, topicId: string) =>
+    request<StepAttemptView>(owner, signal, "/topics/" + id(topicId) + "/start", {}),
+  repeat: (owner: StepOwner, signal: AbortSignal, attemptId: string) =>
+    request<StepAttemptView>(owner, signal, "/attempts/" + id(attemptId) + "/repeat", {}),
   attempt: (owner: StepOwner, signal: AbortSignal, attemptId: string) =>
     request<StepPracticeAttemptView>(
       owner,
