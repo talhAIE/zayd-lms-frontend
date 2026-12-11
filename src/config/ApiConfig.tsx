@@ -70,9 +70,13 @@ export function refreshAccessToken(failedToken?: string | null): Promise<string>
       localStorage.setItem('refreshToken', data.refreshToken);
       return data.accessToken as string;
     });
-  operation.promise = (typeof navigator !== 'undefined' && navigator.locks
-    ? navigator.locks.request('zayd-auth-refresh', rotateAndStore)
-    : rotateAndStore())
+  const runRotation = async (): Promise<string> => {
+    if (typeof navigator !== 'undefined' && navigator.locks) {
+      return await navigator.locks.request('zayd-auth-refresh', rotateAndStore);
+    }
+    return await rotateAndStore();
+  };
+  operation.promise = runRotation()
     .catch(error => {
       if (sessionIdentity() !== identity || localStorage.getItem('refreshToken') !== refreshToken) {
         throw new axios.CanceledError('Session changed during refresh');
