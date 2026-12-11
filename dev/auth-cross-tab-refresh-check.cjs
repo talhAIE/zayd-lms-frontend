@@ -1,0 +1,8 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),ts=require('typescript');
+const values=new Map([['AiTutorUser',JSON.stringify({id:'student',username:'student',role:'student',region:'ROW'})],['accessToken','old'],['refreshToken','refresh-old']]);
+let calls=0,queue=Promise.resolve();
+const navigator={locks:{request:(_name,fn)=>{const p=queue.then(fn);queue=p.catch(()=>{});return p;}}};
+const axios={create:()=>({interceptors:{request:{use(){}},response:{use(){}}}}),post:async()=>{calls++;await new Promise(r=>setTimeout(r,5));return {data:{accessToken:'new',refreshToken:'refresh-new'}};},CanceledError:Error};
+const source=fs.readFileSync('src/config/ApiConfig.tsx','utf8').replaceAll('import.meta.env.VITE_API_BASE_URL','"http://offline.invalid"');
+function tab(){const m={exports:{}};vm.runInNewContext(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText,{module:m,exports:m.exports,require:k=>k==='axios'?axios:{clearAuthData(){throw Error('must not clear another tab session');}},localStorage:{getItem:k=>values.get(k)||null,setItem:(k,v)=>values.set(k,v)},navigator,window:{location:{}},console});return m.exports;}
+(async()=>{const a=tab(),b=tab();assert.deepEqual(await Promise.all([a.refreshAccessToken('old'),b.refreshAccessToken('old')]),['new','new']);assert.equal(calls,1);assert.equal(values.get('refreshToken'),'refresh-new');console.log('PASS: two tabs rotate once and both retain the new credentials');})().catch(e=>{console.error(e);process.exitCode=1;});

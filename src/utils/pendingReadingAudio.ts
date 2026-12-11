@@ -5,10 +5,29 @@ export interface PendingReadingAudio {
   base64: string;
   format: string;
   createdAt: string;
+  ownerKey?: string;
 }
 
 const DATABASE_NAME = 'zayd-reading-recordings';
 const STORE_NAME = 'pending';
+const MAX_DRAFT_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+
+export function getPendingReadingOwner(): string | null {
+  try {
+    const user = JSON.parse(localStorage.getItem('AiTutorUser') || 'null');
+    const token = localStorage.getItem('accessToken');
+    if (!token || !user?.id) return null;
+    const encoded = token.split('.')[1]?.replace(/-/g, '+').replace(/_/g, '/');
+    if (!encoded) return null;
+    // Decoding is only for cache ownership, never server authorization.
+    const payload = JSON.parse(atob(encoded));
+    if (payload.sub !== user.id || !['ROW', 'SAUDI'].includes(payload.region)) return null;
+    if (user.region && payload.region !== user.region) return null;
+    return JSON.stringify([payload.region, payload.sub]);
+  } catch { return null; }
+}
+
+const scopedKey = (owner: string, lessonModeId: string) => JSON.stringify([owner, lessonModeId]);
 
 function openDatabase(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -44,31 +63,44 @@ function transact<T>(
 }
 
 export function savePendingReadingAudio(value: PendingReadingAudio): Promise<void> {
+  const owner = getPendingReadingOwner();
+  if (!owner) return Promise.reject(new Error('Sign in to save this recording'));
   return transact<void>('readwrite', (store, resolve, reject) => {
-    const request = store.put(value);
+    if (getPendingReadingOwner() !== owner) { reject(new Error('Account changed')); return; }
+    const request = store.put({ ...value, ownerKey: owner, lessonModeId: scopedKey(owner, value.lessonModeId) });
     request.onsuccess = () => resolve();
     request.onerror = () => reject(request.error);
   });
 }
 
 export function loadPendingReadingAudio(lessonModeId: string): Promise<PendingReadingAudio | null> {
+  const owner = getPendingReadingOwner();
+  if (!owner) return Promise.resolve(null);
   return transact<PendingReadingAudio | null>('readonly', (store, resolve, reject) => {
-    const request = store.get(lessonModeId);
-    request.onsuccess = () => resolve((request.result as PendingReadingAudio | undefined) ?? null);
+    const request = store.get(scopedKey(owner, lessonModeId));
+    request.onsuccess = () => {
+      const value = request.result as PendingReadingAudio | undefined;
+      const age = value ? Date.now() - Date.parse(value.createdAt) : NaN;
+      resolve(value?.ownerKey === owner && Number.isFinite(age) && age >= 0 && age <= MAX_DRAFT_AGE_MS
+        ? { ...value, lessonModeId } : null);
+    };
     request.onerror = () => reject(request.error);
-  });
+  }).then(value => getPendingReadingOwner() === owner ? value : null);
 }
 
 export function removePendingReadingAudio(lessonModeId: string, id: string): Promise<void> {
+  const owner = getPendingReadingOwner();
+  if (!owner) return Promise.resolve();
   return transact<void>('readwrite', (store, resolve, reject) => {
-    const current = store.get(lessonModeId);
+    const key = scopedKey(owner, lessonModeId);
+    const current = store.get(key);
     current.onerror = () => reject(current.error);
     current.onsuccess = () => {
       if ((current.result as PendingReadingAudio | undefined)?.id !== id) {
         resolve();
         return;
       }
-      const removal = store.delete(lessonModeId);
+      const removal = store.delete(key);
       removal.onsuccess = () => resolve();
       removal.onerror = () => reject(removal.error);
     };
