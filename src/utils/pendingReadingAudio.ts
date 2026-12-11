@@ -15,8 +15,15 @@ const MAX_DRAFT_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 export function getPendingReadingOwner(): string | null {
   try {
     const user = JSON.parse(localStorage.getItem('AiTutorUser') || 'null');
-    if (!localStorage.getItem('accessToken') || !user?.id || !user?.region) return null;
-    return JSON.stringify([user.region, user.id]);
+    const token = localStorage.getItem('accessToken');
+    if (!token || !user?.id) return null;
+    const encoded = token.split('.')[1]?.replace(/-/g, '+').replace(/_/g, '/');
+    if (!encoded) return null;
+    // Decoding is only for cache ownership, never server authorization.
+    const payload = JSON.parse(atob(encoded));
+    if (payload.sub !== user.id || !['ROW', 'SAUDI'].includes(payload.region)) return null;
+    if (user.region && payload.region !== user.region) return null;
+    return JSON.stringify([payload.region, payload.sub]);
   } catch { return null; }
 }
 
