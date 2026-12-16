@@ -3,10 +3,17 @@ const assert = require("node:assert/strict");
 const base =
   process.env.READING_PREVIEW_URL || "http://127.0.0.1:5197/reading-demo";
 (async () => {
-  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  const browser = await chromium.launch({
+    channel: "chrome",
+    headless: true,
+    args: [
+      "--use-fake-ui-for-media-stream",
+      "--use-fake-device-for-media-stream",
+    ],
+  });
   try {
     for (const translated of [false, true]) {
-      const context = await browser.newContext();
+      const context = await browser.newContext({ permissions: ["microphone"] });
       await context.addInitScript(() =>
         sessionStorage.setItem(
           "zayd-public-reading-session",
@@ -60,6 +67,20 @@ const base =
       };
       await page.route("**/api/v1/public-reading/**", async (route) => {
         const req = route.request();
+        if (req.url().endsWith("/lessons"))
+          return route.fulfill({
+            json: [
+              {
+                id: "marathon-g1-v1",
+                title: "Demo",
+                grade: 1,
+                sentenceCount: 6,
+                questionCount: 3,
+              },
+            ],
+          });
+        if (req.url().endsWith("/sessions"))
+          return route.fulfill({ json: { ...view, token: "a".repeat(64) } });
         let data = view;
         if (req.url().includes("/reports/")) data = report;
         else if (req.method() === "POST")
@@ -76,6 +97,9 @@ const base =
         });
       });
       await page.goto(base);
+      await page
+        .getByRole("button", { name: "ابدأ التجربة", exact: true })
+        .click();
       await page.getByLabel("اسم الطالب").fill("طالب تجريبي");
       await page.getByLabel("رقم التواصل").fill("512345678");
       if (translated)

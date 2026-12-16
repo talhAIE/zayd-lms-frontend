@@ -694,3 +694,44 @@
   outline: 3px solid #60a5fa;
   outline-offset: 3px;
 }
+.prd-lessons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+.prd-lessons button {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  border: 1px solid #d4e1f2;
+  border-radius: 16px;
+  padding: 20px 12px;
+  background: #f8fbff;
+  color: #20334f;
+}
+.prd-lessons button[aria-pressed="true"] {
+  border: 2px solid #2563eb;
+  background: #eff6ff;
+}
+.prd-lessons strong {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.prd-lessons small {
+  margin: 0;
+  font-size: 11px;
+}
+.prd-lessons span {
+  color: #2563eb;
+  font-weight: bold;
+}
+@media (max-width: 700px) {
+  .prd-lessons {
+    grid-template-columns: 1fr;
+  }
+  .prd-lessons button {
+    gap: 7px;
+    padding: 14px;
+  }
+}

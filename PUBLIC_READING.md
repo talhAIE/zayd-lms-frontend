@@ -1,5 +1,23 @@
 # Public simplified reading
 
+Current restart behavior: every route visit, logo click or page reload opens the
+lesson chooser and clears the tab's previous attempt reference. Starting a selected
+lesson creates a new backend session at sentence one. Previous results and PDF
+links are preserved server-side, but old quiz/contact/report screens do not resume
+automatically. Request retries within the current visit still work. This supersedes
+the earlier reload/resume descriptions below. Run
+`node dev/public-reading/restart-check.cjs` for regression coverage.
+
+Current client content: the welcome page now offers all three Grade 1–3 Marathon
+lessons. Any visitor can choose any grade without login. `GET /lessons` exposes
+safe summaries; `POST /sessions` includes `lessonId`. Grade 1 has 6 sentences/3
+MCQs, Grade 2 has 8/3, Grade 3 has 10/4. Titles, progress counters and report grade
+follow the chosen content. Old sessions retain their own content. Closing a report
+returns to the chooser. Deploy with the matching backend update after publication.
+Run `node dev/public-reading/marathon-check.cjs` for all three synthetic journeys.
+
+Earlier single-Friends references below are the original pilot history.
+
 Branch: `feat/public-reading-demo`; direct public route: `/reading-demo`.
 Deploy with the matching backend branch. No login or normal LMS student layout is
 used. Existing Primary and Arabic routes remain intact. There is no engagement
@@ -50,10 +68,10 @@ normal DOM and with translated text-node replacements. The Arabic mode declares
 spans prevent external translation wrappers from breaking React insertions. A
 scoped error boundary offers saved-progress recovery instead of a blank app.
 
-Saudi contact form: fixed `+966` prefix with exactly nine digits beginning with 5.
+Saudi contact form: fixed `+966` prefix with exactly nine digits; the first digit is unrestricted.
 Pasting a complete valid local/international Saudi number normalizes the field.
 Incomplete numbers cannot be submitted; the backend independently enforces the
-same rule and saves `+9665XXXXXXXX` to reports and spreadsheet delivery. Existing
+same rule and saves `+966XXXXXXXXX` to reports and spreadsheet delivery. Existing
 saved finish requests restore contact inputs and offer an explicit edit action
 after checking current server state; completed reports remain recoverable.
 `node dev/public-reading/phone-check.cjs` covers missing digits, canonical request

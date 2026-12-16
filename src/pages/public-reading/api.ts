@@ -27,6 +27,13 @@ export interface DemoView {
   notice: string | null;
   token?: string;
 }
+export interface ReadingLesson {
+  id: string;
+  title: string;
+  grade: number;
+  sentenceCount: number;
+  questionCount: number;
+}
 export interface Report {
   id: string;
   name: string;

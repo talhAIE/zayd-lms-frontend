@@ -16,8 +16,7 @@ export class PublicReadingBoundary extends Component<
           <section className="prd-card" role="alert">
             <h1>تعذر عرض الصفحة</h1>
             <p>
-              أعد تحميل الصفحة لاستعادة التقدم المحفوظ أو التقرير. لا تحتاج إلى
-              إعادة الدرس.
+              أعد تحميل الصفحة لبدء تجربة جديدة. تبقى التقارير المكتملة محفوظة.
             </p>
             <button
               className="prd-primary"

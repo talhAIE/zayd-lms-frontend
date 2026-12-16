@@ -64,8 +64,8 @@ const path = require("node:path");
         path: path.join(out, `quiz-${viewport.width}.png`),
         fullPage: true,
       });
-      for (let i = 0; i < 4; i++) {
-        await page.getByText(`السؤال ${i + 1} من 4`, { exact: true }).waitFor();
+      for (let i = 0; i < 3; i++) {
+        await page.getByText(`السؤال ${i + 1} من 3`, { exact: true }).waitFor();
         await page.locator(".prd-options button").first().click();
       }
       await page.getByLabel("اسم الطالب").fill("يامن محمد");
@@ -77,7 +77,7 @@ const path = require("node:path");
         .getByRole("heading", { name: "تقرير تقييم القراءة", exact: true })
         .waitFor({ timeout: 30000 });
       await page.getByText("يامن محمد", { exact: true }).waitFor();
-      assert.equal(await page.locator(".prd-answer").count(), 4);
+      assert.equal(await page.locator(".prd-answer").count(), 3);
       assert.equal(
         await page.evaluate(
           () => document.documentElement.scrollWidth > window.innerWidth,
@@ -127,14 +127,12 @@ const path = require("node:path");
           .toString(),
         "%PDF",
       );
-      await page.reload();
-      await page
-        .getByRole("heading", { name: "تقرير تقييم القراءة", exact: true })
-        .waitFor();
       await page.getByRole("button", { name: "إغلاق", exact: true }).click();
       await page
         .getByRole("heading", { name: "شكراً لمشاركتك!", exact: true })
         .waitFor();
+      await page.reload();
+      await page.locator(".prd-lessons button").nth(2).waitFor();
       assert.deepEqual(errors, []);
       console.log(
         `PASS ${viewport.width}: six readings, quiz, contact, report, PDF download, refresh, close`,

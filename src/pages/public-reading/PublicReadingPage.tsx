@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import {
   Mic,
   Headphones,
@@ -18,6 +19,7 @@ import {
   type DemoView,
   type Pending,
   type Report,
+  type ReadingLesson,
 } from "./api";
 import "./public-reading.css";
 import { PublicReadingBoundary } from "./PublicReadingBoundary";
@@ -26,13 +28,17 @@ import { normalizeSaudiMobile } from "./phone";
 const savedKey = "zayd-public-reading-session";
 type Credential = { id: string; token: string };
 export default function PublicReadingPage() {
+  const location = useLocation();
   return (
-    <PublicReadingBoundary>
+    <PublicReadingBoundary key={location.key}>
       <PublicReadingExperience />
     </PublicReadingBoundary>
   );
 }
 function PublicReadingExperience() {
+  const [lessons, setLessons] = useState<ReadingLesson[]>([]),
+    [selectedLesson, setSelectedLesson] = useState(""),
+    [catalogLoading, setCatalogLoading] = useState(true);
   const [view, setView] = useState<DemoView | null>(null),
     [report, setReport] = useState<Report | null>(null),
     [issue, setIssue] = useState(""),
@@ -170,49 +176,21 @@ function PublicReadingExperience() {
   }
   useEffect(() => {
     mounted.current = true;
-    const abort = new AbortController();
+    // A route visit/reload always begins a new attempt. Keep persisted reports intact.
     try {
-      const c = JSON.parse(
+      const previous = JSON.parse(
         sessionStorage.getItem(savedKey) || "null",
       ) as Credential | null;
-      if (c?.id && c.token) {
-        owner.current = c;
-        setBusy(true);
-        void request<DemoView>(
-          `/sessions/${c.id}`,
-          c.token,
-          undefined,
-          false,
-          abort.signal,
-        )
-          .then(async (v) => {
-            const p = await pendingStore("get", c.id);
-            if (abort.signal.aborted) return;
-            adopt(v);
-            if (p && p.revision >= v.revision) {
-              setPending(p);
-              if (p.action === "finish") {
-                setName(p.name ?? "");
-                setPhone(
-                  normalizeSaudiMobile(p.phone)?.slice(4) ?? p.phone ?? "",
-                );
-              }
-              setIssue("يوجد طلب محفوظ. أعد إرساله للمتابعة.");
-            } else if (p) await pendingStore("delete", c.id);
-          })
-          .catch((e) => {
-            if (!abort.signal.aborted) setIssue((e as Error).message);
-          })
-          .finally(() => {
-            if (!abort.signal.aborted) setBusy(false);
-          });
-      }
-    } catch {
       sessionStorage.removeItem(savedKey);
+      if (previous?.id)
+        void pendingStore("delete", previous.id).catch(() => undefined);
+    } catch {
+      /* Storage may be unavailable; no prior attempt is restored. */
     }
+    owner.current = null;
+    current.current = null;
     return () => {
       mounted.current = false;
-      abort.abort();
       release();
       for (const url of urls.current) URL.revokeObjectURL(url);
       urls.current.clear();
@@ -280,7 +258,41 @@ function PublicReadingExperience() {
       });
     return () => abort.abort();
   }, [view?.sentence?.id, view?.question?.id]);
+  useEffect(() => {
+    if (view) {
+      setCatalogLoading(false);
+      return;
+    }
+    const abort = new AbortController();
+    setCatalogLoading(true);
+    void request<ReadingLesson[]>(
+      "/lessons",
+      undefined,
+      undefined,
+      false,
+      abort.signal,
+    )
+      .then((list) => {
+        if (abort.signal.aborted) return;
+        if (!Array.isArray(list)) throw new Error("تعذر تحميل الدروس.");
+        setLessons(list);
+        setSelectedLesson((previous) =>
+          list.some((l) => l.id === previous) ? previous : (list[0]?.id ?? ""),
+        );
+      })
+      .catch((e) => {
+        if (!abort.signal.aborted) setIssue((e as Error).message);
+      })
+      .finally(() => {
+        if (!abort.signal.aborted) setCatalogLoading(false);
+      });
+    return () => abort.abort();
+  }, [view?.id]);
   async function begin() {
+    if (!selectedLesson || !lessons.some((l) => l.id === selectedLesson)) {
+      setIssue("اختر الدرس أولاً.");
+      return;
+    }
     setIssue("");
     setBusy(true);
     try {
@@ -293,7 +305,9 @@ function PublicReadingExperience() {
         release();
         return;
       }
-      const v = await request<DemoView>("/sessions", undefined, {});
+      const v = await request<DemoView>("/sessions", undefined, {
+        lessonId: selectedLesson,
+      });
       if (!mounted.current) {
         release();
         return;
@@ -559,7 +573,7 @@ function PublicReadingExperience() {
             <div className="prd-eyebrow">مع زيد، أستطيع أن أقرأ</div>
             <h1>{closed ? "شكراً لمشاركتك!" : "استمع. اقرأ. تألّق."}</h1>
             <p>
-              درس قصير عن الأصدقاء، صور ملوّنة وأسئلة بسيطة.
+              اختر أحد دروس الصفوف الأول والثاني والثالث، مع صور وأسئلة فهم.
               <br />
               استمع إلى الجملة ثم اقرأها. سننتقل معك تلقائياً.
             </p>
@@ -577,9 +591,30 @@ function PublicReadingExperience() {
                 اختبر فهمك
               </span>
             </div>
+            <div className="prd-lessons" role="group" aria-label="اختر الدرس">
+              {catalogLoading ? (
+                <p role="status">جارٍ تحميل الدروس…</p>
+              ) : (
+                lessons.map((lesson) => (
+                  <button
+                    key={lesson.id}
+                    type="button"
+                    aria-pressed={selectedLesson === lesson.id}
+                    onClick={() => setSelectedLesson(lesson.id)}
+                    disabled={busy}
+                  >
+                    <span>الصف {lesson.grade}</span>
+                    <strong dir="ltr">{lesson.title}</strong>
+                    <small>
+                      {lesson.sentenceCount} جمل · {lesson.questionCount} أسئلة
+                    </small>
+                  </button>
+                ))
+              )}
+            </div>
             <button
               className="prd-primary"
-              disabled={busy}
+              disabled={busy || catalogLoading || !selectedLesson}
               onClick={() => void begin()}
             >
               {busy ? <LoaderCircle className="prd-spin" /> : <Play />}
@@ -717,7 +752,7 @@ function PublicReadingExperience() {
                 e.preventDefault();
                 const full = normalizeSaudiMobile(phone);
                 if (!full) {
-                  setIssue("أدخل ٩ أرقام تبدأ بالرقم ٥ بعد رمز الدولة +966.");
+                  setIssue("أدخل ٩ أرقام بعد رمز الدولة +966.");
                   return;
                 }
                 intent("finish", { name, phone: full });
@@ -743,12 +778,12 @@ function PublicReadingExperience() {
                     type="tel"
                     dir="ltr"
                     inputMode="numeric"
-                    pattern="5[0-9]{8}"
+                    pattern="[0-9]{9}"
                     minLength={9}
                     maxLength={9}
                     autoComplete="tel-national"
-                    placeholder="5XXXXXXXX"
-                    title="٩ أرقام تبدأ بالرقم ٥"
+                    placeholder="XXXXXXXXX"
+                    title="٩ أرقام"
                     value={phone}
                     onChange={(e) => {
                       const value = e.target.value;
@@ -775,7 +810,7 @@ function PublicReadingExperience() {
                   />
                 </span>
                 <span className="prd-note">
-                  أدخل ٩ أرقام تبدأ بـ ٥. سيُحفظ الرقم كاملاً مع +966.
+                  أدخل ٩ أرقام. سيُحفظ الرقم كاملاً مع +966.
                 </span>
               </label>
               <p className="prd-note">
@@ -823,7 +858,9 @@ function PublicReadingExperience() {
           <section key="reading" className="prd-player">
             <div className="prd-player-title">
               <div>
-                <span className="prd-eyebrow">أصدقاء · Friends</span>
+                <span className="prd-eyebrow">
+                  الصف {view.grade} · <span dir="ltr">{view.title}</span>
+                </span>
                 <h1>هيا نقرأ معاً</h1>
               </div>
               <span className="prd-pill">
