@@ -1,0 +1,33 @@
+/** Adaptive v1 learner-safe contracts. Private authoring packages are never wire DTOs. */
+export const ADAPTIVE_API = '/api/v1/adaptive-learning';
+export type AdaptiveId = string; // UUID for runtime entities; taxonomy codes remain opaque strings.
+export type AdaptiveErrorCode = 'AD_DISABLED'|'AD_UNAUTHORIZED'|'AD_NOT_FOUND'|'AD_UNAVAILABLE'|'AD_CONTENT_NOT_READY'|'AD_INVALID_REQUEST'|'AD_REVISION_CONFLICT'|'AD_REQUEST_CONFLICT'|'AD_PHASE_CONFLICT'|'AD_CONTENT_EXHAUSTED'|'AD_RATE_LIMITED';
+export interface AdaptiveError {status:false;error:{code:AdaptiveErrorCode;message:string}}
+export interface AdaptiveEnvelope<T>{status:true;data:T}
+export interface AdaptiveOwner {userId:string;region:'ROW';programId:string}
+export interface AdaptiveMutation {requestId:string;expectedRevision:number}
+export interface AdaptiveStart {requestId:string;versionId:string}
+export type AdaptiveMode='diagnostic'|'practice'|'mastery';
+export type AdaptivePhase='active'|'submitted'|'completed'|'expired'|'abandoned';
+export type AdaptiveReadiness='unknown'|'weak'|'ready'|'locked';
+export type AdaptiveLearningStatus='not_started'|'in_progress'|'proficient'|'mastered'|'teacher_placed';
+export interface AdaptiveVersion {contentVersionId:string;taxonomyVersionId:string;policyVersionId:string}
+export interface AdaptiveProgram {id:string;code:'STEP';title:string;available:boolean;version:AdaptiveVersion|null}
+export interface AdaptiveSkill {id:string;parentId:string|null;title:string;isLeaf:boolean;readiness:AdaptiveReadiness;status:AdaptiveLearningStatus;practiceScore:number;verifiedMastery:boolean;reason:string|null}
+export interface AdaptivePathItem {id:string;skillId:string;order:number;state:'queued'|'active'|'completed'|'blocked'|'bypassed';source:'diagnostic'|'practice'|'teacher';reason:string}
+export interface AdaptivePath {id:string;revision:number;version:AdaptiveVersion;items:AdaptivePathItem[]}
+export interface AdaptiveQuestion {id:string;skillId:string;prompt:string;instruction?:string;options:Array<{id:string;label:string;text:string}>;stimulusId:string|null}
+export interface AdaptiveStimulus {id:string;kind:'text'|'image'|'audio';text?:string;assetId?:string}
+export interface AdaptiveSession {id:string;owner:AdaptiveOwner;version:AdaptiveVersion;mode:AdaptiveMode;phase:AdaptivePhase;revision:number;currentQuestion:(AdaptiveQuestion&{servedItemId:string})|null;stimulus:AdaptiveStimulus|null;answeredCount:number;maximumQuestions:number;deadline:string|null;lastSavedAt:string}
+export interface AdaptiveAnswer extends AdaptiveMutation {servedItemId:string;optionId:string}
+export interface AdaptivePracticeFeedback {attemptId:string;isCorrect:boolean;explanation:string|null;pointsDelta:number;practiceScore:number;difficultyTier:number;assisted:boolean;masteryEligible:boolean}
+/** Evaluations return session state only, never correctness/keys/hints until finalized. */
+export type AdaptiveAnswerResponse={session:AdaptiveSession;feedback:null}|{session:AdaptiveSession&{mode:'practice'};feedback:AdaptivePracticeFeedback};
+export interface AdaptiveFinish extends AdaptiveMutation {} // No client scores or correctness accepted.
+export interface AdaptiveResult {sessionId:string;mode:AdaptiveMode;completedAt:string;coverage:'sufficient'|'insufficient';branches:Array<{skillId:string;theta:number|null;answered:number}>;mastery:{correct:number;total:5;passed:boolean}|null;version:AdaptiveVersion}
+export interface AdaptiveMediaRequest {sessionId:string;assetId:string}
+export interface AdaptiveResource {id:string;skillId:string;kind:'concept'|'pdf'|'video';title:string;assetId:string|null;text:string|null;durationSeconds:number|null}
+export interface AdaptiveTutorRequest extends AdaptiveMutation {skillId:string;practiceSessionId:string;text:string}
+export interface AdaptiveOverride extends AdaptiveMutation {studentId:string;skillId:string;action:'reorder_path'|'assign_skill'|'unlock_dependency'|'teacher_placed_status';reason:string;position?:number}
+export interface AdaptiveTeacherRow {studentId:string;diagnosticAt:string|null;verifiedMastered:number;eligibleLeaves:number;currentSkillId:string|null;needsHelp:boolean}
+export interface AdaptivePage<T>{items:T[];nextCursor:string|null}

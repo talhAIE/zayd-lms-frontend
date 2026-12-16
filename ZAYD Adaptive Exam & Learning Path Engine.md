@@ -2,7 +2,7 @@
 
 ## Implementation plan
 
-Status: Phases 0 and 1 complete — dedicated branches/worktrees, baseline/isolation evidence, frozen v1 engineering rules, draft STEP inventory and synthetic acceptance package prepared. Phase 2 and application runtime implementation have not started. See `docs/adaptive-learning/PHASE1_STATUS.md`, `PHASE1_VERIFICATION.json`, `DECISIONS_V1.md` and `policy-v1.json` in both adaptive repositories. Real source content remains academically unapproved and unpublished; inherited Phase 0 failures remain recorded.
+Status: Phases 0–1 complete. Phase 2 contracts, access, default-off gates, same-database schema previews and repository adapter are implemented; Phase 2 acceptance is blocked on disposable SQL Server execution because no local SQL Server/Docker environment is available. See `docs/adaptive-learning/PHASE2_STATUS.md` and `PHASE2_VERIFICATION.json`. No adaptive endpoints/UI are mounted, no production schema is applied, and Phase 3 has not started. Source academic approval and inherited Phase 0 failures remain open.
 
 Prepared: 16 December 2026.
 
@@ -297,11 +297,11 @@ Exit: implementable rulebook, content gap report, schema-neutral package format 
 
 ### Phase 2 — Contracts, isolated schema and access
 
-- [ ] Define shared frontend/backend contracts, errors, phase transitions, ownership, stable IDs and idempotent mutations.
-- [ ] Add default-off feature flags and explicit regional/program/teacher access policies.
-- [ ] Prepare adaptive-owned models, additive SQL migrations, constraints, indexes and offline provisioning/rollback previews.
-- [ ] Build repository adapters and integration tests against a disposable instance of the chosen database provider; include nullable dates, JSON and concurrent mutations.
-- [ ] Freeze versioning/publication, private answer-key projection and media access contracts.
+- [x] Define shared frontend/backend contracts, errors, phase transitions, ownership, stable IDs and idempotent mutations.
+- [x] Add default-off feature flags and explicit regional/program/teacher access policies.
+- [x] Prepare adaptive-owned models, additive SQL migrations, constraints, indexes and offline provisioning/rollback previews.
+- [ ] Repository adapter and guarded disposable-SQL-Server tests are implemented; actual provider execution remains blocked (no local SQL Server/Docker available). Nullable dates, JSON, CAS concurrency and receipts must pass on that provider before Phase 2 acceptance.
+- [x] Freeze versioning/publication, private answer-key projection and media access contracts.
 
 Exit: schemas/contracts/access pass offline and disposable-database checks; no existing table altered; disabled mode causes no feature startup write/connection/import.
 
