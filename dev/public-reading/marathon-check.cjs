@@ -99,10 +99,11 @@ const path = require("node:path");
       const bytes = await pdf.body();
       assert.equal(bytes.subarray(0, 4).toString(), "%PDF");
       fs.writeFileSync(path.join(out, `marathon-g${grade}.pdf`), bytes);
-      await page.reload();
-      await page.locator(".prd-report").waitFor();
       await page.getByRole("button", { name: "إغلاق", exact: true }).click();
       await page.locator(".prd-lessons button").nth(2).waitFor();
+      await page.reload();
+      await page.locator(".prd-lessons button").nth(2).waitFor();
+      assert.equal(await page.locator(".prd-report,.prd-details").count(), 0);
       assert.deepEqual(errors, []);
       await ctx.close();
       console.log(

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import {
   Mic,
   Headphones,
@@ -27,8 +28,9 @@ import { normalizeSaudiMobile } from "./phone";
 const savedKey = "zayd-public-reading-session";
 type Credential = { id: string; token: string };
 export default function PublicReadingPage() {
+  const location = useLocation();
   return (
-    <PublicReadingBoundary>
+    <PublicReadingBoundary key={location.key}>
       <PublicReadingExperience />
     </PublicReadingBoundary>
   );
@@ -174,49 +176,21 @@ function PublicReadingExperience() {
   }
   useEffect(() => {
     mounted.current = true;
-    const abort = new AbortController();
+    // A route visit/reload always begins a new attempt. Keep persisted reports intact.
     try {
-      const c = JSON.parse(
+      const previous = JSON.parse(
         sessionStorage.getItem(savedKey) || "null",
       ) as Credential | null;
-      if (c?.id && c.token) {
-        owner.current = c;
-        setBusy(true);
-        void request<DemoView>(
-          `/sessions/${c.id}`,
-          c.token,
-          undefined,
-          false,
-          abort.signal,
-        )
-          .then(async (v) => {
-            const p = await pendingStore("get", c.id);
-            if (abort.signal.aborted) return;
-            adopt(v);
-            if (p && p.revision >= v.revision) {
-              setPending(p);
-              if (p.action === "finish") {
-                setName(p.name ?? "");
-                setPhone(
-                  normalizeSaudiMobile(p.phone)?.slice(4) ?? p.phone ?? "",
-                );
-              }
-              setIssue("يوجد طلب محفوظ. أعد إرساله للمتابعة.");
-            } else if (p) await pendingStore("delete", c.id);
-          })
-          .catch((e) => {
-            if (!abort.signal.aborted) setIssue((e as Error).message);
-          })
-          .finally(() => {
-            if (!abort.signal.aborted) setBusy(false);
-          });
-      }
-    } catch {
       sessionStorage.removeItem(savedKey);
+      if (previous?.id)
+        void pendingStore("delete", previous.id).catch(() => undefined);
+    } catch {
+      /* Storage may be unavailable; no prior attempt is restored. */
     }
+    owner.current = null;
+    current.current = null;
     return () => {
       mounted.current = false;
-      abort.abort();
       release();
       for (const url of urls.current) URL.revokeObjectURL(url);
       urls.current.clear();

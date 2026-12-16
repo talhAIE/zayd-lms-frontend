@@ -127,14 +127,12 @@ const path = require("node:path");
           .toString(),
         "%PDF",
       );
-      await page.reload();
-      await page
-        .getByRole("heading", { name: "تقرير تقييم القراءة", exact: true })
-        .waitFor();
       await page.getByRole("button", { name: "إغلاق", exact: true }).click();
       await page
         .getByRole("heading", { name: "شكراً لمشاركتك!", exact: true })
         .waitFor();
+      await page.reload();
+      await page.locator(".prd-lessons button").nth(2).waitFor();
       assert.deepEqual(errors, []);
       console.log(
         `PASS ${viewport.width}: six readings, quiz, contact, report, PDF download, refresh, close`,

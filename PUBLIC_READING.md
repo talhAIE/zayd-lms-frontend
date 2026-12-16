@@ -1,5 +1,13 @@
 # Public simplified reading
 
+Current restart behavior: every route visit, logo click or page reload opens the
+lesson chooser and clears the tab's previous attempt reference. Starting a selected
+lesson creates a new backend session at sentence one. Previous results and PDF
+links are preserved server-side, but old quiz/contact/report screens do not resume
+automatically. Request retries within the current visit still work. This supersedes
+the earlier reload/resume descriptions below. Run
+`node dev/public-reading/restart-check.cjs` for regression coverage.
+
 Current client content: the welcome page now offers all three Grade 1–3 Marathon
 lessons. Any visitor can choose any grade without login. `GET /lessons` exposes
 safe summaries; `POST /sessions` includes `lessonId`. Grade 1 has 6 sentences/3

@@ -43,7 +43,8 @@ const assert = require("node:assert/strict");
     assert(lost);
     await page.reload();
     await page
-      .getByText("الجملة 2 من 6", { exact: true })
+      .locator(".prd-lessons button")
+      .nth(2)
       .waitFor({ timeout: 30000 });
     assert.equal(
       await page
@@ -51,10 +52,9 @@ const assert = require("node:assert/strict");
         .count(),
       0,
     );
-    await page.getByRole("button", { name: "متابعة", exact: true }).waitFor();
     await context.close();
     console.log(
-      "PASS: lost recording reply + refresh reconciles committed sentence without duplicate upload",
+      "PASS: refresh abandons the previous recording request and returns to a fresh chooser",
     );
     const blocked = await browser.newContext({ permissions: ["microphone"] });
     await blocked.addInitScript(() => {
