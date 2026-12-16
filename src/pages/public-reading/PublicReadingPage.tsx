@@ -20,10 +20,19 @@ import {
   type Report,
 } from "./api";
 import "./public-reading.css";
+import { PublicReadingBoundary } from "./PublicReadingBoundary";
+import { normalizeSaudiMobile } from "./phone";
 
 const savedKey = "zayd-public-reading-session";
 type Credential = { id: string; token: string };
 export default function PublicReadingPage() {
+  return (
+    <PublicReadingBoundary>
+      <PublicReadingExperience />
+    </PublicReadingBoundary>
+  );
+}
+function PublicReadingExperience() {
   const [view, setView] = useState<DemoView | null>(null),
     [report, setReport] = useState<Report | null>(null),
     [issue, setIssue] = useState(""),
@@ -182,6 +191,12 @@ export default function PublicReadingPage() {
             adopt(v);
             if (p && p.revision >= v.revision) {
               setPending(p);
+              if (p.action === "finish") {
+                setName(p.name ?? "");
+                setPhone(
+                  normalizeSaudiMobile(p.phone)?.slice(4) ?? p.phone ?? "",
+                );
+              }
               setIssue("يوجد طلب محفوظ. أعد إرساله للمتابعة.");
             } else if (p) await pendingStore("delete", c.id);
           })
@@ -486,10 +501,28 @@ export default function PublicReadingPage() {
     setIssue("");
     setPending(null);
   }
+  async function editContact() {
+    const c = owner.current;
+    if (!c || !pending || pending.action !== "finish" || busy) return;
+    setBusy(true);
+    try {
+      const latest = await request<DemoView>(`/sessions/${c.id}`, c.token);
+      adopt(latest);
+      if (latest.phase === "details" || latest.phase === "completed") {
+        await pendingStore("delete", c.id);
+        setPending(null);
+        setIssue("");
+      }
+    } catch (e) {
+      setIssue((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
   const paused =
     mode === "paused" || (view?.phase === "reading" && !stream.current?.active);
   return (
-    <main className="prd" dir="rtl">
+    <main className="prd notranslate" dir="rtl" lang="ar" translate="no">
       <header className="prd-nav">
         <a href="/reading-demo" aria-label="زيد">
           <img src="/favicons/zayd-logo.png" alt="زيد" />
@@ -506,6 +539,11 @@ export default function PublicReadingPage() {
                 إعادة إرسال المحفوظ
               </button>
             )}
+            {pending?.action === "finish" && view?.phase === "details" && (
+              <button disabled={busy} onClick={() => void editContact()}>
+                تعديل بيانات التواصل
+              </button>
+            )}
             {view && !report && (
               <button disabled={busy} onClick={() => void refresh()}>
                 تحديث التقدم
@@ -517,7 +555,7 @@ export default function PublicReadingPage() {
           </div>
         )}
         {!view ? (
-          <section className="prd-welcome">
+          <section key="welcome" className="prd-welcome">
             <div className="prd-eyebrow">مع زيد، أستطيع أن أقرأ</div>
             <h1>{closed ? "شكراً لمشاركتك!" : "استمع. اقرأ. تألّق."}</h1>
             <p>
@@ -545,12 +583,12 @@ export default function PublicReadingPage() {
               onClick={() => void begin()}
             >
               {busy ? <LoaderCircle className="prd-spin" /> : <Play />}
-              {busy ? "جارٍ الاستعداد…" : "ابدأ التجربة"}
+              <span>{busy ? "جارٍ الاستعداد…" : "ابدأ التجربة"}</span>
             </button>
             <small>ستحتاج إلى السماح بالميكروفون. لا يتطلب تسجيل دخول.</small>
           </section>
         ) : report ? (
-          <section className="prd-result">
+          <section key="report" className="prd-result">
             <div className="prd-report" dir="rtl">
               <div className="prd-report-head">
                 <img src="/favicons/zayd-logo.png" alt="زيد" />
@@ -654,7 +692,7 @@ export default function PublicReadingPage() {
             </div>
           </section>
         ) : view.phase === "completed" ? (
-          <section className="prd-card">
+          <section key="report-loading" className="prd-card">
             <LoaderCircle className="prd-spin" />
             <h1>جارٍ إعداد تقريرك…</h1>
             <button
@@ -668,7 +706,7 @@ export default function PublicReadingPage() {
             </button>
           </section>
         ) : view.phase === "details" ? (
-          <section className="prd-details prd-card">
+          <section key="details" className="prd-details prd-card">
             <div className="prd-success">
               <Check />
             </div>
@@ -677,7 +715,12 @@ export default function PublicReadingPage() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                intent("finish", { name, phone });
+                const full = normalizeSaudiMobile(phone);
+                if (!full) {
+                  setIssue("أدخل ٩ أرقام تبدأ بالرقم ٥ بعد رمز الدولة +966.");
+                  return;
+                }
+                intent("finish", { name, phone: full });
               }}
             >
               <label>
@@ -693,16 +736,47 @@ export default function PublicReadingPage() {
               </label>
               <label>
                 رقم التواصل
-                <input
-                  required
-                  type="tel"
-                  dir="ltr"
-                  minLength={7}
-                  maxLength={24}
-                  autoComplete="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                />
+                <span className="prd-phone" dir="ltr">
+                  <span aria-hidden="true">+966</span>
+                  <input
+                    required
+                    type="tel"
+                    dir="ltr"
+                    inputMode="numeric"
+                    pattern="5[0-9]{8}"
+                    minLength={9}
+                    maxLength={9}
+                    autoComplete="tel-national"
+                    placeholder="5XXXXXXXX"
+                    title="٩ أرقام تبدأ بالرقم ٥"
+                    value={phone}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      setPhone(
+                        normalizeSaudiMobile(value)?.slice(4) ??
+                          value
+                            .replace(/[٠-٩۰-۹]/g, (c) =>
+                              String(
+                                c.charCodeAt(0) - (c <= "٩" ? 0x660 : 0x6f0),
+                              ),
+                            )
+                            .replace(/[^0-9]/g, ""),
+                      );
+                    }}
+                    onPaste={(e) => {
+                      const normalized = normalizeSaudiMobile(
+                        e.clipboardData.getData("text"),
+                      );
+                      if (normalized) {
+                        e.preventDefault();
+                        setPhone(normalized.slice(4));
+                      }
+                    }}
+                  />
+                </span>
+                <span className="prd-note">
+                  أدخل ٩ أرقام تبدأ بـ ٥. سيُحفظ الرقم كاملاً مع +966.
+                </span>
               </label>
               <p className="prd-note">
                 عند إنشاء التقرير، سيُحفظ الاسم والرقم والنتائج لدى الجهة
@@ -710,12 +784,12 @@ export default function PublicReadingPage() {
               </p>
               <button className="prd-primary" disabled={busy || !!pending}>
                 {busy ? <LoaderCircle className="prd-spin" /> : <ArrowLeft />}
-                إنشاء تقريري
+                <span>إنشاء تقريري</span>
               </button>
             </form>
           </section>
         ) : view.phase === "quiz" ? (
-          <section className="prd-quiz prd-card">
+          <section key="quiz" className="prd-quiz prd-card">
             <span className="prd-eyebrow">لنرَ ماذا تعلمت</span>
             <h1>اختبار الفهم</h1>
             <p>
@@ -746,7 +820,7 @@ export default function PublicReadingPage() {
             <small>اختر إجابة واحدة للانتقال إلى السؤال التالي.</small>
           </section>
         ) : (
-          <section className="prd-player">
+          <section key="reading" className="prd-player">
             <div className="prd-player-title">
               <div>
                 <span className="prd-eyebrow">أصدقاء · Friends</span>

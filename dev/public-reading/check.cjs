@@ -69,7 +69,7 @@ const path = require("node:path");
         await page.locator(".prd-options button").first().click();
       }
       await page.getByLabel("اسم الطالب").fill("يامن محمد");
-      await page.getByLabel("رقم التواصل").fill("+923001234567");
+      await page.getByLabel("رقم التواصل").fill("512345678");
       await page
         .getByRole("button", { name: "إنشاء تقريري", exact: true })
         .click();
