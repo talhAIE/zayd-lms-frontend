@@ -2,7 +2,7 @@
 
 ## Implementation plan
 
-Status: Phase 7 resources, detours and default-off scoped tutoring implemented (synthetic acceptance). Phase 6 adaptive practice engineering is implemented: practice-only serving, policy points/tier windows, authored feedback/hints, persistent assistance, remediation and owned recovery. Diagnostics, paths and practice have synthetic storage/HTTP acceptance. Phase 2 disposable SQL Server acceptance remains blocked; reviewed STEP publication and real media acceptance remain pending. Flags remain default-off. No database migration, production write, push or deployment was performed. See docs/adaptive-learning/PHASE6_STATUS.md.
+Status: Phase 8 mastery engineering implemented with synthetic acceptance: owned unseen forms, hidden feedback, server grading, retry remediation and verified path progression. Same-provider SQL Server acceptance remains blocked and real STEP publication/media acceptance remain pending. Default-off flags remain unchanged; no production writes, push or deployment.
 
 Prepared: 16 December 2026.
 
@@ -352,10 +352,10 @@ Exit: struggle journeys reach appropriate teaching and return to practice; provi
 
 ### Phase 8 — Mastery checks and progression
 
-- [ ] Implement confirmed eligibility, atomic unseen-form reservation, feedback-off check and server grading.
-- [ ] Pass creates independent mastery evidence and unlocks eligible dependents; failure assigns remediation/retry requirements.
-- [ ] Connect eligible/check/result/next-skill states and accurate branch rollups.
-- [ ] Test insufficient unseen items, refresh, double finish, expiry, grant revocation, stale forms and account replacement.
+- [x] Implement confirmed eligibility, atomic unseen-form reservation, feedback-off check and server grading.
+- [x] Pass creates independent mastery evidence and unlocks eligible dependents; failure assigns remediation/retry requirements.
+- [x] Connect eligible/check/result/next-skill states and accurate branch rollups.
+- [x] Test insufficient unseen items, refresh, double finish, expiry, grant revocation, stale forms and account replacement.
 
 Exit: all representative sample journeys run diagnostic → path → learn/practice → check → mastery → next skill, with no duplicate score or historical evidence loss.
 

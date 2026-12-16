@@ -71,3 +71,6 @@ export interface AdaptiveLearningView {
 export interface AdaptiveLearningResult {learning:AdaptiveLearningView;resource:Pick<AdaptiveTeachingResource,'id'|'skillId'|'title'|'kind'|'text'|'assetId'>|null}
 export interface AdaptiveLearningMutation extends AdaptiveMutation {pathId:string}
 export interface AdaptiveTutorResult {operationId:string;status:'pending'|'completed'|'fallback';reply:string|null;reason:'disabled'|'unavailable'|'limit'|'provider'|'stale'|'timeout'|null;learning:AdaptiveLearningView}
+
+export interface AdaptiveMasteryView extends AdaptiveSession {skillId:string;skillTitle:string;result:{passed:boolean;correct:number;total:5;reason:'completed'|'expired';nextSkillId:string|null}|null}
+export interface AdaptiveMasteryOverview {eligible:boolean;requiresPracticeFinish:boolean;sessionId:string|null;version:AdaptiveVersion;reason:'eligible'|'practice_required'|'content_unavailable'|'mastered';skillTitle:string}
