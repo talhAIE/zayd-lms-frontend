@@ -778,7 +778,7 @@ function PublicReadingExperience() {
                 e.preventDefault();
                 const full = normalizeSaudiMobile(phone);
                 if (!full) {
-                  setIssue("أدخل ٩ أرقام تبدأ بالرقم ٥ بعد رمز الدولة +966.");
+                  setIssue("أدخل ٩ أرقام بعد رمز الدولة +966.");
                   return;
                 }
                 intent("finish", { name, phone: full });
@@ -804,12 +804,12 @@ function PublicReadingExperience() {
                     type="tel"
                     dir="ltr"
                     inputMode="numeric"
-                    pattern="5[0-9]{8}"
+                    pattern="[0-9]{9}"
                     minLength={9}
                     maxLength={9}
                     autoComplete="tel-national"
-                    placeholder="5XXXXXXXX"
-                    title="٩ أرقام تبدأ بالرقم ٥"
+                    placeholder="XXXXXXXXX"
+                    title="٩ أرقام"
                     value={phone}
                     onChange={(e) => {
                       const value = e.target.value;
@@ -836,7 +836,7 @@ function PublicReadingExperience() {
                   />
                 </span>
                 <span className="prd-note">
-                  أدخل ٩ أرقام تبدأ بـ ٥. سيُحفظ الرقم كاملاً مع +966.
+                  أدخل ٩ أرقام. سيُحفظ الرقم كاملاً مع +966.
                 </span>
               </label>
               <p className="prd-note">

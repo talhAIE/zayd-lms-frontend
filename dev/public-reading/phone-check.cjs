@@ -42,14 +42,14 @@ const assert = require("node:assert/strict");
     await page.goto("http://127.0.0.1:5197/reading-demo");
     await page.getByLabel("اسم الطالب").fill("طالب تجريبي");
     const input = page.getByLabel("رقم التواصل");
-    await input.fill("51234567");
+    await input.fill("41234567");
     await page.locator(".prd-details .prd-primary").click();
     assert.equal(submitted, null);
     assert.equal(await input.evaluate((e) => e.validity.valid), false);
-    await input.fill("512345678");
+    await input.fill("412345678");
     await page.locator(".prd-details .prd-primary").click();
     await page.waitForTimeout(500);
-    assert.equal(submitted.phone, "+966512345678");
+    assert.equal(submitted.phone, "+966412345678");
     console.log(
       "PASS: missing digit blocks submission; nine digits saved with +966",
     );
@@ -77,7 +77,7 @@ const assert = require("node:assert/strict");
             revision: 16,
             action: "finish",
             name: "طالب محفوظ",
-            phone: "051234567",
+            phone: "041234567",
           },
           "00000000-0000-4000-8000-000000000001",
         );
