@@ -735,3 +735,21 @@
     padding: 14px;
   }
 }
+.prd-verdict {
+  padding: 18px 24px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  display: grid;
+  gap: 8px;
+  line-height: 1.8;
+}
+.prd-verdict-correct {
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  color: #166534;
+}
+.prd-verdict-wrong {
+  background: #fff1f2;
+  border: 1px solid #fda4af;
+  color: #9f1239;
+}
