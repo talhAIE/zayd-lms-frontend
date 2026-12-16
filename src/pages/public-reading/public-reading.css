@@ -959,3 +959,119 @@
     font-size: 22px;
   }
 }
+/* Touch devices: readable inputs, generous targets, and a compact reading scene. */
+.prd input {
+  font-size: 16px;
+}
+.prd button,
+.prd-result-actions a {
+  touch-action: manipulation;
+}
+.prd-player-title > div,
+.prd-reading,
+.pri-person > div {
+  min-width: 0;
+}
+.prd-reading h2,
+.prd-quiz h2,
+.pri-person h2,
+.prd-answer b {
+  overflow-wrap: anywhere;
+}
+.prd-player-title {
+  gap: 12px;
+}
+.prd-player-title .prd-pill {
+  flex-shrink: 0;
+}
+.prd-player-controls button,
+.prd-alert button {
+  min-height: 44px;
+}
+@media (hover: none) {
+  .prd button:hover:not(:disabled) {
+    transform: none;
+  }
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  .prd-wrap {
+    padding-top: 24px;
+  }
+  .prd-scene {
+    min-height: 360px;
+    margin-top: 18px;
+  }
+  .prd-picture {
+    min-height: 320px;
+    padding: 18px;
+  }
+  .prd-reading {
+    padding: 22px 18px;
+  }
+  .prd-reading h2 {
+    font-size: 26px;
+    line-height: 1.5;
+    margin: 12px 0;
+  }
+  .prd-orb {
+    width: 70px;
+    height: 70px;
+    border-width: 8px;
+    margin-bottom: 12px;
+  }
+  .prd-reading p {
+    min-height: 0;
+    margin: 10px 0;
+  }
+  .prd-player-controls button {
+    font-size: 14px;
+  }
+}
+@media (max-width: 700px) {
+  .prd-picture {
+    min-height: 0;
+    height: clamp(150px, 24vh, 220px);
+    max-height: none;
+    padding: 12px;
+  }
+  .prd-picture img {
+    max-height: 100%;
+  }
+  .prd-reading {
+    padding: 18px 16px;
+  }
+  .prd-orb {
+    width: 58px;
+    height: 58px;
+    border-width: 6px;
+    margin-bottom: 8px;
+  }
+  .prd-orb svg {
+    width: 28px;
+    height: 28px;
+  }
+  .prd-reading h2 {
+    font-size: clamp(23px, 5vw, 27px);
+    line-height: 1.5;
+  }
+  .prd-reading p {
+    margin: 8px 0 12px;
+  }
+  .prd-player-controls button {
+    font-size: 14px;
+    min-height: 48px;
+  }
+  .prd-quiz-image {
+    max-height: 160px;
+  }
+  .prd-quiz h2 {
+    font-size: 24px;
+    margin: 20px 0;
+  }
+}
+@media (max-width: 360px) {
+  .prd-player-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

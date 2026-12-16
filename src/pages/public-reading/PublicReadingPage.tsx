@@ -331,7 +331,11 @@ function PublicReadingExperience() {
       }
       if (!v.token) throw new Error("تعذر بدء الجلسة.");
       const c = { id: v.id, token: v.token };
-      sessionStorage.setItem(savedKey, JSON.stringify(c));
+      try {
+        sessionStorage.setItem(savedKey, JSON.stringify(c));
+      } catch {
+        // The active attempt can run in memory when browser storage is restricted.
+      }
       owner.current = c;
       setClosed(false);
       adopt(v);
@@ -375,6 +379,18 @@ function PublicReadingExperience() {
     setReadingResult(null);
     setBusy(true);
     try {
+      if (
+        !navigator.mediaDevices?.getUserMedia ||
+        typeof MediaRecorder === "undefined" ||
+        typeof AudioContext === "undefined"
+      ) {
+        throw new Error(
+          "افتح الرابط الآمن في إصدار حديث من Safari أو Chrome أو Edge لاستخدام الميكروفون.",
+        );
+      }
+      // Resume from the tap, before awaiting the permission prompt (iPad/Safari).
+      context.current = new AudioContext();
+      void context.current.resume().catch(() => undefined);
       stream.current = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: true, noiseSuppression: true },
       });
@@ -383,8 +399,18 @@ function PublicReadingExperience() {
         return;
       }
       capture.current();
-    } catch {
-      setIssue("اسمح باستخدام الميكروفون ثم اضغط عليه للمحاولة مجدداً.");
+    } catch (error) {
+      release();
+      const e = error as Error;
+      setIssue(
+        e.name === "NotFoundError"
+          ? "لم نعثر على ميكروفون. وصّل الميكروفون ثم اضغط عليه للمحاولة مجدداً."
+          : e.name === "NotReadableError"
+            ? "تعذر فتح الميكروفون. أغلق التطبيقات التي تستخدمه ثم حاول مجدداً."
+            : e.name === "Error"
+              ? e.message
+              : "اسمح باستخدام الميكروفون من إعدادات المتصفح ثم اضغط عليه للمحاولة مجدداً.",
+      );
       setMode("idle");
     } finally {
       if (mounted.current) setBusy(false);
@@ -437,7 +463,10 @@ function PublicReadingExperience() {
     }
     const v = current.current;
     if (!v?.sentence || !v.listened) return;
+    const unlockedContext = context.current;
+    context.current = null;
     stop();
+    context.current = unlockedContext;
     running.current = true;
     const epoch = generation.current;
     try {
@@ -452,7 +481,7 @@ function PublicReadingExperience() {
         mime ? { mimeType: mime } : undefined,
       );
       recorder.current = rec;
-      const chunks: BlobPart[] = [];
+      const chunks: Blob[] = [];
       let bytes = 0;
       rec.ondataavailable = (e) => {
         if (e.data.size) {
@@ -469,22 +498,28 @@ function PublicReadingExperience() {
         stream.current?.getTracks().forEach((t) => t.stop());
         stream.current = null;
         setMode("checking");
-        const blob = new Blob(chunks, { type: rec.mimeType });
+        const type = rec.mimeType || mime || chunks[0]?.type || "";
+        const blob = new Blob(chunks, { type });
+        if (!blob.size) {
+          setIssue("لم نسمع تسجيلاً. اضغط الميكروفون وحاول مرة أخرى.");
+          setMode("idle");
+          return;
+        }
         if (blob.size > 8 * 1024 * 1024) {
           setIssue("التسجيل طويل جداً. حاول بجملة قصيرة.");
           setMode("paused");
           return;
         }
-        const format = rec.mimeType.includes("mp4")
+        const format = type.includes("mp4")
           ? "mp4"
-          : rec.mimeType.includes("ogg")
+          : type.includes("ogg")
             ? "ogg"
             : "webm";
         intent("record", { audio: blob, format });
       };
       rec.start(250);
       setMode("recording");
-      const ctx = new AudioContext();
+      const ctx = unlockedContext ?? new AudioContext();
       context.current = ctx;
       const analyser = ctx.createAnalyser();
       analyser.fftSize = 1024;
@@ -516,6 +551,7 @@ function PublicReadingExperience() {
       };
       detect();
     } catch {
+      release();
       setMode("paused");
       setIssue("تعذر بدء التسجيل. تحقق من إذن الميكروفون.");
     }
@@ -554,7 +590,11 @@ function PublicReadingExperience() {
   }
   function close() {
     release();
-    sessionStorage.removeItem(savedKey);
+    try {
+      sessionStorage.removeItem(savedKey);
+    } catch {
+      // A restricted storage policy must not prevent closing the report.
+    }
     owner.current = null;
     current.current = null;
     setReport(null);
