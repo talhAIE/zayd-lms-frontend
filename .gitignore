@@ -50,3 +50,6 @@ dist-ssr
 
 # Arabic synthetic browser evidence only; never source content or deployed assets.
 /dev/arabic-reading/test-results/
+
+# Versioned adaptive planning and baseline evidence.
+!/docs/adaptive-learning/
