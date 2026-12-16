@@ -1,5 +1,12 @@
 # Public simplified reading
 
+Current microphone/feedback behavior: model audio plays, then the learner must
+click the mic to record. Capture never starts automatically. Wrong readings show
+red feedback and stay on the same sentence; correct readings show green feedback
+for 1.4 seconds before advancement. `manual-mic-check.cjs` verifies this flow.
+The public-mode backend accepts 60% word edit similarity. Earlier automatic-
+capture descriptions below are historical. Normal Primary is unchanged.
+
 Current restart behavior: every route visit, logo click or page reload opens the
 lesson chooser and clears the tab's previous attempt reference. Starting a selected
 lesson creates a new backend session at sentence one. Previous results and PDF

@@ -50,6 +50,10 @@ const path = require("node:path");
           .getByText(`الجملة ${i + 1} من 6`, { exact: true })
           .waitFor({ timeout: 30000 });
         await page
+          .getByRole("button", { name: "اضغط الميكروفون للقراءة", exact: true })
+          .click();
+
+        await page
           .getByRole("button", { name: "انتهيت من القراءة", exact: true })
           .waitFor({ timeout: 30000 });
         await page.waitForTimeout(500);

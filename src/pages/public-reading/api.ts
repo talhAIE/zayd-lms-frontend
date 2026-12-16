@@ -16,6 +16,12 @@ export interface DemoView {
     text: string;
     imageKey: string;
     audioKey: string;
+    wordCues?: {
+      offset: number;
+      length: number;
+      startMs: number;
+      endMs: number;
+    }[];
   } | null;
   question: {
     id: string;

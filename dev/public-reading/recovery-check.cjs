@@ -31,6 +31,10 @@ const assert = require("node:assert/strict");
       .getByRole("button", { name: "ابدأ التجربة", exact: true })
       .click();
     await page
+      .getByRole("button", { name: "اضغط الميكروفون للقراءة", exact: true })
+      .click();
+
+    await page
       .getByRole("button", { name: "انتهيت من القراءة", exact: true })
       .waitFor({ timeout: 30000 });
     await page.waitForTimeout(500);
@@ -93,12 +97,14 @@ const assert = require("node:assert/strict");
     });
     await d.goto("http://127.0.0.1:5197/reading-demo");
     await d.getByRole("button", { name: "ابدأ التجربة", exact: true }).click();
+    const mic=d.getByRole('button',{name:'اضغط الميكروفون للقراءة',exact:true});
+    await mic.waitFor();await mic.click();
     await d
-      .getByText("اسمح باستخدام الميكروفون ثم أعد المحاولة.", { exact: true })
+      .getByText("اسمح باستخدام الميكروفون ثم اضغط عليه للمحاولة مجدداً.", { exact: true })
       .waitFor();
-    assert.equal(starts, 0);
+    assert.equal(starts, 1);
     await denied.close();
-    console.log("PASS: denied microphone is localized and creates no session");
+    console.log("PASS: denied microphone is localized after an explicit mic click");
   } finally {
     await browser.close();
   }

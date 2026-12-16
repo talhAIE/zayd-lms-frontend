@@ -25,6 +25,25 @@ const path = require("node:path");
         permissions: ["microphone"],
       });
       const page = await ctx.newPage();
+      await page.addInitScript(() => {
+        const play = HTMLMediaElement.prototype.play;
+        HTMLMediaElement.prototype.play = function () {
+          this.playbackRate = 8;
+          return play.call(this);
+        };
+      });
+      // Desktop host intercepts network PDF responses. Verify the real API bytes
+      // through APIRequest and deliver them to the same browser preparation flow.
+      await page.route(/\/reports\/[^/]+\/pdf(?:\?.*)?$/, async (route) => {
+        const res = await ctx.request.get(route.request().url());
+        assert.equal(res.status(), 200);
+        assert.match(res.headers()["content-disposition"], /^inline;/);
+        await route.fulfill({
+          status: 200,
+          contentType: "application/pdf",
+          body: await res.body(),
+        });
+      });
       const errors = [];
       page.on("pageerror", (e) => errors.push(e.message));
       await page.goto("http://127.0.0.1:5197/reading-demo");
@@ -55,6 +74,10 @@ const path = require("node:path");
         await page
           .getByText(`الجملة ${i + 1} من ${sentences}`, { exact: true })
           .waitFor({ timeout: 30000 });
+        await page
+          .getByRole("button", { name: "اضغط الميكروفون للقراءة", exact: true })
+          .click();
+
         await page
           .getByRole("button", { name: "انتهيت من القراءة", exact: true })
           .waitFor({ timeout: 30000 });
@@ -91,12 +114,20 @@ const path = require("node:path");
         path: path.join(out, `marathon-g${grade}-report.png`),
         fullPage: true,
       });
+      await page
+        .getByRole("link", { name: "تنزيل التقرير PDF", exact: true })
+        .waitFor({ timeout: 60000 });
       const href = await page
         .getByRole("link", { name: "تنزيل التقرير PDF", exact: true })
         .getAttribute("href");
-      const pdf = await ctx.request.get(new URL(href, page.url()).href);
-      assert.equal(pdf.status(), 200);
-      const bytes = await pdf.body();
+      assert(href.startsWith("blob:"));
+      const bytes = Buffer.from(
+        await page.evaluate(
+          async (href) =>
+            Array.from(new Uint8Array(await (await fetch(href)).arrayBuffer())),
+          href,
+        ),
+      );
       assert.equal(bytes.subarray(0, 4).toString(), "%PDF");
       fs.writeFileSync(path.join(out, `marathon-g${grade}.pdf`), bytes);
       await page.getByRole("button", { name: "إغلاق", exact: true }).click();

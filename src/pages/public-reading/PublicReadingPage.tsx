@@ -5,8 +5,6 @@ import {
   Headphones,
   ArrowLeft,
   Check,
-  Download,
-  X,
   LoaderCircle,
   RotateCcw,
   Pause,
@@ -15,13 +13,13 @@ import {
 import {
   request,
   pendingStore,
-  publicReadingBase,
   type DemoView,
   type Pending,
   type Report,
   type ReadingLesson,
 } from "./api";
 import "./public-reading.css";
+import { PublicReadingReport } from "./PublicReadingReport";
 import { PublicReadingBoundary } from "./PublicReadingBoundary";
 import { normalizeSaudiMobile } from "./phone";
 
@@ -36,6 +34,12 @@ export default function PublicReadingPage() {
   );
 }
 function PublicReadingExperience() {
+  const [audioTime, setAudioTime] = useState(-1);
+  const playbackFrame = useRef<number>();
+  const [readingResult, setReadingResult] = useState<{
+    correct: boolean;
+    text: string;
+  } | null>(null);
   const [lessons, setLessons] = useState<ReadingLesson[]>([]),
     [selectedLesson, setSelectedLesson] = useState(""),
     [catalogLoading, setCatalogLoading] = useState(true);
@@ -77,6 +81,8 @@ function PublicReadingExperience() {
     generation.current++;
     running.current = false;
     audio.current?.pause();
+    if (playbackFrame.current) cancelAnimationFrame(playbackFrame.current);
+    setAudioTime(-1);
     if (audio.current) audio.current.onended = null;
     if (frame.current) cancelAnimationFrame(frame.current);
     if (recorder.current && recorder.current.state !== "inactive") {
@@ -147,6 +153,21 @@ function PublicReadingExperience() {
       await pendingStore("delete", c.id);
       if (!mounted.current) return;
       setPending(null);
+      if (p.action === "record") {
+        const previous = current.current;
+        const correct =
+          !!previous && (v.phase !== "reading" || v.index > previous.index);
+        setReadingResult({
+          correct,
+          text:
+            v.notice ??
+            (correct ? "قراءة صحيحة!" : "القراءة غير صحيحة. حاول مرة أخرى."),
+        });
+        if (correct) {
+          await new Promise((resolve) => setTimeout(resolve, 1400));
+          if (!mounted.current) return;
+        }
+      }
       adopt(v);
       setMode("idle");
     } catch (e) {
@@ -297,10 +318,6 @@ function PublicReadingExperience() {
     setBusy(true);
     try {
       primeAudio();
-      // This call happens on the user's tap, before network work.
-      stream.current = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true },
-      });
       if (!mounted.current) {
         release();
         return;
@@ -333,18 +350,44 @@ function PublicReadingExperience() {
     setIssue("");
     try {
       primeAudio();
-      stream.current = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true },
-      });
       if (!mounted.current) {
         release();
         return;
       }
       setMode("idle");
-      if (current.current?.listened) capture.current();
+      if (current.current?.listened) setMode("idle");
       else void playSentence();
     } catch {
       setIssue("اسمح باستخدام الميكروفون ثم أعد المحاولة.");
+    }
+  }
+  async function recordOnClick() {
+    if (
+      busy ||
+      pending ||
+      mode === "recording" ||
+      mode === "listening" ||
+      !current.current?.listened
+    )
+      return;
+    stop();
+    setIssue("");
+    setReadingResult(null);
+    setBusy(true);
+    try {
+      stream.current = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true },
+      });
+      if (!mounted.current || document.hidden) {
+        release();
+        return;
+      }
+      capture.current();
+    } catch {
+      setIssue("اسمح باستخدام الميكروفون ثم اضغط عليه للمحاولة مجدداً.");
+      setMode("idle");
+    } finally {
+      if (mounted.current) setBusy(false);
     }
   }
   async function playSentence() {
@@ -366,13 +409,20 @@ function PublicReadingExperience() {
       const a = audio.current ?? new Audio();
       a.src = blobUrl(blob);
       audio.current = a;
+      const tick = () => {
+        if (epoch !== generation.current || a.ended || a.paused) return;
+        setAudioTime(a.currentTime * 1000);
+        playbackFrame.current = requestAnimationFrame(tick);
+      };
       a.onended = () => {
+        if (playbackFrame.current) cancelAnimationFrame(playbackFrame.current);
+        setAudioTime(-1);
         if (epoch !== generation.current) return;
         setMode("idle");
         if (!v.listened) intent("listen");
-        else capture.current();
       };
       await a.play();
+      tick();
     } catch {
       if (epoch === generation.current) {
         setMode("paused");
@@ -416,6 +466,8 @@ function PublicReadingExperience() {
         if (frame.current) cancelAnimationFrame(frame.current);
         void context.current?.close();
         context.current = null;
+        stream.current?.getTracks().forEach((t) => t.stop());
+        stream.current = null;
         setMode("checking");
         const blob = new Blob(chunks, { type: rec.mimeType });
         if (blob.size > 8 * 1024 * 1024) {
@@ -474,12 +526,10 @@ function PublicReadingExperience() {
       view.phase !== "reading" ||
       busy ||
       pending ||
-      !stream.current?.active ||
       mode === "paused"
     )
       return;
-    if (view.listened) capture.current();
-    else void playSentence();
+    if (!view.listened) void playSentence();
     // A saved revision triggers exactly one next action; manual pause is preserved.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view?.revision, view?.id, busy, pending]);
@@ -533,8 +583,7 @@ function PublicReadingExperience() {
       setBusy(false);
     }
   }
-  const paused =
-    mode === "paused" || (view?.phase === "reading" && !stream.current?.active);
+  const paused = mode === "paused";
   return (
     <main className="prd notranslate" dir="rtl" lang="ar" translate="no">
       <header className="prd-nav">
@@ -545,6 +594,17 @@ function PublicReadingExperience() {
         <span className="prd-pill">تجربة القراءة</span>
       </header>
       <div className="prd-wrap">
+        {readingResult && (
+          <div
+            role="status"
+            className={`prd-verdict ${readingResult.correct ? "prd-verdict-correct" : "prd-verdict-wrong"}`}
+          >
+            <strong>
+              {readingResult.correct ? "✓ قراءة صحيحة" : "✗ حاول مرة أخرى"}
+            </strong>
+            <span>{readingResult.text}</span>
+          </div>
+        )}
         {issue && (
           <div className="prd-alert" role="alert">
             {issue}
@@ -620,112 +680,16 @@ function PublicReadingExperience() {
               {busy ? <LoaderCircle className="prd-spin" /> : <Play />}
               <span>{busy ? "جارٍ الاستعداد…" : "ابدأ التجربة"}</span>
             </button>
-            <small>ستحتاج إلى السماح بالميكروفون. لا يتطلب تسجيل دخول.</small>
+            <small>
+              اضغط الميكروفون عندما تكون مستعداً للقراءة. لا يتطلب تسجيل دخول.
+            </small>
           </section>
         ) : report ? (
-          <section key="report" className="prd-result">
-            <div className="prd-report" dir="rtl">
-              <div className="prd-report-head">
-                <img src="/favicons/zayd-logo.png" alt="زيد" />
-                <div>
-                  <span className="prd-eyebrow">كل خطوة تستحق أن تُروى</span>
-                  <h1>تقرير تقييم القراءة</h1>
-                  <p>تجربة القراءة المبسطة · الصف {report.grade}</p>
-                </div>
-              </div>
-              <div className="prd-person">
-                <div>
-                  <h2>{report.name}</h2>
-                  <p dir="ltr">{report.phone}</p>
-                </div>
-                <div>
-                  <strong>{report.proficiency}</strong>
-                  <p>
-                    {new Date(report.createdAt).toLocaleDateString("ar-SA")}
-                  </p>
-                </div>
-              </div>
-              <div className="prd-stats">
-                <div>
-                  <strong>{report.sentenceCount}</strong>
-                  <span>جمل مكتملة</span>
-                </div>
-                <div>
-                  <strong>{report.recordingCount}</strong>
-                  <span>محاولات مسجلة</span>
-                </div>
-                <div>
-                  <strong>
-                    {report.quizCorrect} / {report.quizTotal}
-                  </strong>
-                  <span>إجابات صحيحة</span>
-                </div>
-              </div>
-              <h2>مؤشرات القراءة</h2>
-              <div className="prd-scores">
-                {[
-                  ["دقة القراءة", report.accuracy],
-                  ["الطلاقة", report.fluency],
-                  ["النطق", report.pronunciation],
-                  ["النجاح من المحاولة الأولى", report.firstPassPercent],
-                ].map(([label, value]) => (
-                  <div key={label}>
-                    <span>{label}</span>
-                    <meter
-                      min="0"
-                      max="100"
-                      value={typeof value === "number" ? value : 0}
-                    />
-                    <strong>{value === null ? "غير متاح" : `${value}%`}</strong>
-                  </div>
-                ))}
-              </div>
-              <p className="prd-note">
-                مؤشرات آلية لهذا النشاط وليست تشخيصاً أو تصنيفاً لغوياً
-                معيارياً.
-              </p>
-              <h2>نتائج أسئلة الفهم</h2>
-              {report.questions.map((q, i) => (
-                <article className="prd-answer" key={i}>
-                  <strong className={q.correct ? "prd-good" : "prd-wrong"}>
-                    السؤال {i + 1} · {q.correct ? "صحيح" : "غير صحيح"}
-                  </strong>
-                  <p dir="ltr">{q.prompt}</p>
-                  <div>
-                    <span>
-                      إجابتك: <b dir="ltr">{q.selected}</b>
-                    </span>
-                    <span>
-                      الإجابة الصحيحة: <b dir="ltr">{q.correctAnswer}</b>
-                    </span>
-                  </div>
-                </article>
-              ))}
-              <h2>خطوتك القادمة</h2>
-              <p>
-                أعد الاستماع إلى الجمل، واقرأ بصوت واضح، وراجع إجابات الفهم.
-                الممارسة القصيرة والمتكررة تساعدك على التقدم.
-              </p>
-              <p className="prd-note">
-                لا نقيس الثقة أو التعبير، ولا نفترض نتائج لم تُسجّل.
-              </p>
-            </div>
-            <div className="prd-result-actions">
-              <a
-                className="prd-primary"
-                href={`${publicReadingBase}/reports/${report.id}/pdf`}
-                rel="noopener noreferrer"
-                download
-              >
-                <Download />
-                تنزيل التقرير PDF
-              </a>
-              <button className="prd-secondary" onClick={close}>
-                <X />
-                إغلاق
-              </button>
-            </div>
-          </section>
+          <PublicReadingReport
+            key={report.id}
+            report={report}
+            onClose={close}
+          />
         ) : view.phase === "completed" ? (
           <section key="report-loading" className="prd-card">
             <LoaderCircle className="prd-spin" />
@@ -899,10 +863,38 @@ function PublicReadingExperience() {
                         ? "استمع إلى زيد"
                         : "خذ وقتك، ثم تابع"}
                 </span>
-                <h2 dir="ltr">{view.sentence?.text}</h2>
+                <h2 dir="ltr">
+                  {view.sentence?.wordCues?.length
+                    ? (() => {
+                        const sentence = view.sentence;
+                        let end = 0;
+                        const parts: React.ReactNode[] = [];
+                        sentence.wordCues!.forEach((cue, i) => {
+                          parts.push(sentence.text.slice(end, cue.offset));
+                          const active =
+                            mode === "listening" &&
+                            audioTime >= cue.startMs &&
+                            audioTime < cue.endMs;
+                          parts.push(
+                            <span
+                              key={i}
+                              className={active ? "prd-spoken-word" : undefined}
+                            >
+                              {sentence.text.slice(
+                                cue.offset,
+                                cue.offset + cue.length,
+                              )}
+                            </span>,
+                          );
+                          end = cue.offset + cue.length;
+                        });
+                        parts.push(sentence.text.slice(end));
+                        return parts;
+                      })()
+                    : view.sentence?.text}
+                </h2>
                 <p role="status">
-                  {view.notice ||
-                    "سنبدأ التسجيل تلقائياً بعد انتهاء الصوت، ثم نتحقق من قراءتك."}
+                  استمع إلى الجملة، ثم اضغط على الميكروفون لتسجيل قراءتك.
                 </p>
                 {paused ? (
                   <button
@@ -915,6 +907,23 @@ function PublicReadingExperience() {
                   </button>
                 ) : (
                   <div className="prd-player-controls">
+                    {mode !== "recording" && (
+                      <button
+                        type="button"
+                        className="prd-primary"
+                        aria-label="اضغط الميكروفون للقراءة"
+                        disabled={
+                          busy ||
+                          !!pending ||
+                          !view.listened ||
+                          mode === "listening"
+                        }
+                        onClick={() => void recordOnClick()}
+                      >
+                        <Mic />
+                        اضغط للتحدث
+                      </button>
+                    )}
                     <button
                       className="prd-secondary"
                       disabled={busy || !!pending}
