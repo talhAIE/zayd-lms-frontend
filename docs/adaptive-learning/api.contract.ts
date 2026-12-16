@@ -39,3 +39,17 @@ export interface AdaptiveDiagnosticView extends AdaptiveSession {
  result?:{coverage:'sufficient'|'insufficient';branches:Array<{skillId:string;theta:number|null;answered:number}>;skills:AdaptiveDiagnosticEvidence[]};
 }
 export interface AdaptiveDiagnosticOverview {available:boolean;version:AdaptiveVersion|null;sessionId:string|null}
+
+export interface AdaptivePathSkill {
+ id:string;parentId:string|null;branch:string|null;code:string;title:string;isLeaf:boolean;eligible:boolean;contentReady:boolean;
+ readiness:AdaptiveReadiness;status:AdaptiveLearningStatus;practiceScore:number;verifiedMastery:boolean;diagnosedStrength:boolean;
+ evidence:{source:'unknown'|'diagnostic'|'practice'|'independent_check'|'teacher';observations:number;assisted:number;independent:number};
+ assignment:'queued'|'active'|'completed'|'blocked'|'bypassed'|'excluded';reason:string;hardPrerequisites:string[];softPrerequisites:string[];
+}
+export interface AdaptivePathSnapshot {
+ id:string;owner:AdaptiveOwner;revision:number;version:AdaptiveVersion;diagnosticSessionId:string;updatedAt:string;
+ state:'active'|'complete'|'exhausted'|'empty';coverage:'sufficient'|'insufficient';currentSkillId:string|null;order:string[];skills:AdaptivePathSkill[];
+ branches:Array<{skillId:string;title:string;eligible:number;verifiedMastered:number;inProgress:number;weak:number;unknown:number;locked:number;diagnosedStrength:number;teacherPlaced:number;assessed:number;progress:number}>;
+}
+export interface AdaptivePathSelection extends AdaptiveMutation {pathId:string;skillId:string}
+export interface AdaptivePathRebuild extends AdaptiveMutation {pathId:string|null}

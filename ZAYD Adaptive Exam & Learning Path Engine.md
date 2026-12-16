@@ -2,7 +2,7 @@
 
 ## Implementation plan
 
-Status: Phases 0–1 and Phase 3 presentation engineering are complete. Phase 4 diagnostic engineering is implemented and verified with synthetic transactions/HTTP: adaptive selection, hidden-feedback UI, save/resume and evidence-qualified profiles. Phase 2 disposable SQL Server acceptance remains blocked; real STEP publication and real media acceptance remain pending. Controllers are mounted but feature flags remain default-off. No schema, production write, push or deployment was performed. See docs/adaptive-learning/PHASE4_STATUS.md.
+Status: Phase 5 personal path/tree engineering is implemented with foundation-first ordering, owned versioned paths, current-task resume and evidence-qualified rollups. Phase 4 diagnostic and Phase 5 path checks use synthetic storage/HTTP. Phase 2 disposable SQL Server acceptance remains blocked; real STEP publication and real media acceptance remain pending. Feature flags remain default-off. No database migration, production write, push or deployment was performed. See docs/adaptive-learning/PHASE5_STATUS.md.
 
 Prepared: 16 December 2026.
 
@@ -325,10 +325,10 @@ Exit: synthetic correct/wrong/mixed journeys adapt predictably, terminate correc
 
 ### Phase 5 — Personal path and tree tracking
 
-- [ ] Implement prerequisite traversal, hard/soft dependency rules, priority ordering, readable reasons and versioned active path.
-- [ ] Implement skill state and branch rollups with evidence/source distinctions.
-- [ ] Connect path/tree/current-task screens and foundation-first navigation.
-- [ ] Test cycles, missing prerequisites, unknown/locked skills, path exhaustion, completed path and safe regeneration.
+- [x] Implement prerequisite traversal, hard/soft dependency rules, priority ordering, readable reasons and versioned active path.
+- [x] Implement skill state and branch rollups with evidence/source distinctions.
+- [x] Connect path/tree/current-task screens and foundation-first navigation.
+- [x] Test cycles, missing prerequisites, unknown/locked skills, path exhaustion, completed path and safe regeneration.
 
 Exit: different synthetic weakness profiles produce explainable different paths; a student can leave and resume the correct task; existing program progress remains unchanged.
 
@@ -427,7 +427,7 @@ Operational metrics: adaptive-only error/conflict rates, latency, answer retry/d
 
 ## 12. Working agreement and initial deliverable
 
-Phases 0–4 engineering changes are on the dedicated frontend and backend `feat/adaptive-learning` branches, with the Phase 2 real SQL Server acceptance explicitly still blocked. Phase 4 synthetic diagnostic acceptance is complete; Phase 5 adds the personal learning path and tree tracking. The shared production database remains the intended target for additive Adaptive* tables, with no database changes executed during this phase. Teacher dashboard integration remains Phase 9; reviewed real STEP import remains Phase 10.
+Phases 0–5 engineering changes are on the dedicated frontend and backend `feat/adaptive-learning` branches, with the Phase 2 real SQL Server acceptance explicitly still blocked. Phase 4 synthetic diagnostic and Phase 5 synthetic path acceptance are complete; Phase 6 adds adaptive practice and points. The shared production database remains the intended target for additive Adaptive* tables, with no database changes executed during this phase. Teacher dashboard integration remains Phase 9; reviewed real STEP import remains Phase 10.
 
 At every phase handoff report: what changed, affected repositories/files, checks actually run, existing-mode isolation evidence, remaining blockers and local commit IDs. Stop at unresolved behavior that affects correctness rather than guessing client decisions. Routine implementation choices within the agreed rules do not require repeated approval.
 
