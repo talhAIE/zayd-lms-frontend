@@ -97,14 +97,24 @@ const assert = require("node:assert/strict");
     });
     await d.goto("http://127.0.0.1:5197/reading-demo");
     await d.getByRole("button", { name: "ابدأ التجربة", exact: true }).click();
-    const mic=d.getByRole('button',{name:'اضغط الميكروفون للقراءة',exact:true});
-    await mic.waitFor();await mic.click();
+    const mic = d.getByRole("button", {
+      name: "اضغط الميكروفون للقراءة",
+      exact: true,
+    });
+    await mic.waitFor();
+    await mic.click();
     await d
-      .getByText("اسمح باستخدام الميكروفون ثم اضغط عليه للمحاولة مجدداً.", { exact: true })
+      .locator(".prd-alert")
+      .filter({
+        hasText:
+          "اسمح باستخدام الميكروفون من إعدادات المتصفح ثم اضغط عليه للمحاولة مجدداً.",
+      })
       .waitFor();
     assert.equal(starts, 1);
     await denied.close();
-    console.log("PASS: denied microphone is localized after an explicit mic click");
+    console.log(
+      "PASS: denied microphone is localized after an explicit mic click",
+    );
   } finally {
     await browser.close();
   }

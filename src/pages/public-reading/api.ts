@@ -124,6 +124,21 @@ export async function pendingStore(
   id: string,
   value?: Pending,
 ): Promise<Pending | undefined> {
+  // Byte arrays serialize reliably across IndexedDB implementations, including
+  // WebKit ports that reject Blob writes. Older stored Blobs remain readable.
+  type StoredPending = Pending & {
+    audioBytes?: ArrayBuffer;
+    audioType?: string;
+  };
+  const storedValue: StoredPending | undefined =
+    action === "put" && value?.audio
+      ? {
+          ...value,
+          audio: undefined,
+          audioBytes: await value.audio.arrayBuffer(),
+          audioType: value.audio.type,
+        }
+      : value;
   const db = await new Promise<IDBDatabase>((resolve, reject) => {
     const r = indexedDB.open("zayd-public-reading", 1);
     r.onupgradeneeded = () => r.result.createObjectStore("pending");
@@ -142,11 +157,21 @@ export async function pendingStore(
       action === "get"
         ? store.get(id)
         : action === "put"
-          ? store.put(value, id)
+          ? store.put(storedValue, id)
           : store.delete(id);
     let data: Pending | undefined;
     r.onsuccess = () => {
-      data = action === "get" ? (r.result as Pending | undefined) : undefined;
+      const saved =
+        action === "get" ? (r.result as StoredPending | undefined) : undefined;
+      if (saved?.audioBytes) {
+        const { audioBytes, audioType, ...pending } = saved;
+        data = {
+          ...pending,
+          audio: new Blob([audioBytes], {
+            type: audioType || "application/octet-stream",
+          }),
+        };
+      } else data = saved;
     };
     tx.oncomplete = () => {
       db.close();

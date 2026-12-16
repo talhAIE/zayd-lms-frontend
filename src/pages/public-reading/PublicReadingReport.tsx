@@ -173,6 +173,8 @@ export function PublicReadingReport({
           <a
             className="prd-primary"
             href={url}
+            target="_blank"
+            rel="noopener noreferrer"
             download={`Zayd-Reading-Report-${r.name.replace(/[\\/:*?"<>|]/g, "").slice(0, 60)}.pdf`}
           >
             <Download />
