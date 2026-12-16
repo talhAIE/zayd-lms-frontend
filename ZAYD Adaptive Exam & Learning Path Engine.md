@@ -2,7 +2,7 @@
 
 ## Implementation plan
 
-Status: Phase 6 adaptive practice engineering is implemented: practice-only serving, policy points/tier windows, authored feedback/hints, persistent assistance, remediation and owned recovery. Diagnostics, paths and practice have synthetic storage/HTTP acceptance. Phase 2 disposable SQL Server acceptance remains blocked; reviewed STEP publication and real media acceptance remain pending. Flags remain default-off. No database migration, production write, push or deployment was performed. See docs/adaptive-learning/PHASE6_STATUS.md.
+Status: Phase 7 resources, detours and default-off scoped tutoring implemented (synthetic acceptance). Phase 6 adaptive practice engineering is implemented: practice-only serving, policy points/tier windows, authored feedback/hints, persistent assistance, remediation and owned recovery. Diagnostics, paths and practice have synthetic storage/HTTP acceptance. Phase 2 disposable SQL Server acceptance remains blocked; reviewed STEP publication and real media acceptance remain pending. Flags remain default-off. No database migration, production write, push or deployment was performed. See docs/adaptive-learning/PHASE6_STATUS.md.
 
 Prepared: 16 December 2026.
 
@@ -343,10 +343,10 @@ Exit: score and difficulty behave according to the frozen rules, cannot be manip
 
 ### Phase 7 — Learning resources and scoped AI help
 
-- [ ] Implement skill-linked concept pages/PDF/audio/video access and mode-owned resource interactions.
-- [ ] Implement remediation selection and prerequisite detours with a reliable return to the path.
-- [ ] Add optional, default-off scoped text tutoring using current skill/reviewed teaching context and permitted failed-practice evidence.
-- [ ] Block independent-assessment help/key access, enforce actor/region scope, bound AI calls and provide deterministic resource fallback on provider failure.
+- [x] Implement skill-linked concept pages/PDF/audio/video access and mode-owned resource interactions.
+- [x] Implement remediation selection and prerequisite detours with a reliable return to the path.
+- [x] Add optional, default-off scoped text tutoring using current skill/reviewed teaching context and permitted failed-practice evidence.
+- [x] Block independent-assessment help/key access, enforce actor/region scope, bound AI calls and provide deterministic resource fallback on provider failure.
 
 Exit: struggle journeys reach appropriate teaching and return to practice; provider failure does not erase progress; AI cannot award points/mastery or retrieve reserved answers.
 

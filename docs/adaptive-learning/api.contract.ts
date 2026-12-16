@@ -61,3 +61,13 @@ export interface AdaptivePracticeView extends AdaptiveSession {
  stopReason:'tier_unavailable'|'exhausted'|'session_limit'|'finished'|null;
 }
 export interface AdaptivePracticeOverview {version:AdaptiveVersion;sessionId:string|null;blockedByOtherSkill:boolean;practiceScore:number;skillTitle:string}
+
+export interface AdaptiveTeachingResource {id:string;skillId:string;title:string;kind:'concept'|'pdf'|'audio'|'video';text:string|null;assetId:string|null;lineages:string[]}
+export interface AdaptiveLearningView {
+ owner:AdaptiveOwner;version:AdaptiveVersion;pathId:string;revision:number;originSkillId:string;originTitle:string;targetSkillId:string;targetTitle:string;
+ resources:Array<Pick<AdaptiveTeachingResource,'id'|'skillId'|'title'|'kind'>>;foundations:Array<{id:string;title:string}>;detour:boolean;
+ recommendation:{kind:'resource'|'prerequisite'|'unavailable';resourceId:string|null;skillId:string|null;reason:string};practiceSessionId:string|null;aiEnabled:boolean;aiAvailable:boolean;
+}
+export interface AdaptiveLearningResult {learning:AdaptiveLearningView;resource:Pick<AdaptiveTeachingResource,'id'|'skillId'|'title'|'kind'|'text'|'assetId'>|null}
+export interface AdaptiveLearningMutation extends AdaptiveMutation {pathId:string}
+export interface AdaptiveTutorResult {operationId:string;status:'pending'|'completed'|'fallback';reply:string|null;reason:'disabled'|'unavailable'|'limit'|'provider'|'stale'|'timeout'|null;learning:AdaptiveLearningView}
