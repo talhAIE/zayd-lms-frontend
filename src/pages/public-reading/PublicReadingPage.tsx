@@ -5,8 +5,6 @@ import {
   Headphones,
   ArrowLeft,
   Check,
-  Download,
-  X,
   LoaderCircle,
   RotateCcw,
   Pause,
@@ -15,13 +13,13 @@ import {
 import {
   request,
   pendingStore,
-  publicReadingBase,
   type DemoView,
   type Pending,
   type Report,
   type ReadingLesson,
 } from "./api";
 import "./public-reading.css";
+import { PublicReadingReport } from "./PublicReadingReport";
 import { PublicReadingBoundary } from "./PublicReadingBoundary";
 import { normalizeSaudiMobile } from "./phone";
 
@@ -36,6 +34,8 @@ export default function PublicReadingPage() {
   );
 }
 function PublicReadingExperience() {
+  const [audioTime, setAudioTime] = useState(-1);
+  const playbackFrame = useRef<number>();
   const [readingResult, setReadingResult] = useState<{
     correct: boolean;
     text: string;
@@ -81,6 +81,8 @@ function PublicReadingExperience() {
     generation.current++;
     running.current = false;
     audio.current?.pause();
+    if (playbackFrame.current) cancelAnimationFrame(playbackFrame.current);
+    setAudioTime(-1);
     if (audio.current) audio.current.onended = null;
     if (frame.current) cancelAnimationFrame(frame.current);
     if (recorder.current && recorder.current.state !== "inactive") {
@@ -407,12 +409,20 @@ function PublicReadingExperience() {
       const a = audio.current ?? new Audio();
       a.src = blobUrl(blob);
       audio.current = a;
+      const tick = () => {
+        if (epoch !== generation.current || a.ended || a.paused) return;
+        setAudioTime(a.currentTime * 1000);
+        playbackFrame.current = requestAnimationFrame(tick);
+      };
       a.onended = () => {
+        if (playbackFrame.current) cancelAnimationFrame(playbackFrame.current);
+        setAudioTime(-1);
         if (epoch !== generation.current) return;
         setMode("idle");
         if (!v.listened) intent("listen");
       };
       await a.play();
+      tick();
     } catch {
       if (epoch === generation.current) {
         setMode("paused");
@@ -675,109 +685,11 @@ function PublicReadingExperience() {
             </small>
           </section>
         ) : report ? (
-          <section key="report" className="prd-result">
-            <div className="prd-report" dir="rtl">
-              <div className="prd-report-head">
-                <img src="/favicons/zayd-logo.png" alt="زيد" />
-                <div>
-                  <span className="prd-eyebrow">كل خطوة تستحق أن تُروى</span>
-                  <h1>تقرير تقييم القراءة</h1>
-                  <p>تجربة القراءة المبسطة · الصف {report.grade}</p>
-                </div>
-              </div>
-              <div className="prd-person">
-                <div>
-                  <h2>{report.name}</h2>
-                  <p dir="ltr">{report.phone}</p>
-                </div>
-                <div>
-                  <strong>{report.proficiency}</strong>
-                  <p>
-                    {new Date(report.createdAt).toLocaleDateString("ar-SA")}
-                  </p>
-                </div>
-              </div>
-              <div className="prd-stats">
-                <div>
-                  <strong>{report.sentenceCount}</strong>
-                  <span>جمل مكتملة</span>
-                </div>
-                <div>
-                  <strong>{report.recordingCount}</strong>
-                  <span>محاولات مسجلة</span>
-                </div>
-                <div>
-                  <strong>
-                    {report.quizCorrect} / {report.quizTotal}
-                  </strong>
-                  <span>إجابات صحيحة</span>
-                </div>
-              </div>
-              <h2>مؤشرات القراءة</h2>
-              <div className="prd-scores">
-                {[
-                  ["دقة القراءة", report.accuracy],
-                  ["الطلاقة", report.fluency],
-                  ["النطق", report.pronunciation],
-                  ["النجاح من المحاولة الأولى", report.firstPassPercent],
-                ].map(([label, value]) => (
-                  <div key={label}>
-                    <span>{label}</span>
-                    <meter
-                      min="0"
-                      max="100"
-                      value={typeof value === "number" ? value : 0}
-                    />
-                    <strong>{value === null ? "غير متاح" : `${value}%`}</strong>
-                  </div>
-                ))}
-              </div>
-              <p className="prd-note">
-                مؤشرات آلية لهذا النشاط وليست تشخيصاً أو تصنيفاً لغوياً
-                معيارياً.
-              </p>
-              <h2>نتائج أسئلة الفهم</h2>
-              {report.questions.map((q, i) => (
-                <article className="prd-answer" key={i}>
-                  <strong className={q.correct ? "prd-good" : "prd-wrong"}>
-                    السؤال {i + 1} · {q.correct ? "صحيح" : "غير صحيح"}
-                  </strong>
-                  <p dir="ltr">{q.prompt}</p>
-                  <div>
-                    <span>
-                      إجابتك: <b dir="ltr">{q.selected}</b>
-                    </span>
-                    <span>
-                      الإجابة الصحيحة: <b dir="ltr">{q.correctAnswer}</b>
-                    </span>
-                  </div>
-                </article>
-              ))}
-              <h2>خطوتك القادمة</h2>
-              <p>
-                أعد الاستماع إلى الجمل، واقرأ بصوت واضح، وراجع إجابات الفهم.
-                الممارسة القصيرة والمتكررة تساعدك على التقدم.
-              </p>
-              <p className="prd-note">
-                لا نقيس الثقة أو التعبير، ولا نفترض نتائج لم تُسجّل.
-              </p>
-            </div>
-            <div className="prd-result-actions">
-              <a
-                className="prd-primary"
-                href={`${publicReadingBase}/reports/${report.id}/pdf`}
-                rel="noopener noreferrer"
-                download
-              >
-                <Download />
-                تنزيل التقرير PDF
-              </a>
-              <button className="prd-secondary" onClick={close}>
-                <X />
-                إغلاق
-              </button>
-            </div>
-          </section>
+          <PublicReadingReport
+            key={report.id}
+            report={report}
+            onClose={close}
+          />
         ) : view.phase === "completed" ? (
           <section key="report-loading" className="prd-card">
             <LoaderCircle className="prd-spin" />
@@ -951,7 +863,36 @@ function PublicReadingExperience() {
                         ? "استمع إلى زيد"
                         : "خذ وقتك، ثم تابع"}
                 </span>
-                <h2 dir="ltr">{view.sentence?.text}</h2>
+                <h2 dir="ltr">
+                  {view.sentence?.wordCues?.length
+                    ? (() => {
+                        const sentence = view.sentence;
+                        let end = 0;
+                        const parts: React.ReactNode[] = [];
+                        sentence.wordCues!.forEach((cue, i) => {
+                          parts.push(sentence.text.slice(end, cue.offset));
+                          const active =
+                            mode === "listening" &&
+                            audioTime >= cue.startMs &&
+                            audioTime < cue.endMs;
+                          parts.push(
+                            <span
+                              key={i}
+                              className={active ? "prd-spoken-word" : undefined}
+                            >
+                              {sentence.text.slice(
+                                cue.offset,
+                                cue.offset + cue.length,
+                              )}
+                            </span>,
+                          );
+                          end = cue.offset + cue.length;
+                        });
+                        parts.push(sentence.text.slice(end));
+                        return parts;
+                      })()
+                    : view.sentence?.text}
+                </h2>
                 <p role="status">
                   استمع إلى الجملة، ثم اضغط على الميكروفون لتسجيل قراءتك.
                 </p>
