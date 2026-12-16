@@ -50,3 +50,4 @@ dist-ssr
 
 # Arabic synthetic browser evidence only; never source content or deployed assets.
 /dev/arabic-reading/test-results/
+/dev/public-reading/test-results/

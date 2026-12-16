@@ -37,6 +37,7 @@ import StudentDashboard from "@/pages/student/dashboard";
 import DebateModeTopics from "@/pages/student/topics/DebateModeTopics";
 import ReadingModeTopics from "@/pages/student/topics/ReadingModeTopics";
 import ArabicReadingPage from '@/pages/student/arabic-reading/ArabicReadingPage';
+import PublicReadingPage from '@/pages/public-reading/PublicReadingPage';
 import RolePlayModeTopics from "@/pages/student/topics/RolePlayModeTopics";
 import ListeningModeTopics from "@/pages/student/topics/ListeningModeTopics";
 import Chat from "@/pages/student/ChatPage";
@@ -93,6 +94,7 @@ const AppRoutes = () => {
 
   return (
     <Routes>
+      <Route path="/reading-demo" element={<PublicReadingPage />} />
       {/* Public Routes */}
       <Route path="/" element={isAuthenticated && isDirectoryAdmin(user?.role) ? <Navigate to="/admin/dashboard" replace /> : <Main />} />
       <Route path="/home" element={<HomeRedirect />} />
