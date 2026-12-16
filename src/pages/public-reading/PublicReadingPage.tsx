@@ -21,6 +21,7 @@ import {
 } from "./api";
 import "./public-reading.css";
 import { PublicReadingBoundary } from "./PublicReadingBoundary";
+import { normalizeSaudiMobile } from "./phone";
 
 const savedKey = "zayd-public-reading-session";
 type Credential = { id: string; token: string };
@@ -190,6 +191,12 @@ function PublicReadingExperience() {
             adopt(v);
             if (p && p.revision >= v.revision) {
               setPending(p);
+              if (p.action === "finish") {
+                setName(p.name ?? "");
+                setPhone(
+                  normalizeSaudiMobile(p.phone)?.slice(4) ?? p.phone ?? "",
+                );
+              }
               setIssue("يوجد طلب محفوظ. أعد إرساله للمتابعة.");
             } else if (p) await pendingStore("delete", c.id);
           })
@@ -494,6 +501,24 @@ function PublicReadingExperience() {
     setIssue("");
     setPending(null);
   }
+  async function editContact() {
+    const c = owner.current;
+    if (!c || !pending || pending.action !== "finish" || busy) return;
+    setBusy(true);
+    try {
+      const latest = await request<DemoView>(`/sessions/${c.id}`, c.token);
+      adopt(latest);
+      if (latest.phase === "details" || latest.phase === "completed") {
+        await pendingStore("delete", c.id);
+        setPending(null);
+        setIssue("");
+      }
+    } catch (e) {
+      setIssue((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
   const paused =
     mode === "paused" || (view?.phase === "reading" && !stream.current?.active);
   return (
@@ -512,6 +537,11 @@ function PublicReadingExperience() {
             {pending && (
               <button disabled={busy} onClick={() => void transmit(pending)}>
                 إعادة إرسال المحفوظ
+              </button>
+            )}
+            {pending?.action === "finish" && view?.phase === "details" && (
+              <button disabled={busy} onClick={() => void editContact()}>
+                تعديل بيانات التواصل
               </button>
             )}
             {view && !report && (
@@ -685,7 +715,12 @@ function PublicReadingExperience() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                intent("finish", { name, phone });
+                const full = normalizeSaudiMobile(phone);
+                if (!full) {
+                  setIssue("أدخل ٩ أرقام تبدأ بالرقم ٥ بعد رمز الدولة +966.");
+                  return;
+                }
+                intent("finish", { name, phone: full });
               }}
             >
               <label>
@@ -701,16 +736,47 @@ function PublicReadingExperience() {
               </label>
               <label>
                 رقم التواصل
-                <input
-                  required
-                  type="tel"
-                  dir="ltr"
-                  minLength={7}
-                  maxLength={24}
-                  autoComplete="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                />
+                <span className="prd-phone" dir="ltr">
+                  <span aria-hidden="true">+966</span>
+                  <input
+                    required
+                    type="tel"
+                    dir="ltr"
+                    inputMode="numeric"
+                    pattern="5[0-9]{8}"
+                    minLength={9}
+                    maxLength={9}
+                    autoComplete="tel-national"
+                    placeholder="5XXXXXXXX"
+                    title="٩ أرقام تبدأ بالرقم ٥"
+                    value={phone}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      setPhone(
+                        normalizeSaudiMobile(value)?.slice(4) ??
+                          value
+                            .replace(/[٠-٩۰-۹]/g, (c) =>
+                              String(
+                                c.charCodeAt(0) - (c <= "٩" ? 0x660 : 0x6f0),
+                              ),
+                            )
+                            .replace(/[^0-9]/g, ""),
+                      );
+                    }}
+                    onPaste={(e) => {
+                      const normalized = normalizeSaudiMobile(
+                        e.clipboardData.getData("text"),
+                      );
+                      if (normalized) {
+                        e.preventDefault();
+                        setPhone(normalized.slice(4));
+                      }
+                    }}
+                  />
+                </span>
+                <span className="prd-note">
+                  أدخل ٩ أرقام تبدأ بـ ٥. سيُحفظ الرقم كاملاً مع +966.
+                </span>
               </label>
               <p className="prd-note">
                 عند إنشاء التقرير، سيُحفظ الاسم والرقم والنتائج لدى الجهة

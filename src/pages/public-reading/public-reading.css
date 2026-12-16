@@ -671,3 +671,26 @@
   margin: 24px auto 0;
   border-radius: 12px;
 }
+.prd-phone {
+  display: flex;
+  align-items: center;
+  border: 1px solid #cfdaeb;
+  border-radius: 12px;
+  background: #fbfdff;
+  overflow: hidden;
+}
+.prd-phone > span {
+  padding: 14px;
+  color: #406089;
+  border-right: 1px solid #cfdaeb;
+  font-family: Arial, sans-serif;
+}
+.prd-phone input {
+  border: 0;
+  border-radius: 0;
+  min-width: 0;
+}
+.prd-phone:focus-within {
+  outline: 3px solid #60a5fa;
+  outline-offset: 3px;
+}

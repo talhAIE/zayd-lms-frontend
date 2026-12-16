@@ -11,7 +11,7 @@ const base =
         sessionStorage.setItem(
           "zayd-public-reading-session",
           JSON.stringify({
-            id: "00000000-0000-4000-8000-000000000001",
+            id: "00000000-0000-4000-8000-51234567801",
             token: "a".repeat(64),
           }),
         ),
@@ -20,7 +20,7 @@ const base =
       const errors = [];
       page.on("pageerror", (e) => errors.push(e.message));
       const view = {
-        id: "00000000-0000-4000-8000-000000000001",
+        id: "00000000-0000-4000-8000-51234567801",
         revision: 16,
         phase: "details",
         title: "Friends",
@@ -37,7 +37,7 @@ const base =
       const report = {
         id: "b".repeat(48),
         name: "طالب تجريبي",
-        phone: "0000000000",
+        phone: "512345678",
         createdAt: "2026-12-16T18:00:00Z",
         lesson: "Friends",
         grade: 1,
@@ -77,7 +77,7 @@ const base =
       });
       await page.goto(base);
       await page.getByLabel("اسم الطالب").fill("طالب تجريبي");
-      await page.getByLabel("رقم التواصل").fill("0000000000");
+      await page.getByLabel("رقم التواصل").fill("512345678");
       if (translated)
         await page.evaluate(() => {
           const root = document.querySelector(".prd");
@@ -104,9 +104,12 @@ const base =
       );
       if (process.env.REQUIRE_TRANSLATION_PASS === "true") {
         assert.equal(errors.length, 0);
-        assert.equal(await page.locator('.prd-report').count(),1);
-        assert.equal(await page.locator('main').getAttribute('translate'),'no');
-        assert.equal(await page.locator('main').getAttribute('lang'),'ar');
+        assert.equal(await page.locator(".prd-report").count(), 1);
+        assert.equal(
+          await page.locator("main").getAttribute("translate"),
+          "no",
+        );
+        assert.equal(await page.locator("main").getAttribute("lang"), "ar");
       }
       await context.close();
     }

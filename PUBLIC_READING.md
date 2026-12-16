@@ -49,3 +49,13 @@ normal DOM and with translated text-node replacements. The Arabic mode declares
 `lang=ar`, `translate=no` and `notranslate`; keyed screens and stable button label
 spans prevent external translation wrappers from breaking React insertions. A
 scoped error boundary offers saved-progress recovery instead of a blank app.
+
+Saudi contact form: fixed `+966` prefix with exactly nine digits beginning with 5.
+Pasting a complete valid local/international Saudi number normalizes the field.
+Incomplete numbers cannot be submitted; the backend independently enforces the
+same rule and saves `+9665XXXXXXXX` to reports and spreadsheet delivery. Existing
+saved finish requests restore contact inputs and offer an explicit edit action
+after checking current server state; completed reports remain recoverable.
+`node dev/public-reading/phone-check.cjs` covers missing digits, canonical request
+format, and editing an interrupted contact request. This validates format, not
+ownership of a phone number.
