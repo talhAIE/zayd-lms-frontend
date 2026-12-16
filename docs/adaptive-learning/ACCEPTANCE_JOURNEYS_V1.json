@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "policyId": "adaptive-step-policy-v1",
+  "journeys": [
+    {
+      "id": "new-student",
+      "given": "Granted ROW student, no diagnostic",
+      "when": "Open adaptive STEP",
+      "then": [
+        "serve diagnostic only",
+        "no hints/verdicts/skip",
+        "at least 10 items per major branch and 30 total unless bounded insufficient outcome"
+      ]
+    },
+    {
+      "id": "ability-adapts",
+      "given": "theta=150,b=150,priorBranchResponses=0",
+      "when": "correct / incorrect",
+      "then": {
+        "correctTheta": 165,
+        "incorrectTheta": 135,
+        "nextK": 29
+      }
+    },
+    {
+      "id": "insufficient-coverage",
+      "given": "one branch has no unseen diagnostic items",
+      "when": "selector exhausts",
+      "then": [
+        "do not borrow other pools",
+        "unknown branch result",
+        "content gap; do not invent mastery"
+      ]
+    },
+    {
+      "id": "foundation-first",
+      "given": "Past Perfect weak and Past Simple unmastered",
+      "when": "build path",
+      "then": [
+        "Past Simple before Past Perfect",
+        "reason recorded",
+        "cycle rejected"
+      ]
+    },
+    {
+      "id": "practice-zones",
+      "given": "pre-answer score at boundary",
+      "when": "score answer",
+      "then": [
+        {
+          "score": 69,
+          "correct": true,
+          "expected": 79
+        },
+        {
+          "score": 70,
+          "correct": true,
+          "expected": 75
+        },
+        {
+          "score": 89,
+          "correct": true,
+          "expected": 94
+        },
+        {
+          "score": 90,
+          "correct": false,
+          "expected": 83
+        }
+      ]
+    },
+    {
+      "id": "hard-evidence",
+      "given": "score>=80, last 5 credited answers tier5, unassisted, >=4 correct",
+      "when": "request check",
+      "then": "eligible; otherwise blocked"
+    },
+    {
+      "id": "help-tracking",
+      "given": "hint or tutor used",
+      "when": "answer correct",
+      "then": [
+        "0 positive practice gain",
+        "assistance retained across refresh",
+        "hard qualifying window broken",
+        "no help inside diagnostic/mastery"
+      ]
+    },
+    {
+      "id": "mastery-pass",
+      "given": "five fresh reserved items, minimum3 tier5 and all tier>=4",
+      "when": "4 or 5 correct",
+      "then": [
+        "verified mastery",
+        "unlock eligible dependents",
+        "teacher report updated from committed evidence"
+      ]
+    },
+    {
+      "id": "mastery-fail",
+      "given": "five-item check",
+      "when": "3 or fewer correct",
+      "then": [
+        "no mastery",
+        "cap practice score at79",
+        "preserve history",
+        "remediation and fresh hard evidence before fresh form"
+      ]
+    },
+    {
+      "id": "retry-exhaustion",
+      "given": "both supplied independent forms exposed",
+      "when": "another check requested",
+      "then": [
+        "content unavailable",
+        "no repeated/stimulus-exposed check",
+        "no cross-pool substitution"
+      ]
+    },
+    {
+      "id": "uncertain-answer",
+      "given": "server commits but client times out",
+      "when": "resume/retry same request ID",
+      "then": [
+        "reconcile receipt",
+        "exactly one score/theta update",
+        "different payload conflicts"
+      ]
+    },
+    {
+      "id": "owner-switch",
+      "given": "late request from previous account or region",
+      "when": "new account signs in",
+      "then": [
+        "abort and ignore old response",
+        "no recovered intent bound to new account"
+      ]
+    },
+    {
+      "id": "teacher-scope",
+      "given": "teacher with assigned students",
+      "when": "view/override",
+      "then": [
+        "only assigned adaptive students",
+        "reason/audit required",
+        "override does not rewrite independent pass evidence"
+      ]
+    },
+    {
+      "id": "reassessment",
+      "given": "30days or10 new verified skills reached",
+      "when": "next safe entry",
+      "then": [
+        "new assessment version",
+        "old results retained",
+        "no interruption of active assessment"
+      ]
+    },
+    {
+      "id": "source-draft",
+      "given": "actual STEP package",
+      "when": "publication preview",
+      "then": [
+        "refuse: unreviewed/unpartitioned",
+        "source files remain unchanged",
+        "no keys in learner projection"
+      ]
+    },
+    {
+      "id": "mode-isolation",
+      "given": "feature off or adaptive failure",
+      "when": "existing STEP/NAFS/teacher/Courses opened",
+      "then": [
+        "no adaptive runtime registered in phase1",
+        "no forbidden table/event writes",
+        "existing sources stay at phase0 hashes"
+      ]
+    }
+  ]
+}

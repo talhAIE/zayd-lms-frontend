@@ -1,0 +1,5535 @@
+{
+  "synthetic": true,
+  "policyId": "adaptive-step-policy-v1",
+  "taxonomy": [
+    {
+      "id": "step",
+      "parentId": null,
+      "title": "Synthetic STEP",
+      "isLeaf": false
+    },
+    {
+      "id": "grammar",
+      "parentId": "step",
+      "title": "Grammar",
+      "isLeaf": false
+    },
+    {
+      "id": "reading",
+      "parentId": "step",
+      "title": "Reading",
+      "isLeaf": false
+    },
+    {
+      "id": "listening",
+      "parentId": "step",
+      "title": "Listening",
+      "isLeaf": false
+    },
+    {
+      "id": "grammar:tenses",
+      "parentId": "grammar",
+      "title": "Tenses",
+      "isLeaf": false
+    },
+    {
+      "id": "grammar:past-simple",
+      "parentId": "grammar:tenses",
+      "title": "Past Simple",
+      "isLeaf": true
+    },
+    {
+      "id": "grammar:past-perfect",
+      "parentId": "grammar:tenses",
+      "title": "Past Perfect",
+      "isLeaf": true
+    },
+    {
+      "id": "reading:detail",
+      "parentId": "reading",
+      "title": "Explicit Details",
+      "isLeaf": true
+    },
+    {
+      "id": "reading:inference",
+      "parentId": "reading",
+      "title": "Inference",
+      "isLeaf": true
+    },
+    {
+      "id": "listening:detail",
+      "parentId": "listening",
+      "title": "Explicit Details",
+      "isLeaf": true
+    },
+    {
+      "id": "listening:inference",
+      "parentId": "listening",
+      "title": "Inference",
+      "isLeaf": true
+    }
+  ],
+  "questions": [
+    {
+      "id": "syn:grammar:past-simple:practice:1",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:1. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:1:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:1:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:1:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:1:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:2",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:2. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:2:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:2:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:2:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:2:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:3",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:3. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:3:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:3:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:3:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:3:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:4",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:4. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:4:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:4:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:4:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:4:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:5",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:5. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:5:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:5:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:5:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:5:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:6",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:6. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:6:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:6:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:6:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:6:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:7",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:7. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:7:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:7:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:7:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:7:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:8",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:8. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:8:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:8:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:8:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:8:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:9",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:9. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:9:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:9:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:9:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:9:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:10",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:10. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:10:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:10:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:10:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:10:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:11",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:11. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:11:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:11:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:11:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:11:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:12",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:12. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:12:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:12:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:12:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:12:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:13",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:13. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:13:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:13:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:13:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:13:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:14",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:14. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:14:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:14:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:14:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:14:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:15",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:15. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:15:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:15:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:15:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:15:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:16",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:16. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:16:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:16:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:16:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:16:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:17",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:17. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:17:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:17:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:17:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:17:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:18",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:18. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:18:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:18:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:18:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:18:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:19",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:19. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:19:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:19:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:19:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:19:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:20",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:20. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:20:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:20:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:20:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:20:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:21",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:21. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:21:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:21:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:21:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:21:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:22",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:22. Choose label D.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:22:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:22:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:22:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:22:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:23",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:23. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:23:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:23:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:23:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:23:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:24",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:24. Choose label B.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:24:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:24:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:24:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:24:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:25",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:25. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:25:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:25:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:25:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:25:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:26",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:26. Choose label D.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:26:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:26:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:26:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:26:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:27",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:27. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:27:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:27:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:27:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:27:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:28",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:28. Choose label B.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:28:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:28:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:28:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:28:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:29",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:29. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:29:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:29:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:29:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:29:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:30",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:30. Choose label D.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:30:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:30:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:30:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:30:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:31",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:31. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:31:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:31:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:31:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:31:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:32",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:32. Choose label B.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:32:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:32:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:32:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:32:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:33",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:33. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:33:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:33:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:33:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:33:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:34",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:34. Choose label D.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:34:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:34:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:34:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:34:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-simple:practice:35",
+      "primarySkillId": "grammar:past-simple",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-simple:practice:35. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-simple:practice:35:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:35:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:35:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-simple:practice:35:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:1",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:1. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:1:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:1:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:1:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:1:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:2",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:2. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:2:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:2:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:2:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:2:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:3",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:3. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:3:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:3:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:3:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:3:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:4",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:4. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:4:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:4:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:4:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:4:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:5",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:5. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:5:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:5:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:5:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:5:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:6",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:6. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:6:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:6:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:6:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:6:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:7",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:7. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:7:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:7:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:7:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:7:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:8",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:8. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:8:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:8:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:8:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:8:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:9",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:9. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:9:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:9:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:9:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:9:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:10",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:10. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:10:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:10:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:10:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:10:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:11",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:11. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:11:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:11:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:11:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:11:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:12",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:12. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:12:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:12:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:12:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:12:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:13",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:13. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:13:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:13:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:13:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:13:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:14",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:14. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:14:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:14:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:14:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:14:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:15",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:15. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:15:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:15:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:15:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:15:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:16",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:16. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:16:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:16:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:16:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:16:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:17",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:17. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:17:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:17:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:17:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:17:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:18",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:18. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:18:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:18:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:18:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:18:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:19",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:19. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:19:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:19:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:19:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:19:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:20",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:20. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:20:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:20:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:20:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:20:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:21",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:21. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:21:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:21:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:21:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:21:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:22",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:22. Choose label D.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:22:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:22:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:22:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:22:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:23",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:23. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:23:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:23:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:23:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:23:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:24",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:24. Choose label B.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:24:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:24:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:24:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:24:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:25",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:25. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:25:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:25:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:25:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:25:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:26",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:26. Choose label D.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:26:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:26:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:26:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:26:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:27",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:27. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:27:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:27:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:27:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:27:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:28",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:28. Choose label B.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:28:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:28:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:28:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:28:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:29",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:29. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:29:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:29:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:29:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:29:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:30",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:30. Choose label D.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:30:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:30:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:30:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:30:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:31",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:31. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:31:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:31:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:31:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:31:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:32",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:32. Choose label B.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:32:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:32:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:32:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:32:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:33",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:33. Choose label C.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:33:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:33:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:33:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:33:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:34",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:34. Choose label D.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:34:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:34:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:34:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:34:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:grammar:past-perfect:practice:35",
+      "primarySkillId": "grammar:past-perfect",
+      "stimulusId": null,
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:grammar:past-perfect:practice:35. Choose label A.",
+        "options": [
+          {
+            "id": "syn:grammar:past-perfect:practice:35:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:35:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:35:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:grammar:past-perfect:practice:35:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:1",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:1",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:1. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:1:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:1:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:1:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:1:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:2",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:2",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:2. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:2:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:2:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:2:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:2:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:3",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:3",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:3. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:3:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:3:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:3:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:3:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:4",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:4",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:4. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:4:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:4:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:4:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:4:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:5",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:5",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:5. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:5:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:5:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:5:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:5:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:6",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:6",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:6. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:6:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:6:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:6:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:6:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:7",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:7",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:7. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:7:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:7:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:7:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:7:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:8",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:8",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:8. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:8:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:8:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:8:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:8:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:9",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:9",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:9. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:9:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:9:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:9:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:9:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:10",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:10",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:10. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:10:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:10:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:10:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:10:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:11",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:11",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:11. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:11:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:11:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:11:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:11:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:12",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:12",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:12. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:12:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:12:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:12:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:12:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:13",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:13",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:13. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:13:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:13:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:13:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:13:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:14",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:14",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:14. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:14:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:14:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:14:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:14:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:15",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:15",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:15. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:15:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:15:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:15:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:15:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:16",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:16",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:16. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:16:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:16:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:16:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:16:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:17",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:17",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:17. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:17:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:17:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:17:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:17:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:18",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:18",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:18. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:18:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:18:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:18:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:18:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:19",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:19",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:19. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:19:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:19:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:19:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:19:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:20",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:20",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:20. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:20:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:20:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:20:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:20:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:21",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:21",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:21. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:21:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:21:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:21:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:21:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:22",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:22",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:22. Choose label D.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:22:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:22:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:22:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:22:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:23",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:23",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:23. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:23:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:23:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:23:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:23:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:24",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:24",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:24. Choose label B.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:24:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:24:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:24:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:24:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:25",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:25",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:25. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:25:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:25:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:25:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:25:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:26",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:26",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:26. Choose label D.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:26:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:26:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:26:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:26:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:27",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:27",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:27. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:27:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:27:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:27:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:27:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:28",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:28",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:28. Choose label B.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:28:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:28:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:28:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:28:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:29",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:29",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:29. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:29:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:29:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:29:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:29:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:30",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:30",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:30. Choose label D.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:30:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:30:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:30:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:30:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:31",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:31",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:31. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:31:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:31:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:31:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:31:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:32",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:32",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:32. Choose label B.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:32:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:32:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:32:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:32:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:33",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:33",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:33. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:33:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:33:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:33:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:33:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:34",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:34",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:34. Choose label D.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:34:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:34:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:34:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:34:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:detail:practice:35",
+      "primarySkillId": "reading:detail",
+      "stimulusId": "stim:syn:reading:detail:practice:35",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:detail:practice:35. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:detail:practice:35:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:detail:practice:35:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:detail:practice:35:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:detail:practice:35:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:1",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:1",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:1. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:1:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:1:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:1:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:1:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:2",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:2",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:2. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:2:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:2:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:2:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:2:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:3",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:3",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:3. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:3:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:3:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:3:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:3:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:4",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:4",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:4. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:4:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:4:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:4:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:4:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:5",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:5",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:5. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:5:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:5:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:5:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:5:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:6",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:6",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:6. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:6:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:6:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:6:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:6:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:7",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:7",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:7. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:7:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:7:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:7:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:7:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:8",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:8",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:8. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:8:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:8:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:8:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:8:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:9",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:9",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:9. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:9:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:9:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:9:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:9:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:10",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:10",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:10. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:10:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:10:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:10:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:10:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:11",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:11",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:11. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:11:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:11:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:11:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:11:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:12",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:12",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:12. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:12:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:12:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:12:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:12:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:13",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:13",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:13. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:13:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:13:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:13:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:13:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:14",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:14",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:14. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:14:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:14:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:14:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:14:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:15",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:15",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:15. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:15:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:15:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:15:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:15:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:16",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:16",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:16. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:16:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:16:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:16:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:16:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:17",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:17",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:17. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:17:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:17:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:17:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:17:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:18",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:18",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:18. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:18:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:18:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:18:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:18:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:19",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:19",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:19. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:19:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:19:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:19:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:19:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:20",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:20",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:20. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:20:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:20:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:20:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:20:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:21",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:21",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:21. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:21:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:21:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:21:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:21:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:22",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:22",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:22. Choose label D.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:22:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:22:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:22:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:22:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:23",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:23",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:23. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:23:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:23:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:23:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:23:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:24",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:24",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:24. Choose label B.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:24:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:24:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:24:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:24:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:25",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:25",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:25. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:25:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:25:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:25:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:25:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:26",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:26",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:26. Choose label D.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:26:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:26:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:26:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:26:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:27",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:27",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:27. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:27:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:27:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:27:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:27:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:28",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:28",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:28. Choose label B.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:28:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:28:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:28:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:28:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:29",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:29",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:29. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:29:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:29:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:29:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:29:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:30",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:30",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:30. Choose label D.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:30:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:30:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:30:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:30:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:31",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:31",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:31. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:31:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:31:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:31:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:31:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:32",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:32",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:32. Choose label B.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:32:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:32:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:32:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:32:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:33",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:33",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:33. Choose label C.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:33:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:33:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:33:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:33:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:34",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:34",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:34. Choose label D.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:34:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:34:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:34:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:34:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:reading:inference:practice:35",
+      "primarySkillId": "reading:inference",
+      "stimulusId": "stim:syn:reading:inference:practice:35",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:reading:inference:practice:35. Choose label A.",
+        "options": [
+          {
+            "id": "syn:reading:inference:practice:35:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:reading:inference:practice:35:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:reading:inference:practice:35:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:reading:inference:practice:35:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:1",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:1",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:1. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:1:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:1:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:1:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:1:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:2",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:2",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:2. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:2:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:2:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:2:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:2:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:3",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:3",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:3. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:3:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:3:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:3:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:3:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:4",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:4",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:4. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:4:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:4:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:4:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:4:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:5",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:5",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:5. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:5:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:5:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:5:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:5:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:6",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:6",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:6. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:6:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:6:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:6:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:6:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:7",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:7",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:7. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:7:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:7:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:7:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:7:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:8",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:8",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:8. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:8:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:8:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:8:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:8:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:9",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:9",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:9. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:9:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:9:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:9:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:9:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:10",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:10",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:10. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:10:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:10:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:10:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:10:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:11",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:11",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:11. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:11:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:11:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:11:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:11:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:12",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:12",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:12. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:12:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:12:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:12:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:12:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:13",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:13",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:13. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:13:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:13:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:13:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:13:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:14",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:14",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:14. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:14:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:14:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:14:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:14:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:15",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:15",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:15. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:15:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:15:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:15:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:15:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:16",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:16",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:16. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:16:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:16:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:16:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:16:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:17",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:17",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:17. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:17:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:17:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:17:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:17:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:18",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:18",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:18. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:18:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:18:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:18:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:18:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:19",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:19",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:19. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:19:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:19:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:19:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:19:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:20",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:20",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:20. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:20:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:20:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:20:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:20:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:21",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:21",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:21. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:21:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:21:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:21:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:21:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:22",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:22",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:22. Choose label D.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:22:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:22:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:22:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:22:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:23",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:23",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:23. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:23:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:23:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:23:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:23:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:24",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:24",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:24. Choose label B.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:24:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:24:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:24:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:24:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:25",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:25",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:25. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:25:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:25:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:25:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:25:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:26",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:26",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:26. Choose label D.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:26:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:26:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:26:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:26:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:27",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:27",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:27. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:27:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:27:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:27:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:27:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:28",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:28",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:28. Choose label B.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:28:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:28:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:28:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:28:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:29",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:29",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:29. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:29:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:29:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:29:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:29:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:30",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:30",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:30. Choose label D.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:30:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:30:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:30:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:30:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:31",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:31",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:31. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:31:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:31:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:31:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:31:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:32",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:32",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:32. Choose label B.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:32:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:32:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:32:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:32:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:33",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:33",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:33. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:33:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:33:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:33:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:33:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:34",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:34",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:34. Choose label D.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:34:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:34:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:34:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:34:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:detail:practice:35",
+      "primarySkillId": "listening:detail",
+      "stimulusId": "stim:syn:listening:detail:practice:35",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:detail:practice:35. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:detail:practice:35:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:detail:practice:35:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:detail:practice:35:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:detail:practice:35:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:1",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:1",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:1. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:1:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:1:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:1:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:1:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:2",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:2",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:2. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:2:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:2:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:2:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:2:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:3",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:3",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:3. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:3:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:3:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:3:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:3:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:4",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:4",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:4. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:4:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:4:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:4:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:4:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:5",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:5",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:5. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:5:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:5:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:5:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:5:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:6",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:6",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:6. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:6:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:6:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:6:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:6:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:7",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:7",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:7. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:7:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:7:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:7:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:7:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:8",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:8",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:8. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:8:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:8:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:8:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:8:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:9",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:9",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:9. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:9:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:9:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:9:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:9:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:10",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:10",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:10. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:10:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:10:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:10:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:10:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:11",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:11",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:11. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:11:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:11:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:11:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:11:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:12",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:12",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:12. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:12:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:12:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:12:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:12:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:13",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:13",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:13. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:13:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:13:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:13:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:13:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:14",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:14",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:14. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:14:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:14:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:14:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:14:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:15",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:15",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:15. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:15:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:15:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:15:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:15:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:16",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:16",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:16. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:16:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:16:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:16:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:16:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:17",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:17",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:17. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:17:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:17:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:17:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:17:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:18",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:18",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:18. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:18:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:18:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:18:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:18:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:19",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:19",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:19. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:19:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:19:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:19:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:19:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:20",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:20",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:20. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:20:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:20:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:20:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:20:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:21",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:21",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:21. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:21:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:21:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:21:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:21:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:22",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:22",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:22. Choose label D.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:22:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:22:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:22:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:22:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:23",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:23",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:23. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:23:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:23:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:23:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:23:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:24",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:24",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:24. Choose label B.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:24:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:24:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:24:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:24:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:25",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:25",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:25. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:25:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:25:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:25:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:25:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:26",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:26",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:26. Choose label D.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:26:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:26:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:26:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:26:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:27",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:27",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:27. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:27:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:27:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:27:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:27:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:28",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:28",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:28. Choose label B.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:28:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:28:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:28:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:28:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:29",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:29",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:29. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:29:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:29:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:29:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:29:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:30",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:30",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:30. Choose label D.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:30:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:30:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:30:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:30:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:31",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:31",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:31. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:31:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:31:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:31:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:31:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:32",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:32",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:32. Choose label B.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:32:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:32:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:32:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:32:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:33",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:33",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:33. Choose label C.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:33:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:33:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:33:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:33:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:34",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:34",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:34. Choose label D.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:34:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:34:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:34:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:34:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "syn:listening:inference:practice:35",
+      "primarySkillId": "listening:inference",
+      "stimulusId": "stim:syn:listening:inference:practice:35",
+      "content": {
+        "prompt": "SYNTHETIC mechanics fixture syn:listening:inference:practice:35. Choose label A.",
+        "options": [
+          {
+            "id": "syn:listening:inference:practice:35:A",
+            "text": "Synthetic choice A"
+          },
+          {
+            "id": "syn:listening:inference:practice:35:B",
+            "text": "Synthetic choice B"
+          },
+          {
+            "id": "syn:listening:inference:practice:35:C",
+            "text": "Synthetic choice C"
+          },
+          {
+            "id": "syn:listening:inference:practice:35:D",
+            "text": "Synthetic choice D"
+          }
+        ]
+      }
+    }
+  ],
+  "notice": "Synthetic mechanics-only questions; no actual source content/keys. Audio is a test double."
+}

@@ -2,7 +2,7 @@
 
 ## Implementation plan
 
-Status: Phase 0 complete — dedicated frontend/backend branches, worktrees, baseline checks and isolation documentation prepared. Phase 1 and application implementation have not started. See each repository's `docs/adaptive-learning/PHASE0_STATUS.md` and `PHASE0_VERIFICATION.json` for actual results and inherited baseline failures.
+Status: Phases 0 and 1 complete — dedicated branches/worktrees, baseline/isolation evidence, frozen v1 engineering rules, draft STEP inventory and synthetic acceptance package prepared. Phase 2 and application runtime implementation have not started. See `docs/adaptive-learning/PHASE1_STATUS.md`, `PHASE1_VERIFICATION.json`, `DECISIONS_V1.md` and `policy-v1.json` in both adaptive repositories. Real source content remains academically unapproved and unpublished; inherited Phase 0 failures remain recorded.
 
 Prepared: 16 December 2026.
 
@@ -55,7 +55,7 @@ Initial exclusions: changes to existing STEP/NAFS players or grading, automatic 
 
 ## 3. Decisions to freeze before scoring implementation
 
-The plan can be approved while these remain visible. Phase 1 records the decisions; scoring-dependent implementation must not quietly treat an assumption as client confirmation.
+Phase 1 froze these decisions in `docs/adaptive-learning/DECISIONS_V1.md` and `policy-v1.json`. The owner explicitly selected 80 points plus 4/5 recent hardest-tier unassisted answers followed by a separate 5-item check requiring 4/5, then instructed use of the client requirements. Exact operational defaults inside source ranges are identified as engineering decisions. The original proposal table below is retained for context; use the versioned Phase 1 rulebook for the current implementable values. Source academic approval remains a separate later gate.
 
 | Decision | Proposed v1 behavior | Why it matters |
 | --- | --- | --- |
@@ -288,10 +288,10 @@ Exit: isolated checkouts and reproducible baseline exist; no mode behavior or pr
 
 ### Phase 1 — Freeze rules and inventory content
 
-- [ ] Confirm the decisions in section 3, particularly mastery, hard-tier evidence, exact points, diagnostic stopping and retry behavior.
-- [ ] Inventory/hash STEP files and extract a draft question/stimulus/skill manifest; verify actual counts, empty files and ambiguity.
-- [ ] Define taxonomy, prerequisite validation, item pools, states and algorithm policy version 1.
-- [ ] Design a representative synthetic package and agree the initial pilot branch/skills and region.
+- [x] Freeze the decisions in section 3 under policy-v1.json, recording the owner's mastery selection, client requirements and exact engineering defaults separately.
+- [x] Inventory/hash STEP files and extract a private draft question/stimulus/skill manifest: 778 candidates (660 Grammar, 75 Reading, 43 Listening), with empty/missing/ambiguous content flagged; no source approval or publication fabricated.
+- [x] Define taxonomy, prerequisite validation, item pools, states and algorithm policy version 1; real draft pools remain unassigned pending reviewed coverage.
+- [x] Design a synthetic 360-item/6-skill/3-branch package and 16 acceptance journeys; freeze the initial ROW/same-database engineering scope and covered Grammar-first real-content pilot.
 
 Exit: implementable rulebook, content gap report, schema-neutral package format and sample acceptance journeys. Academic content approval can continue later; unresolved rules affecting engine behavior cannot be concealed behind fixtures.
 
@@ -427,7 +427,7 @@ Operational metrics: adaptive-only error/conflict rates, latency, answer retry/d
 
 ## 12. Working agreement and initial deliverable
 
-Phase 0 is complete on dedicated `feat/adaptive-learning` branches in frontend worktree `C:/Users/talha/.codex/worktrees/adaptive-learning/zayd-ai-frontend` and backend worktree `C:/Users/talha/.codex/worktrees/adaptive-learning/zayd-lms-backend`. Baselines are frontend `cb11df77c3d698662d747a2e06c3caa73e2ea7e6` and backend `9e5532bf6f3f49307b154aa251ce487652dd0973`. Next is Phase 1's rulebook and content inventory; no feature runtime, schema or production operation is part of Phase 0. Development proceeds on isolated feature code with sample data; real content publication follows the complete sample flow.
+Phases 0 and 1 are complete on dedicated `feat/adaptive-learning` branches in frontend worktree `C:/Users/talha/.codex/worktrees/adaptive-learning/zayd-ai-frontend` and backend worktree `C:/Users/talha/.codex/worktrees/adaptive-learning/zayd-lms-backend`. Application baselines remain frontend `cb11df77c3d698662d747a2e06c3caa73e2ea7e6` and backend `9e5532bf6f3f49307b154aa251ce487652dd0973`. Next is Phase 2's safe contracts, access and same-database additive schema preparation. No runtime, schema, production connection/write, push or deployment was performed in Phases 0–1. Development continues with synthetic fixtures; real content publication follows academic/coverage review and the complete sample flow.
 
 At every phase handoff report: what changed, affected repositories/files, checks actually run, existing-mode isolation evidence, remaining blockers and local commit IDs. Stop at unresolved behavior that affects correctness rather than guessing client decisions. Routine implementation choices within the agreed rules do not require repeated approval.
 

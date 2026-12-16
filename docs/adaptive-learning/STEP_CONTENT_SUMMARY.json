@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "sourceLabel": "STEP_Content",
+  "sourceSeal": "ea244858e5d625aced7f39680030030d5b52a61eb31f2f4fae7cb7304d94044f",
+  "files": 59,
+  "docxFiles": 46,
+  "audioFiles": 10,
+  "contentFiles": 56,
+  "ignoredMetadataFiles": 3,
+  "emptyDocuments": [
+    "Grammar Topics/1.4 Modals & Semi-Modals.docx"
+  ],
+  "sourceQuestionCandidates": 778,
+  "questionCountsByBranch": {
+    "grammar": 660,
+    "listening": 43,
+    "reading": 75
+  },
+  "uniqueNormalizedQuestionFingerprints": 778,
+  "duplicateGroups": 0,
+  "sourceMarkedAnswers": 767,
+  "missingOrAmbiguousKeys": 11,
+  "optionCounts": {
+    "4": 769,
+    "3": 9
+  },
+  "grammarLeafSkills": 66,
+  "stimuli": 30,
+  "conceptResources": 57,
+  "issueCounts": {
+    "MISFILED_SKILL": 1,
+    "EMPTY_DOCUMENT": 1,
+    "MISSING_PASSAGE": 1,
+    "ANSWER_KEY_REQUIRED": 11,
+    "WORDING_REVIEW_REQUIRED": 1,
+    "SKILL_MAPPING_REQUIRED": 53,
+    "DIFFICULTY_REVIEW_REQUIRED": 118,
+    "EXPLANATION_REQUIRED": 43,
+    "NON_FOUR_CHOICE_SOURCE": 9,
+    "ACADEMIC_REVIEW_PENDING": 1,
+    "POOLS_NOT_ASSIGNED": 1,
+    "SOURCE_GRAPH_KEY_CONFLICT": 1,
+    "QUESTION_COUNT_DIFFERS_FROM_SPEC": 1
+  },
+  "publicationReady": false,
+  "academicApproval": false,
+  "originalSourcesModified": false
+}

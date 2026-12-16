@@ -1,0 +1,227 @@
+{
+  "phase": 1,
+  "status": "engineering-complete-source-draft-only",
+  "recordedAt": "2026-12-16T11:56:32.222662+00:00",
+  "startCommits": {
+    "frontend": "e7e544476c8d59740ad8c95c922347e996320f23",
+    "backend": "40da03727cb1f25d092c9569f43f1245c7b96cf8"
+  },
+  "branch": "feat/adaptive-learning",
+  "productionDatabaseConnections": 0,
+  "productionDataWrites": 0,
+  "cloudCalls": 0,
+  "sourceFilesModified": 0,
+  "applicationRuntimeChanges": 0,
+  "schemaChanges": 0,
+  "pushes": 0,
+  "deployments": 0,
+  "sameProductionDatabaseArchitecture": true,
+  "sourceSummary": {
+    "schemaVersion": 1,
+    "sourceLabel": "STEP_Content",
+    "sourceSeal": "ea244858e5d625aced7f39680030030d5b52a61eb31f2f4fae7cb7304d94044f",
+    "files": 59,
+    "docxFiles": 46,
+    "audioFiles": 10,
+    "contentFiles": 56,
+    "ignoredMetadataFiles": 3,
+    "emptyDocuments": [
+      "Grammar Topics/1.4 Modals & Semi-Modals.docx"
+    ],
+    "sourceQuestionCandidates": 778,
+    "questionCountsByBranch": {
+      "grammar": 660,
+      "listening": 43,
+      "reading": 75
+    },
+    "uniqueNormalizedQuestionFingerprints": 778,
+    "duplicateGroups": 0,
+    "sourceMarkedAnswers": 767,
+    "missingOrAmbiguousKeys": 11,
+    "optionCounts": {
+      "4": 769,
+      "3": 9
+    },
+    "grammarLeafSkills": 66,
+    "stimuli": 30,
+    "conceptResources": 57,
+    "issueCounts": {
+      "MISFILED_SKILL": 1,
+      "EMPTY_DOCUMENT": 1,
+      "MISSING_PASSAGE": 1,
+      "ANSWER_KEY_REQUIRED": 11,
+      "WORDING_REVIEW_REQUIRED": 1,
+      "SKILL_MAPPING_REQUIRED": 53,
+      "DIFFICULTY_REVIEW_REQUIRED": 118,
+      "EXPLANATION_REQUIRED": 43,
+      "NON_FOUR_CHOICE_SOURCE": 9,
+      "ACADEMIC_REVIEW_PENDING": 1,
+      "POOLS_NOT_ASSIGNED": 1,
+      "SOURCE_GRAPH_KEY_CONFLICT": 1,
+      "QUESTION_COUNT_DIFFERS_FROM_SPEC": 1
+    },
+    "publicationReady": false,
+    "academicApproval": false,
+    "originalSourcesModified": false
+  },
+  "sourceDraftStatus": "All real-source pools null, all source approvals false, no publication",
+  "synthetic": {
+    "questions": 360,
+    "skills": 6,
+    "majorBranches": 3,
+    "diagnostic": 90,
+    "practice": 210,
+    "mastery": 60,
+    "listening": "synthetic transport double; no actual audio"
+  },
+  "checks": [
+    {
+      "name": "phase1-tests",
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "-B",
+        "test/adaptive-learning/phase1_test.py"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "passed": true,
+      "logSha256": "1c9d07726d8ceeaeaa19f8c3623495e91fe3b42ef7099f550384770927d953f7"
+    },
+    {
+      "name": "source-draft-validation",
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "-B",
+        "scripts/adaptive-learning/validate_package.py",
+        "--package",
+        "content/adaptive-learning/step-draft/v1/private/package.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "passed": true,
+      "logSha256": "1615346406737468bbc64e74c62b710f23eaafe9c6d7e11bbe4c0a528b9c3c94"
+    },
+    {
+      "name": "synthetic-validation",
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "-B",
+        "scripts/adaptive-learning/validate_package.py",
+        "--package",
+        "test/adaptive-learning/fixtures/phase1/synthetic-package.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "passed": true,
+      "logSha256": "700e0cf738b4aed9b3fa1fe81cded2b9e39f9e74faa8c8138ddd550bae4aaec0"
+    },
+    {
+      "name": "source-publication-refused",
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "-B",
+        "scripts/adaptive-learning/validate_package.py",
+        "--package",
+        "content/adaptive-learning/step-draft/v1/private/package.json",
+        "--publication-preview"
+      ],
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "passed": true,
+      "logSha256": "35d60800aa26546818ac7648d556a94ba4ad0e879a1c34f145282f670f770438"
+    },
+    {
+      "name": "synthetic-publication-refused",
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "-B",
+        "scripts/adaptive-learning/validate_package.py",
+        "--package",
+        "test/adaptive-learning/fixtures/phase1/synthetic-package.json",
+        "--publication-preview"
+      ],
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "passed": true,
+      "logSha256": "bd3e10ce3df4656dab57d05b2b3af1aadf892001776a92460910de6f3858ea69"
+    },
+    {
+      "name": "inventory-reproduction",
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "-B",
+        "scripts/adaptive-learning/content_inventory.py",
+        "--source",
+        "C:\\Users\\talha\\Downloads\\STEP_Content",
+        "--output",
+        "C:\\Users\\talha\\Desktop\\newfeatzaydai\\outputs\\adaptive-learning\\phase1\\reproduced-step-draft"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "passed": true,
+      "logSha256": "ac493f168895f3aa47aeb59c75dd3efc9bb6a7d2ccbbad6b50b73dd946baf4c8"
+    },
+    {
+      "name": "phase1-check-syntax",
+      "command": [
+        "C:/Program Files/nodejs/node.exe",
+        "--check",
+        "C:\\Users\\talha\\Desktop\\newfeatzaydai\\outputs\\adaptive-learning\\phase1\\phase1-check.cjs"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "passed": true,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "offlineTests": 37,
+  "acceptanceJourneys": 16,
+  "inventoryReproducedByteForByte": true,
+  "inventoryArtifactCount": 12,
+  "originalSourceHashesVerified": 59,
+  "sourceSeal": "ea244858e5d625aced7f39680030030d5b52a61eb31f2f4fae7cb7304d94044f",
+  "sharedArtifactsVerified": [
+    "ACCEPTANCE_JOURNEYS_V1.json",
+    "CONTENT_GAPS.md",
+    "DECISIONS_V1.md",
+    "PACKAGE_FORMAT_V1.md",
+    "PHASE1_STATUS.md",
+    "PHASE1_VERIFICATION.json",
+    "policy-v1.json",
+    "PREREQUISITE_PROPOSALS.json",
+    "RULEBOOK_V1.md",
+    "STEP_CONTENT_COVERAGE.json",
+    "STEP_CONTENT_SUMMARY.json"
+  ],
+  "planSha256": "c7ca48080b2d1d42354394091c1fba3dbc627d591b8a9b3ea45bc4940b88c38e",
+  "inheritedPhase0FailuresUnchanged": {
+    "backend": 73,
+    "frontend": 2,
+    "historicalArabicIsolation": "baseline allowlist fails; not weakened"
+  },
+  "phase1SourceAudit": "Run scripts/adaptive-learning/phase1-check.cjs in each installed worktree; final logs/commit IDs recorded in local HANDOFF.json",
+  "limitations": [
+    "No real source academic approval/calibration",
+    "No source audio listened/transcribed",
+    "No live SQL/provider or browser acceptance",
+    "No claim that 778-item source satisfies disjoint pool coverage",
+    "No claim that structural preview is an authorized publisher",
+    "Exact operational defaults are engineering policy choices inside client intent, not verbatim client numbers"
+  ],
+  "privateDraftArtifactSha256": {
+    "checksums.json": "bf71a82f1e0ac1b79f723276a2d7b288b94cab2f98ce8f24a24675ae0754f6f1",
+    "coverage.json": "4ede0b7ac7350ab65c9337fcb8a3dcecd31c4a2fe323b38a979fe6273da86073",
+    "source-manifest.json": "f9fb3cd3c4c4b8aa6424b086bb0cf2bf0f28ce0bc6c462d84c18709989aa9878",
+    "summary.json": "ac493f168895f3aa47aeb59c75dd3efc9bb6a7d2ccbbad6b50b73dd946baf4c8",
+    "private/duplicateGroups.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "private/issues.json": "ddfc0f45142db614aa535501a19a999bb55b8edfb87fba160285bffbcecab631",
+    "private/master-mapping.csv": "86ede3deee7a08d94f2644df4e5942070406d7ec326530bf29110903043c205a",
+    "private/package.json": "46522022921234de78977e65a5eb53a87cdaf8610edcadb848d5baad68ab093f",
+    "private/questions.json": "2f0dd71533f5a8f0317f44de3b66ed5708c7394000e702ee0585453de0ecd481",
+    "private/resources.json": "3f4776e156c77ab8e9669f15cf7ee3cf8efc6f2efd155f6d759f9ac4b7c81e95",
+    "private/stimuli.json": "d52db848873a143bbb34ddfe74f663774a43be667048ada13fbe526a93c72719",
+    "private/taxonomy.json": "23355894b20a8a77f377c4a230f196c88f99f59131ede7b3d30acaaf1436b8f2"
+  },
+  "adaptiveDraftBytePreservation": "Scoped additive backend Git attributes preserve draft bytes; CRLF recognized",
+  "packagingNotes": "Fixed generated CSV doubled-CR writer; source originals unchanged; all draft artifacts reproduced byte-for-byte again"
+}

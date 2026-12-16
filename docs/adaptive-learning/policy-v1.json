@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "id": "adaptive-step-policy-v1",
+  "status": "frozen-for-v1-implementation",
+  "programCode": "STEP",
+  "authority": {
+    "clientSource": "Client technical specification v1 and clarification supplied by owner in chat",
+    "ownerMasterySelection": "80 practice points + >=4/5 recent hardest-tier unassisted answers + separate 5-question check with >=4/5 pass",
+    "ownerSteering": "use what is intended in client requirements",
+    "engineeringDefaults": "Exact numbers inside source ranges and unspecified operational bounds are versioned engineering defaults; not attributed to client verbatim"
+  },
+  "scope": {
+    "regions": [
+      "ROW"
+    ],
+    "sameExistingProductionDatabase": true,
+    "initialProgramBranches": [
+      "grammar",
+      "reading",
+      "listening"
+    ],
+    "firstRealContentPilot": "Reviewed Grammar: Parts of Speech, Tenses and Modals; activate only covered leaves in Phase 10",
+    "ui": "Existing STEP English visual language with Arabic explanations; current teacher dashboard/profile integration",
+    "sourceAcademicApproval": false,
+    "productionEnabled": false
+  },
+  "difficulty": {
+    "tiers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "proposedSourceMapping": {
+      "A1": 1,
+      "A2": 2,
+      "B1": 3,
+      "B2": 4,
+      "C1": 5
+    },
+    "bAnchors": {
+      "1": 120,
+      "2": 160,
+      "3": 200,
+      "4": 240,
+      "5": 280
+    },
+    "calibrated": false,
+    "officialStepScoreEquivalent": false
+  },
+  "diagnostic": {
+    "thetaInitial": 150,
+    "thetaMin": 100,
+    "thetaMax": 300,
+    "logisticScale": 25,
+    "formula": "P=1/(1+exp(-(theta-b)/25)); thetaNew=clamp(theta+K*(r-P),100,300)",
+    "kFormula": "max(10,30-min(priorBranchResponses,20))",
+    "roundThetaDecimalPlaces": 6,
+    "minimumQuestions": 30,
+    "maximumQuestions": 50,
+    "minimumPerMajorBranch": 10,
+    "durationMinutes": 45,
+    "stability": {
+      "responsesPerBranchWindow": 5,
+      "maximumThetaSpread": 15,
+      "notSEM": true
+    },
+    "stopPriority": [
+      "max_questions",
+      "all_branch_minimums_and_all_stable_windows",
+      "deadline",
+      "pool_exhausted"
+    ],
+    "earlyStopStatus": "insufficient_evidence unless minimum total and branch coverage are satisfied; never verified leaf mastery",
+    "selector": "Least sampled eligible branch; nearest b to branch theta; deterministic seeded tie-break; served item reservation recorded",
+    "noRepeat": "No prior diagnostic/mastery item or stimulus exposure for this student in this program; same active form may contain multiple unseen questions on its own served stimulus",
+    "feedback": false,
+    "hints": false,
+    "aiHelp": false,
+    "skip": false,
+    "backOrChange": false,
+    "serverDeadlineContinuesOnDisconnect": true,
+    "resume": "Same frozen session before deadline; an uncertain answer reconciles receipt before same-ID resend",
+    "insufficientBranchCoverage": "unknown; no invented zero score and no forced completion from another pool"
+  },
+  "practice": {
+    "scoreMin": 0,
+    "scoreMax": 100,
+    "scoreInitial": 0,
+    "zones": [
+      {
+        "min": 0,
+        "max": 69,
+        "correctGain": 10,
+        "incorrectPenalty": 3,
+        "eligibleTiers": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "min": 70,
+        "max": 89,
+        "correctGain": 5,
+        "incorrectPenalty": 5,
+        "eligibleTiers": [
+          3,
+          4
+        ]
+      },
+      {
+        "min": 90,
+        "max": 100,
+        "correctGain": 2,
+        "incorrectPenalty": 7,
+        "eligibleTiers": [
+          5
+        ]
+      }
+    ],
+    "zoneUses": "score before the answer; then clamp points and tier to the new score zone",
+    "assistedCorrectGain": 0,
+    "assistedIncorrect": "normal incorrect penalty; independent hard evidence resets",
+    "repeatCredit": "same question lineage can be practised again but earns no further points, tier adjustments or hard evidence for this student/program/skill/content version; failure does not reset exposure",
+    "difficultyWindow": {
+      "size": 3,
+      "twoWrongLowerBy": 1,
+      "threeCorrectRaiseBy": 1,
+      "resetAfterAdjustment": true,
+      "noAdjustmentFromReplayOrRepeatedItem": true
+    },
+    "remediation": {
+      "consecutiveErrors": 3,
+      "stalledAfterCreditedAnswers": 10,
+      "stalledIfNetGainAtMost": 0,
+      "priority": [
+        "reviewed_concept",
+        "short_video_or_pdf_if_available",
+        "scoped_ai_or_missing_prerequisite"
+      ],
+      "missingResource": "Do not invent an explanation/video; show available teaching or explicit unavailable state"
+    },
+    "poolExhausted": "Preserve progress; repeated review carries no credit; do not borrow diagnostic/mastery items"
+  },
+  "mastery": {
+    "practiceScoreMinimum": 80,
+    "hardEvidence": {
+      "lastUniqueCreditedAnswers": 5,
+      "requiredTier": 5,
+      "minimumCorrect": 4,
+      "assistanceAllowed": false,
+      "window": "Last five credited answers in current post-remediation/failed-check epoch; any assisted or lower-tier answer breaks the qualifying window"
+    },
+    "assessmentQuestions": 5,
+    "minimumCorrect": 4,
+    "minimumTier": 4,
+    "minimumTier5Questions": 3,
+    "feedbackDuringCheck": false,
+    "aiHelp": false,
+    "hints": false,
+    "durationMinutes": 10,
+    "unusedQuestionAndStimulusRequired": true,
+    "formReservedAtomically": true,
+    "failure": "Keep history/points; require remediation acknowledgement, five fresh qualifying hard answers after the failure, and a fresh independent form",
+    "failedCheckScoreCap": 79,
+    "minimumNewFormsAtPublication": 2,
+    "noMoreUnseenForms": "Content unavailable; do not fake mastery or recycle exposed check items"
+  },
+  "readiness": {
+    "states": [
+      "unknown",
+      "weak",
+      "ready",
+      "locked"
+    ],
+    "directLeafEvidenceMinimum": 3,
+    "weakIfIndependentAccuracyBelow": 0.6,
+    "readyIfNotWeakAndPrerequisitesSatisfied": true,
+    "difficultyGapForLock": 40,
+    "lockNeedsConfirmedHardPrerequisite": true,
+    "diagnosticBypass": "If direct leaf coverage>=3, all correct and all difficulties b<=branch theta-25, allow diagnosed-strength bypass only; not verified mastery",
+    "learningStates": [
+      "not_started",
+      "in_progress",
+      "proficient",
+      "mastered",
+      "teacher_placed"
+    ],
+    "verifiedMasterySource": "independent_check_only"
+  },
+  "path": {
+    "priority": [
+      "unresolved_hard_prerequisites_topological_order",
+      "exam_weight_desc",
+      "competence_asc",
+      "stable_skill_code"
+    ],
+    "softPrerequisite": "recommend without gating",
+    "cycles": "reject both hard and soft cycles",
+    "missingPrerequisiteContent": "block the affected dependent assignment with a content gap; never silently unlock",
+    "rebuild": "new path revision; preserve active item/history and teacher overrides; no auto-submit"
+  },
+  "tracking": {
+    "branchProgress": "verified mastered eligible leaf count / published eligible leaf count; display unknown/locked and coverage separately",
+    "scoreNotRewardPoints": true,
+    "assistedIndependentSeparate": true,
+    "responseTime": "server elapsed and bounded client active duration, never sole competence evidence",
+    "assistanceScope": "Mark before hint/tutor delivery; owned student+program+skill+question/session; monotonic within attempt; refresh cannot clear it"
+  },
+  "reassessment": {
+    "afterDays": 30,
+    "afterNewVerifiedMasteries": 10,
+    "trigger": "next entry or safe path milestone, not mid-assessment",
+    "retainsHistory": true,
+    "comparison": "Only compare same scale/policy or label non-comparable versions"
+  },
+  "teacher": {
+    "scope": "existing school/student assignment intersect adaptive program access; explicit capability for overrides",
+    "allowedOverrides": [
+      "reorder_path",
+      "assign_skill",
+      "unlock_dependency",
+      "teacher_placed_status"
+    ],
+    "reasonRequired": true,
+    "auditRequired": true,
+    "rewriteAnswersOrIndependentEvidence": false
+  },
+  "publication": {
+    "realDraftPoolsRemainNull": true,
+    "requires": [
+      "reviewed_single_choice_keys",
+      "reviewed_skill_mapping_and_prerequisites",
+      "reviewed_difficulty",
+      "source_hashes_and_media",
+      "no_cross_pool_duplicate_or_stimulus_lineage",
+      "per_leaf_pool_coverage",
+      "reviewer_attestations"
+    ],
+    "syntheticAllowedInProduction": false,
+    "phase1ProductionOperations": false
+  }
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "skillId": "grammar:1.2.2.2",
+    "prerequisiteId": "grammar:1.2.1.2:core",
+    "strength": "hard",
+    "reviewApproved": false,
+    "reason": "Past simple foundation before past perfect"
+  },
+  {
+    "skillId": "grammar:1.2.4.2",
+    "prerequisiteId": "grammar:1.2.1.1",
+    "strength": "hard",
+    "reviewApproved": false,
+    "reason": "Present simple foundation for future time clauses"
+  },
+  {
+    "skillId": "grammar:1.2.3.2",
+    "prerequisiteId": "grammar:1.2.1.2:core",
+    "strength": "soft",
+    "reviewApproved": false,
+    "reason": "Recommend past simple review before past continuous"
+  }
+]
