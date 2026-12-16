@@ -1,0 +1,44 @@
+# Public simplified reading
+
+Branch: `feat/public-reading-demo`; direct public route: `/reading-demo`.
+Deploy with the matching backend branch. No login or normal LMS student layout is
+used. Existing Primary and Arabic routes remain intact. There is no engagement
+heartbeat or normal learning-progress write from this page.
+
+Frontend configuration uses the existing `VITE_API_BASE_URL`, pointing to the
+staging backend. Open `https://YOUR-STAGING-FRONTEND/reading-demo` over HTTPS so
+microphone permission works. All Google credentials stay in backend secret settings.
+
+The demo uses one Grade 1 Friends lesson: six image/audio sentences, forgiving
+reading assessment with automatic advancement, four picture MCQs, name/phone form,
+an Arabic Zayd report, PDF download and Close. One initial tap/permission is needed.
+An optional done-speaking control and pause/resume handle device/noise differences.
+
+Anonymous session credentials are tab-scoped. Interrupted mutations/audio are
+saved in a separate IndexedDB journal before sending and retried with the original
+ID/revision. Refresh restores server progress and reconciles committed requests.
+Closing the report releases devices and clears the tab's session/contact inputs.
+Report download is a direct server attachment link rather than a cross-origin PDF
+fetch. PDF capability links also appear in the private Google spreadsheet.
+
+Validation:
+
+```powershell
+npm run build
+npx eslint src/pages/public-reading --quiet
+# With synthetic-only backend on 5027:
+npx vite --config dev/public-reading/vite.config.ts
+node dev/public-reading/check.cjs
+node dev/public-reading/recovery-check.cjs
+node dev/public-reading/automatic-check.cjs
+```
+
+The browser runner uses local Chrome, generated microphone input and synthetic
+speech/SQL; external services are not used by that test. It covers desktop/mobile,
+six readings, quiz, contact, Arabic report, PDF download, refresh and close. Reports
+and screenshots are ignored under `dev/public-reading/test-results`. See matching
+backend `PUBLIC_READING.md` for production provisioning and staging secrets.
+The isolated Vite config proxies only this mode's API to loopback 5027. If the host
+cancels native downloads, the runner explicitly reports that limitation and checks
+the attachment status, MIME, disposition and PDF bytes through HTTP instead. Set
+`PUBLIC_READING_REQUIRE_NATIVE_DOWNLOAD=true` to make native saving mandatory.
