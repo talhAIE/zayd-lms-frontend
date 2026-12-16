@@ -1,3 +1,4 @@
+import AdaptivePage from '@/pages/student/adaptive-learning/AdaptivePage';
 import OnboardingPage from "@/pages/public/OnboardingPage";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { useAppSelector } from "@/redux/hooks";
@@ -137,6 +138,9 @@ const AppRoutes = () => {
       /> */}
 
       {/* Student Routes */}
+      {/* Adaptive shell deliberately omits StudentLayout engagement effects. */}
+      <Route path="/student/adaptive-learning" element={<AdaptivePage />} />
+      <Route path="/student/adaptive-learning/*" element={<AdaptivePage />} />
       {/* Isolated Arabic shell: never wrap in StudentLayout's engagement effects. */}
       <Route path="/student/arabic-reading" element={<ArabicReadingPage />} />
       <Route path="/student/arabic-reading/:activityId" element={<ArabicReadingPage />} />

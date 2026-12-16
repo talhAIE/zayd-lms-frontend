@@ -1,0 +1,6 @@
+import type {AdaptiveQuestion,AdaptiveSkill,AdaptiveTeacherRow} from '@/types/adaptive-learning.contract';
+export type AdaptiveScene='overview'|'diagnostic'|'path'|'lesson'|'practice'|'mastery'|'result'|'teacher'|'disabled'|'denied'|'loading'|'error'|'empty'|'insufficient'|'offline'|'resume';
+export interface AdaptivePresentation {scene:AdaptiveScene;title:string;synthetic?:boolean;question?:AdaptiveQuestion;skills?:AdaptiveSkill[];students?:AdaptiveTeacherRow[];passage?:string;audioUrl?:string;score?:number;tier?:number;masteryEligible?:boolean;result?:{correct:number;total:number};lastSavedAt?:string;feedback?:{isCorrect:boolean;text:string;arabic?:string}}
+export interface AdaptivePresentationActions {navigate?:(scene:AdaptiveScene)=>void;answer?:(optionId:string)=>void;retry?:()=>void;resume?:()=>void}
+export const adaptivePaths={home:'/student/adaptive-learning',overview:'/student/adaptive-learning/programs/step',path:'/student/adaptive-learning/programs/step/path'};
+export function adaptiveRouteGate(enabled:boolean,authenticated:boolean,role:string|undefined,ownerValid:boolean){return !enabled?'disabled':!authenticated?'login':role?.toLowerCase()!=='student'||!ownerValid?'denied':'ready';}

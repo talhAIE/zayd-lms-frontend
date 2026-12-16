@@ -1,0 +1,1 @@
+{"extends": "../../../tsconfig.app.json", "compilerOptions": {"noEmit": true}, "include": ["harness.tsx", "../../../src/components/adaptive-learning/**/*.tsx", "../../../src/components/adaptive-learning/**/*.ts", "../../../src/vite-env.d.ts"]}

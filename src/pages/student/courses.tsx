@@ -1,3 +1,4 @@
+import { AdaptiveCourseEntry } from '@/components/adaptive-learning/AdaptiveCourseEntry';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
@@ -68,6 +69,7 @@ export default function StudentCourses() {
           <PrimaryCourseCard onAvailabilityChange={setPrimaryAvailable} />
           <NafsCourseCards onCoursesChange={setNafsCourses} onStatusChange={setNafsStatus} />
           <StepCourseCard onStatusChange={setStepStatus} />
+          <AdaptiveCourseEntry />
           <ArabicReadingCourseEntry onStatusChange={setArabicStatus} />
           {coursesLoading && <p role="status" className="col-span-full text-gray-500">Loading courses...</p>}
           {error && <p className="text-red-500">{error}</p>}

@@ -2,7 +2,7 @@
 
 ## Implementation plan
 
-Status: Phases 0–1 complete. Phase 2 contracts, access, default-off gates, same-database schema previews and repository adapter are implemented; Phase 2 acceptance is blocked on disposable SQL Server execution because no local SQL Server/Docker environment is available. See `docs/adaptive-learning/PHASE2_STATUS.md` and `PHASE2_VERIFICATION.json`. No adaptive endpoints/UI are mounted, no production schema is applied, and Phase 3 has not started. Source academic approval and inherited Phase 0 failures remain open.
+Status: Phases 0–1 complete. Phase 3 presentation engineering is complete with isolated STEP-style views, local synthetic previews, gated routes and independent discovery. Phase 2 disposable SQL Server acceptance is still blocked; completing UI previews does not waive that dependency or authorize live engine operation. No adaptive backend endpoint or schema is applied. See PHASE3_STATUS.md and PHASE2_STATUS.md. Source academic approval and inherited Phase 0 failures remain open.
 
 Prepared: 16 December 2026.
 
@@ -307,10 +307,10 @@ Exit: schemas/contracts/access pass offline and disposable-database checks; no e
 
 ### Phase 3 — STEP-style frontend shell and preview
 
-- [ ] Create the adaptive shell, routes, feature/session boundary and authorized entry card.
-- [ ] Build synthetic overview, diagnostic player, path/tree, lesson, practice, mastery, result and teacher-preview screens.
-- [ ] Match STEP typography, panel/cards, controls, passage/audio presentation and responsive behavior.
-- [ ] Cover disabled, denied, empty/insufficient-content, loading/error, offline/resume and long-text states.
+- [x] Create the adaptive shell, routes, account boundary and independently authorized-discovery entry card. Real sessions remain future work; production entry fails closed while backend is unavailable.
+- [x] Build synthetic overview, diagnostic player, path/tree, lesson, practice, mastery, result and teacher-preview screens in a local-only harness.
+- [x] Match STEP panel/card/typography conventions, controls, passage/audio layout and responsive behavior; desktop/mobile screenshots reviewed.
+- [x] Cover disabled, denied, empty/insufficient-content, loading/error, offline/resume and long-text preview states; no claim of real offline persistence/audio/teacher integration yet.
 
 Exit: desktop/mobile/keyboard walkthrough is reviewable and visually consistent with Zayd STEP; fixtures stay out of production imports; existing Courses cards/routes remain functional.
 
