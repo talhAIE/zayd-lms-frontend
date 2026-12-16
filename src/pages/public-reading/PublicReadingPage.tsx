@@ -18,6 +18,7 @@ import {
   type DemoView,
   type Pending,
   type Report,
+  type ReadingLesson,
 } from "./api";
 import "./public-reading.css";
 import { PublicReadingBoundary } from "./PublicReadingBoundary";
@@ -33,6 +34,9 @@ export default function PublicReadingPage() {
   );
 }
 function PublicReadingExperience() {
+  const [lessons, setLessons] = useState<ReadingLesson[]>([]),
+    [selectedLesson, setSelectedLesson] = useState(""),
+    [catalogLoading, setCatalogLoading] = useState(true);
   const [view, setView] = useState<DemoView | null>(null),
     [report, setReport] = useState<Report | null>(null),
     [issue, setIssue] = useState(""),
@@ -280,7 +284,41 @@ function PublicReadingExperience() {
       });
     return () => abort.abort();
   }, [view?.sentence?.id, view?.question?.id]);
+  useEffect(() => {
+    if (view) {
+      setCatalogLoading(false);
+      return;
+    }
+    const abort = new AbortController();
+    setCatalogLoading(true);
+    void request<ReadingLesson[]>(
+      "/lessons",
+      undefined,
+      undefined,
+      false,
+      abort.signal,
+    )
+      .then((list) => {
+        if (abort.signal.aborted) return;
+        if (!Array.isArray(list)) throw new Error("تعذر تحميل الدروس.");
+        setLessons(list);
+        setSelectedLesson((previous) =>
+          list.some((l) => l.id === previous) ? previous : (list[0]?.id ?? ""),
+        );
+      })
+      .catch((e) => {
+        if (!abort.signal.aborted) setIssue((e as Error).message);
+      })
+      .finally(() => {
+        if (!abort.signal.aborted) setCatalogLoading(false);
+      });
+    return () => abort.abort();
+  }, [view?.id]);
   async function begin() {
+    if (!selectedLesson || !lessons.some((l) => l.id === selectedLesson)) {
+      setIssue("اختر الدرس أولاً.");
+      return;
+    }
     setIssue("");
     setBusy(true);
     try {
@@ -293,7 +331,9 @@ function PublicReadingExperience() {
         release();
         return;
       }
-      const v = await request<DemoView>("/sessions", undefined, {});
+      const v = await request<DemoView>("/sessions", undefined, {
+        lessonId: selectedLesson,
+      });
       if (!mounted.current) {
         release();
         return;
@@ -559,7 +599,7 @@ function PublicReadingExperience() {
             <div className="prd-eyebrow">مع زيد، أستطيع أن أقرأ</div>
             <h1>{closed ? "شكراً لمشاركتك!" : "استمع. اقرأ. تألّق."}</h1>
             <p>
-              درس قصير عن الأصدقاء، صور ملوّنة وأسئلة بسيطة.
+              اختر أحد دروس الصفوف الأول والثاني والثالث، مع صور وأسئلة فهم.
               <br />
               استمع إلى الجملة ثم اقرأها. سننتقل معك تلقائياً.
             </p>
@@ -577,9 +617,30 @@ function PublicReadingExperience() {
                 اختبر فهمك
               </span>
             </div>
+            <div className="prd-lessons" role="group" aria-label="اختر الدرس">
+              {catalogLoading ? (
+                <p role="status">جارٍ تحميل الدروس…</p>
+              ) : (
+                lessons.map((lesson) => (
+                  <button
+                    key={lesson.id}
+                    type="button"
+                    aria-pressed={selectedLesson === lesson.id}
+                    onClick={() => setSelectedLesson(lesson.id)}
+                    disabled={busy}
+                  >
+                    <span>الصف {lesson.grade}</span>
+                    <strong dir="ltr">{lesson.title}</strong>
+                    <small>
+                      {lesson.sentenceCount} جمل · {lesson.questionCount} أسئلة
+                    </small>
+                  </button>
+                ))
+              )}
+            </div>
             <button
               className="prd-primary"
-              disabled={busy}
+              disabled={busy || catalogLoading || !selectedLesson}
               onClick={() => void begin()}
             >
               {busy ? <LoaderCircle className="prd-spin" /> : <Play />}
@@ -823,7 +884,9 @@ function PublicReadingExperience() {
           <section key="reading" className="prd-player">
             <div className="prd-player-title">
               <div>
-                <span className="prd-eyebrow">أصدقاء · Friends</span>
+                <span className="prd-eyebrow">
+                  الصف {view.grade} · <span dir="ltr">{view.title}</span>
+                </span>
                 <h1>هيا نقرأ معاً</h1>
               </div>
               <span className="prd-pill">
