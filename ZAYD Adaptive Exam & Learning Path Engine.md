@@ -2,7 +2,7 @@
 
 ## Implementation plan
 
-Status: Phase 5 personal path/tree engineering is implemented with foundation-first ordering, owned versioned paths, current-task resume and evidence-qualified rollups. Phase 4 diagnostic and Phase 5 path checks use synthetic storage/HTTP. Phase 2 disposable SQL Server acceptance remains blocked; real STEP publication and real media acceptance remain pending. Feature flags remain default-off. No database migration, production write, push or deployment was performed. See docs/adaptive-learning/PHASE5_STATUS.md.
+Status: Phase 6 adaptive practice engineering is implemented: practice-only serving, policy points/tier windows, authored feedback/hints, persistent assistance, remediation and owned recovery. Diagnostics, paths and practice have synthetic storage/HTTP acceptance. Phase 2 disposable SQL Server acceptance remains blocked; reviewed STEP publication and real media acceptance remain pending. Flags remain default-off. No database migration, production write, push or deployment was performed. See docs/adaptive-learning/PHASE6_STATUS.md.
 
 Prepared: 16 December 2026.
 
@@ -334,10 +334,10 @@ Exit: different synthetic weakness profiles produce explainable different paths;
 
 ### Phase 6 — Adaptive practice and points
 
-- [ ] Implement practice-only item serving, score-zone policy, rolling difficulty adjustments and immediate feedback.
-- [ ] Save immutable attempts, assisted/unassisted evidence and exactly-once point changes.
-- [ ] Connect score/tier/feedback UI and relevant hints, plus 3-error/stall remediation triggers.
-- [ ] Handle scarce tiers, repeated exposures, duplicate submits, concurrent tabs and network recovery.
+- [x] Implement practice-only item serving, score-zone policy, rolling difficulty adjustments and immediate feedback.
+- [x] Save immutable attempts, assisted/unassisted evidence and exactly-once point changes.
+- [x] Connect score/tier/feedback UI and relevant hints, plus 3-error/stall remediation triggers.
+- [x] Handle scarce tiers, repeated exposures, duplicate submits, concurrent tabs and network recovery.
 
 Exit: score and difficulty behave according to the frozen rules, cannot be manipulated by the browser and do not change LMS rewards or STEP grades.
 
@@ -427,7 +427,7 @@ Operational metrics: adaptive-only error/conflict rates, latency, answer retry/d
 
 ## 12. Working agreement and initial deliverable
 
-Phases 0–5 engineering changes are on the dedicated frontend and backend `feat/adaptive-learning` branches, with the Phase 2 real SQL Server acceptance explicitly still blocked. Phase 4 synthetic diagnostic and Phase 5 synthetic path acceptance are complete; Phase 6 adds adaptive practice and points. The shared production database remains the intended target for additive Adaptive* tables, with no database changes executed during this phase. Teacher dashboard integration remains Phase 9; reviewed real STEP import remains Phase 10.
+Phases 0–6 engineering changes are on the dedicated frontend and backend `feat/adaptive-learning` branches, with the Phase 2 real SQL Server acceptance explicitly still blocked. Phase 4 synthetic diagnostic, Phase 5 synthetic path and Phase 6 synthetic practice acceptance are complete; Phase 7 adds learning resources and scoped AI help. The shared production database remains the intended target for additive Adaptive* tables, with no database changes executed during this phase. Teacher dashboard integration remains Phase 9; reviewed real STEP import remains Phase 10.
 
 At every phase handoff report: what changed, affected repositories/files, checks actually run, existing-mode isolation evidence, remaining blockers and local commit IDs. Stop at unresolved behavior that affects correctness rather than guessing client decisions. Routine implementation choices within the agreed rules do not require repeated approval.
 

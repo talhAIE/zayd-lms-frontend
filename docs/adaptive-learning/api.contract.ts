@@ -53,3 +53,11 @@ export interface AdaptivePathSnapshot {
 }
 export interface AdaptivePathSelection extends AdaptiveMutation {pathId:string;skillId:string}
 export interface AdaptivePathRebuild extends AdaptiveMutation {pathId:string|null}
+
+export interface AdaptivePracticeView extends AdaptiveSession {
+ skillId:string;skillTitle:string;practiceScore:number;targetTier:number;servedTier:number|null;reviewOnly:boolean;assisted:boolean;hint:string|null;hintAvailable:boolean;
+ feedback:(AdaptivePracticeFeedback&{credited:boolean;servedItemId:string})|null;
+ remediation:'errors'|'stalled'|null;masteryEligible:boolean;uniqueAnswered:number;
+ stopReason:'tier_unavailable'|'exhausted'|'session_limit'|'finished'|null;
+}
+export interface AdaptivePracticeOverview {version:AdaptiveVersion;sessionId:string|null;blockedByOtherSkill:boolean;practiceScore:number;skillTitle:string}
