@@ -31,3 +31,11 @@ export interface AdaptiveTutorRequest extends AdaptiveMutation {skillId:string;p
 export interface AdaptiveOverride extends AdaptiveMutation {studentId:string;skillId:string;action:'reorder_path'|'assign_skill'|'unlock_dependency'|'teacher_placed_status';reason:string;position?:number}
 export interface AdaptiveTeacherRow {studentId:string;diagnosticAt:string|null;verifiedMastered:number;eligibleLeaves:number;currentSkillId:string|null;needsHelp:boolean}
 export interface AdaptivePage<T>{items:T[];nextCursor:string|null}
+
+/** Diagnostic endpoints return this projection directly inside AdaptiveEnvelope. */
+export interface AdaptiveDiagnosticEvidence {skillId:string;branch:string;answered:number;readiness:'unknown'|'weak'|'ready';diagnosedStrength:boolean;verifiedMastery:false}
+export interface AdaptiveDiagnosticView extends AdaptiveSession {
+ stopReason?:'stable'|'maximum'|'deadline'|'exhausted'|null;
+ result?:{coverage:'sufficient'|'insufficient';branches:Array<{skillId:string;theta:number|null;answered:number}>;skills:AdaptiveDiagnosticEvidence[]};
+}
+export interface AdaptiveDiagnosticOverview {available:boolean;version:AdaptiveVersion|null;sessionId:string|null}

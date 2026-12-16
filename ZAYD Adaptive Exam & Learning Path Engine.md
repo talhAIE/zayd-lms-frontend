@@ -2,7 +2,7 @@
 
 ## Implementation plan
 
-Status: Phases 0–1 complete. Phase 3 presentation engineering is complete with isolated STEP-style views, local synthetic previews, gated routes and independent discovery. Phase 2 disposable SQL Server acceptance is still blocked; completing UI previews does not waive that dependency or authorize live engine operation. No adaptive backend endpoint or schema is applied. See PHASE3_STATUS.md and PHASE2_STATUS.md. Source academic approval and inherited Phase 0 failures remain open.
+Status: Phases 0–1 and Phase 3 presentation engineering are complete. Phase 4 diagnostic engineering is implemented and verified with synthetic transactions/HTTP: adaptive selection, hidden-feedback UI, save/resume and evidence-qualified profiles. Phase 2 disposable SQL Server acceptance remains blocked; real STEP publication and real media acceptance remain pending. Controllers are mounted but feature flags remain default-off. No schema, production write, push or deployment was performed. See docs/adaptive-learning/PHASE4_STATUS.md.
 
 Prepared: 16 December 2026.
 
@@ -316,10 +316,10 @@ Exit: desktop/mobile/keyboard walkthrough is reviewable and visually consistent 
 
 ### Phase 4 — Adaptive diagnostic engine
 
-- [ ] Implement owned start/resume, frozen item serving, pool/exposure isolation and branch balancing.
-- [ ] Implement deterministic theta/K rules, answer transactions, bounds/stopping and limited-evidence outcomes.
-- [ ] Connect the real frontend transport with hidden-feedback assessment UI and recovery after uncertain submissions.
-- [ ] Produce branch profile and evidence-qualified initial skill classifications.
+- [x] Implement owned start/resume, frozen item serving, pool/exposure isolation and branch balancing.
+- [x] Implement deterministic theta/K rules, answer transactions, bounds/stopping and limited-evidence outcomes.
+- [x] Connect the real frontend transport with hidden-feedback assessment UI and recovery after uncertain submissions.
+- [x] Produce branch profile and evidence-qualified initial skill classifications.
 
 Exit: synthetic correct/wrong/mixed journeys adapt predictably, terminate correctly and resume without duplicated answers; no key/hint leaks or false leaf-mastery claims.
 
@@ -427,7 +427,7 @@ Operational metrics: adaptive-only error/conflict rates, latency, answer retry/d
 
 ## 12. Working agreement and initial deliverable
 
-Phases 0 and 1 are complete on dedicated `feat/adaptive-learning` branches in frontend worktree `C:/Users/talha/.codex/worktrees/adaptive-learning/zayd-ai-frontend` and backend worktree `C:/Users/talha/.codex/worktrees/adaptive-learning/zayd-lms-backend`. Application baselines remain frontend `cb11df77c3d698662d747a2e06c3caa73e2ea7e6` and backend `9e5532bf6f3f49307b154aa251ce487652dd0973`. Next is Phase 2's safe contracts, access and same-database additive schema preparation. No runtime, schema, production connection/write, push or deployment was performed in Phases 0–1. Development continues with synthetic fixtures; real content publication follows academic/coverage review and the complete sample flow.
+Phases 0–4 engineering changes are on the dedicated frontend and backend `feat/adaptive-learning` branches, with the Phase 2 real SQL Server acceptance explicitly still blocked. Phase 4 synthetic diagnostic acceptance is complete; Phase 5 adds the personal learning path and tree tracking. The shared production database remains the intended target for additive Adaptive* tables, with no database changes executed during this phase. Teacher dashboard integration remains Phase 9; reviewed real STEP import remains Phase 10.
 
 At every phase handoff report: what changed, affected repositories/files, checks actually run, existing-mode isolation evidence, remaining blockers and local commit IDs. Stop at unresolved behavior that affects correctness rather than guessing client decisions. Routine implementation choices within the agreed rules do not require repeated approval.
 
