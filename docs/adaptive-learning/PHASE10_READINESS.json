@@ -1,0 +1,20 @@
+{
+  "status": "blocked",
+  "sourceSeal": "ea244858e5d625aced7f39680030030d5b52a61eb31f2f4fae7cb7304d94044f",
+  "candidates": 778,
+  "branchCounts": {
+    "grammar": 660,
+    "reading": 75,
+    "listening": 43
+  },
+  "unkeyed": 11,
+  "unassignedPools": 778,
+  "academicApproval": false,
+  "productionReady": false,
+  "blockers": [
+    "Academic review and pool partition are required",
+    "Per-leaf unseen practice/mastery/retry coverage is required",
+    "Current diagnostic requires all three branches; Grammar-only cannot replace it",
+    "Disposable SQL Server acceptance remains required"
+  ]
+}

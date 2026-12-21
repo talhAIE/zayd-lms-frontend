@@ -2,7 +2,7 @@
 
 ## Implementation plan
 
-Status: Phase 9 adaptive teacher reporting, audited teacher adjustments and safe reassessment are implemented with synthetic acceptance. The current teacher dashboard and profile retain their existing report flows. Phase 2 disposable SQL Server acceptance remains blocked; reviewed STEP publication and live media/AI acceptance remain pending. Flags remain default-off; no schema, production operation, push or deployment.
+Status: Phase 10 review/import preparation implemented; actual content publication and acceptance are BLOCKED, not complete. The real source remains unreviewed/unpartitioned, per-leaf hard-tier coverage is insufficient, and disposable SQL Server acceptance is unavailable. Existing frontend/backend mode code and schemas are unchanged. No publication, production write, push or deployment.
 
 Prepared: 16 December 2026.
 
@@ -375,9 +375,11 @@ Exit: teachers can inspect and adjust only permitted students; report totals rec
 - [ ] Publish a small Grammar pilot package first in the disposable/test environment using explicit import tools.
 - [ ] Run actual-content sessions, verify Arabic/English rendering and answer explanations; evaluate coverage and adaptive progression with a teacher.
 - [ ] Expand to additional Grammar, then Reading/Listening as each has sufficient reviewed coverage and private media readiness.
-- [ ] Record remaining question/resource gaps rather than inventing a ready 944-item bank or enabling inadequate skills.
+- [x] Record remaining question/resource gaps rather than inventing a ready 944-item bank or enabling inadequate skills.
 
 Exit: at least the agreed pilot scope has reviewed usable content and enough unseen items for the promised flow; publication is reproducible and leaves existing STEP content untouched.
+
+Engineering preparation: private review CSV and deterministic runtime UUID mapping, reviewed runtime candidate validator and additive SQL preview are available. Academic approval, sufficient pool coverage, actual test publication and teacher-led actual-content/frontend acceptance remain pending. See docs/adaptive-learning/PHASE10_STATUS.md.
 
 ### Phase 11 — Isolation, regression and release preparation
 
