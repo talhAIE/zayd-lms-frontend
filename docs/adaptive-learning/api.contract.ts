@@ -47,6 +47,7 @@ export interface AdaptivePathSkill {
  assignment:'queued'|'active'|'completed'|'blocked'|'bypassed'|'excluded';reason:string;hardPrerequisites:string[];softPrerequisites:string[];
 }
 export interface AdaptivePathSnapshot {
+ teacherDecisionCount?:number;
  id:string;owner:AdaptiveOwner;revision:number;version:AdaptiveVersion;diagnosticSessionId:string;updatedAt:string;
  state:'active'|'complete'|'exhausted'|'empty';coverage:'sufficient'|'insufficient';currentSkillId:string|null;order:string[];skills:AdaptivePathSkill[];
  branches:Array<{skillId:string;title:string;eligible:number;verifiedMastered:number;inProgress:number;weak:number;unknown:number;locked:number;diagnosedStrength:number;teacherPlaced:number;assessed:number;progress:number}>;
@@ -74,3 +75,11 @@ export interface AdaptiveTutorResult {operationId:string;status:'pending'|'compl
 
 export interface AdaptiveMasteryView extends AdaptiveSession {skillId:string;skillTitle:string;result:{passed:boolean;correct:number;total:5;reason:'completed'|'expired';nextSkillId:string|null}|null}
 export interface AdaptiveMasteryOverview {eligible:boolean;requiresPracticeFinish:boolean;sessionId:string|null;version:AdaptiveVersion;reason:'eligible'|'practice_required'|'content_unavailable'|'mastered';skillTitle:string}
+
+export interface AdaptiveTeacherDecision {teacherId?:string;at?:string;action:'reorder_path'|'assign_skill'|'unlock_dependency'|'teacher_placed_status';skillId:string;position?:number;sequence:number;reason:string}
+export interface AdaptiveReport {
+ studentId:string;path:AdaptivePathSnapshot|null;attempts:Array<{mode:string;assisted:boolean;attempts:number;correct:number;credited:number}>;
+ history:Array<{sessionId:string;date:string;version:AdaptiveVersion;coverage:'sufficient'|'insufficient';branches:Array<{skillId:string;theta:number|null;answered:number}>;comparableToPrevious:boolean;growth:Array<{skillId:string;delta:number}>}>;
+ decisions?:AdaptiveTeacherDecision[];groups:Array<'weak_skills'|'evidence_gaps'|'remediation'|'high_assistance'>;overrideCount:number;canOverride:boolean;
+}
+export interface AdaptiveReassessment {due:boolean;reason:'days'|'milestone'|'insufficient'|'current';canStart:boolean;pathId:string;pathRevision:number;version:AdaptiveVersion;sessionId:string|null;pathNeedsUpdate:boolean;newMasteries:number}

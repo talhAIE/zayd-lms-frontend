@@ -2,7 +2,7 @@
 
 ## Implementation plan
 
-Status: Phase 8 mastery engineering implemented with synthetic acceptance: owned unseen forms, hidden feedback, server grading, retry remediation and verified path progression. Same-provider SQL Server acceptance remains blocked and real STEP publication/media acceptance remain pending. Default-off flags remain unchanged; no production writes, push or deployment.
+Status: Phase 9 adaptive teacher reporting, audited teacher adjustments and safe reassessment are implemented with synthetic acceptance. The current teacher dashboard and profile retain their existing report flows. Phase 2 disposable SQL Server acceptance remains blocked; reviewed STEP publication and live media/AI acceptance remain pending. Flags remain default-off; no schema, production operation, push or deployment.
 
 Prepared: 16 December 2026.
 
@@ -361,11 +361,11 @@ Exit: all representative sample journeys run diagnostic → path → learn/pract
 
 ### Phase 9 — Teacher reporting and reassessment
 
-- [ ] Add the independently loaded, feature-gated adaptive section to the current teacher dashboard and adaptive detail to the current student-profile page; retain current NAFS/program/curriculum results and report exports.
-- [ ] Build scoped leaf/branch heatmaps, student detail, comparable growth history and evidence-based intervention groups using existing teacher/student assignments plus adaptive permissions.
-- [ ] Add audited status/unlock/path overrides with dependency/in-flight-session conflict handling.
-- [ ] Implement versioned diagnostic expiry/milestone triggers and path revision while retaining old results and override provenance.
-- [ ] Add teacher/student access and report privacy tests; show counts/evidence gaps and assistance clearly.
+- [x] Add the independently loaded, feature-gated adaptive section to the current teacher dashboard and adaptive detail to the current student-profile page; retain current NAFS/program/curriculum results and report exports.
+- [x] Build scoped leaf/branch heatmaps, student detail, comparable growth history and evidence-based intervention groups using existing teacher/student assignments plus adaptive permissions.
+- [x] Add audited status/unlock/path overrides with dependency/in-flight-session conflict handling.
+- [x] Implement versioned diagnostic expiry/milestone triggers and path revision while retaining old results and override provenance.
+- [x] Add teacher/student access and report privacy tests; show counts/evidence gaps and assistance clearly.
 
 Exit: teachers can inspect and adjust only permitted students; report totals reconcile to attempts and skill evidence; reassessment changes recommendations without rewriting history.
 
@@ -427,7 +427,7 @@ Operational metrics: adaptive-only error/conflict rates, latency, answer retry/d
 
 ## 12. Working agreement and initial deliverable
 
-Phases 0–6 engineering changes are on the dedicated frontend and backend `feat/adaptive-learning` branches, with the Phase 2 real SQL Server acceptance explicitly still blocked. Phase 4 synthetic diagnostic, Phase 5 synthetic path and Phase 6 synthetic practice acceptance are complete; Phase 7 adds learning resources and scoped AI help. The shared production database remains the intended target for additive Adaptive* tables, with no database changes executed during this phase. Teacher dashboard integration remains Phase 9; reviewed real STEP import remains Phase 10.
+Phases 0–9 engineering changes are on the dedicated frontend and backend feat/adaptive-learning branches. Phase 2 actual SQL Server acceptance is explicitly still blocked. Diagnostic, path, practice, resource/tutor, mastery and teacher/reassessment checks have synthetic acceptance; these are not live release acceptance. Phase 10 adds reviewed actual STEP content import and acceptance. The same existing production database remains the intended target for additive Adaptive* tables; no database migration or production operation was executed during these phases.
 
 At every phase handoff report: what changed, affected repositories/files, checks actually run, existing-mode isolation evidence, remaining blockers and local commit IDs. Stop at unresolved behavior that affects correctness rather than guessing client decisions. Routine implementation choices within the agreed rules do not require repeated approval.
 

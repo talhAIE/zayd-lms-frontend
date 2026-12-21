@@ -1,3 +1,4 @@
+import { AdaptiveTeacherPanel } from "@/components/adaptive-learning/AdaptiveTeacherPanel";
 import { useState, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -64,7 +65,7 @@ const formatStudentUsage = (usageInSeconds: number): string => {
 };
 
 export default function TeacherDashboard() {
-  return <><NafsTeacherResults /><TeacherProgramResults /><TeacherCurriculumDashboard /></>;
+  return <><AdaptiveTeacherPanel /><NafsTeacherResults /><TeacherProgramResults /><TeacherCurriculumDashboard /></>;
 }
 
 function TeacherCurriculumDashboard() {

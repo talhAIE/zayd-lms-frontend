@@ -1,0 +1,4 @@
+import {DiagnosticApi} from './adaptiveDiagnosticService';
+import {adaptiveLearningEnabled} from './adaptiveLearningGate';
+export function adaptiveTeacherOwner():string|null {try{const u=JSON.parse(localStorage.getItem('AiTutorUser')??'null'),token=localStorage.getItem('accessToken');if(!u||!token)return null;const c=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0))));if(c.sub!==u.id||c.username!==u.username||c.role!=='TEACHER'||c.region!=='ROW'||u.role?.toLowerCase()!=='teacher'||u.region&&u.region!=='ROW')return null;return JSON.stringify([u.id,u.username,'ROW',c.authVersion]);}catch{return null;}}
+export class TeacherAdaptiveApi extends DiagnosticApi {current=()=>adaptiveLearningEnabled()&&adaptiveTeacherOwner()===this.owner;}

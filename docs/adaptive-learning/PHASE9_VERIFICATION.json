@@ -1,0 +1,36 @@
+{
+  "phase": 9,
+  "status": "engineering-and-synthetic-acceptance-complete",
+  "backendTypes": "pass",
+  "frontendTypes": "pass",
+  "newTests": 15,
+  "existingAdaptiveTests": 101,
+  "browserAssertions": 12,
+  "sqlServerAcceptance": "blocked-not-executed",
+  "productionOperations": 0,
+  "schemasChanged": false,
+  "existingReportExportsChanged": false,
+  "pushed": false,
+  "deployed": false,
+  "logsSha256": {
+    "backend-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests.log": "fe74dff21a3ce38c479bfe718811c894449766c502b1c816c55204b3d8df9673",
+    "teacher-tests.log": "5657556ea9edec9678097532588c7b11bba902497bd708dd4e61c0d6fd598cc8",
+    "browser.log": "9aa553d7cb2be99cd7226251d844bacad83871345f8480ce3ed853b884b24da0"
+  },
+  "sourceAudit": {
+    "frontend": {
+      "sourceIsolation": "pass",
+      "changedFiles": 12,
+      "existingModesUnchanged": true,
+      "teacherPageIntegration": "additive"
+    },
+    "backend": {
+      "sourceIsolation": "pass",
+      "changedFiles": 15,
+      "existingModesUnchanged": true,
+      "teacherPageIntegration": null
+    }
+  }
+}
