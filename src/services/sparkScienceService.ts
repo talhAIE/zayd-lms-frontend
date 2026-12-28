@@ -4,6 +4,7 @@ import type { ScienceOwner } from "./scienceSparkService";
 
 export type SparkActivityKey = string;
 export interface SparkActivity {
+  launchMode?: "embed" | "new_tab";
   key: SparkActivityKey;
   title: string;
   kind:
@@ -83,6 +84,11 @@ async function request<T>(
   return response.data.data;
 }
 export interface SparkQuestion {
+  linkedGroup?: string | null;
+  categories?: { id: string; label: string }[];
+  choices?: { id: string; text: string }[];
+  leftItems?: { id: string; text: string }[];
+  rightItems?: { id: string; text: string }[];
   id: string;
   sourceLabel: string;
   componentType: string;
@@ -95,6 +101,7 @@ export interface SparkQuestion {
     alt?: string;
     headers?: string[];
     rows?: string[][];
+    cells?: { row: number; column: number; fieldId: string }[];
   }[];
   fields?: {
     id: string;
@@ -112,7 +119,7 @@ export interface SparkQuizAttempt {
   state: "in_progress" | "grading" | "submitted";
   revision: number;
   questions: SparkQuestion[];
-  answers: Record<string, Record<string, string>>;
+  answers: Record<string, Record<string, string | string[]>>;
   score: number | null;
   maxScore: number;
   gradedItems: number;
@@ -127,8 +134,8 @@ export interface SparkQuestionFeedback {
   contentExplanation?: string;
 }
 const scope = (unit: number) => {
-  if (unit !== 2 && unit !== 3) throw new Error("Unknown Science unit");
-  return unit === 3 ? "/units/3" : "";
+  if (![2, 3, 4].includes(unit)) throw new Error("Unknown Science unit");
+  return unit === 2 ? "" : `/units/${unit}`;
 };
 export const sparkScienceService = {
   checkAnswer: (
@@ -223,7 +230,7 @@ export const sparkScienceService = {
       const result = await request<SparkCourseResult>(
         owner,
         signal,
-        unit === 3 ? "/units/3/course" : "/course",
+        unit && unit !== 2 ? `${scope(unit)}/course` : "/course",
       );
       if (unit && result.course?.units)
         return {

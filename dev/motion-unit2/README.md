@@ -1,5 +1,16 @@
 # Module 2 learner runtime
 
+Module 4 is now integrated at `/student/science/spark-science/unit-4`, with a third course card and independent progress. Its two supplied Kahoot links open in a new tab; its Energy Forms and Changes PhET activity embeds inside Zayd. Modules 1–3 keep their existing provider behavior. The quiz controls support the supplied multi-select, table fill, categorization and matching questions. Lesson 3 Question 2 uses the owner-approved text blank, checked against the original private answer key. Linked table questions show the learner's own saved values. The original question content and answer keys remain unchanged in the backend packages.
+
+`unit4.spec.ts` covers all four quizzes at 1440px/390px, checked-field locking, lost-check recovery, save/reload, result restoration, provider destinations and completion. These tests intercept API traffic and stub provider frames; they do not consume live learner attempts or invoke AI. Fixtures default to the sibling `zayd-lms-backend` checkout; `SPARK_SCIENCE_BACKEND` can select a different checkout. `PLAYWRIGHT_CHANNEL` can select an installed browser.
+
+```powershell
+$env:PLAYWRIGHT_CHANNEL='chrome'
+node node_modules/@playwright/test/cli.js test --config dev/motion-unit2/playwright.config.ts unit4.spec.ts
+```
+
+Module 4 integration was validated locally on `science-spark-content` before publication. Application deployment remains a separate step.
+
 The mounted Science course uses `/student/science/spark-science/unit-2`. Its unit page lists Introduction, three lessons, Unit Kahoot, Unit Quiz and Module Review. Lessons 1/2 contain Interactive Lesson and Lesson Quiz; Lesson 3 additionally contains the supplied Kahoot and one PhET card with both supplied targets. Old unit-1 bookmarks redirect or mount the matching activity.
 
 All course/catalog content and progress come from the authenticated backend. Quizzes use the server-owned immutable attempt, controlled question fields, account/region guards, serialized/coalesced autosave and per-attempt sessionStorage recovery. Revision conflicts require an explicit choice. Saves must be confirmed before final submission. A lost submit response reads the same attempt; unknown outcomes freeze editing until checked. Server grading resumes one written response at a time and does not invent zero marks when AI is unavailable. Submitted attempts show stored marks/feedback and remain read-only.

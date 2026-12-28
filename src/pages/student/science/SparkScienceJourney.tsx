@@ -32,7 +32,9 @@ function useUnitNumber() {
       ? 2
       : unitSlug === "unit-3"
         ? 3
-        : 0;
+        : unitSlug === "unit-4"
+          ? 4
+          : 0;
 }
 function useCourse(owner: ScienceOwner, unitNumber?: number) {
   const [course, setCourse] = useState<SparkCourse | null>(),
@@ -42,7 +44,7 @@ function useCourse(owner: ScienceOwner, unitNumber?: number) {
     const controller = new AbortController();
     setCourse(undefined);
     setError("");
-    if (unitNumber !== undefined && unitNumber !== 2 && unitNumber !== 3) {
+    if (unitNumber !== undefined && ![2, 3, 4].includes(unitNumber)) {
       setError("Unknown Science unit");
       return () => controller.abort();
     }
@@ -386,13 +388,18 @@ function ExternalActivity({
     [saving, setSaving] = useState(false),
     [retry, setRetry] = useState(0);
   const [selected, setSelected] = useState(0);
+  const newTab =
+    activity.kind === "kahoot" && activity.launchMode === "new_tab";
   let players: { key: string; title: string; src: string }[] = [];
   let playerError = "";
   try {
-    players = (activity.targets ?? []).map((target) => ({
-      ...target,
-      src: scienceEmbedUrl(activity.kind as "kahoot" | "phet", target.url),
-    }));
+    players = (activity.targets ?? []).map((target) => {
+      const embed = scienceEmbedUrl(
+        activity.kind as "kahoot" | "phet",
+        target.url,
+      );
+      return { ...target, src: newTab ? target.url : embed };
+    });
     if (!players.length)
       playerError = "This activity has no configured player.";
   } catch {
@@ -437,10 +444,11 @@ function ExternalActivity({
       </button>
       <h1 className="text-2xl font-bold">{activity.title}</h1>
       <p>
-        Use the activity below, then select Complete and return when you have
-        finished.
+        {newTab
+          ? "Open Kahoot in a new tab, then return here and select Complete and return when you have finished."
+          : "Use the activity below, then select Complete and return when you have finished."}
       </p>
-      {activity.kind === "kahoot" && (
+      {activity.kind === "kahoot" && !newTab && (
         <p className="text-sm text-slate-600">
           Kahoot preview. If playable practice is unavailable here, your teacher
           needs to provide an embedded assignment.
@@ -471,13 +479,25 @@ function ExternalActivity({
           {playerError}
         </p>
       )}
-      {ready && player && !playerError && (
-        <ScienceEmbedPlayer
-          key={player.key}
-          src={player.src}
-          title={player.title}
-        />
-      )}
+      {ready &&
+        player &&
+        !playerError &&
+        (newTab ? (
+          <a
+            className="inline-block rounded-lg bg-blue-600 px-5 py-3 text-white"
+            href={player.src}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open Kahoot in a new tab
+          </a>
+        ) : (
+          <ScienceEmbedPlayer
+            key={player.key}
+            src={player.src}
+            title={player.title}
+          />
+        ))}
       {error && (
         <p role="alert">
           {error}{" "}
@@ -640,7 +660,8 @@ function Viewer({
           />
           <div className="sticky bottom-0 z-20 bg-white border rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 shadow-sm">
             <p className="text-sm text-gray-500">
-              When you finish, save this activity and return to Unit 2.
+              When you finish, save this activity and return to Unit{" "}
+              {unitNumber}.
             </p>
             <button
               disabled={!loaded || saving}

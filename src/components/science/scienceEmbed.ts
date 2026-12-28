@@ -29,7 +29,7 @@ export function scienceEmbedUrl(
     return "https://phet.colorado.edu/sims/html/friction/latest/friction_en.html";
   if (url.hash) throw new Error("Invalid PhET player");
   if (
-    /^\/sims\/html\/(forces-and-motion-basics|gravity-force-lab|energy-skate-park-basics|quantum-wave-interference)\/latest\/\1_(en|all)\.html$/.test(
+    /^\/sims\/html\/(forces-and-motion-basics|gravity-force-lab|energy-skate-park-basics|quantum-wave-interference|energy-forms-and-changes)\/latest\/\1_(en|all)\.html$/.test(
       url.pathname,
     ) &&
     !url.search

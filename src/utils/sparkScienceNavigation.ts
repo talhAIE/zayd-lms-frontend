@@ -9,7 +9,7 @@ export function sparkScienceBackTarget(
 ): string | null {
   const unitPath =
     pathname.match(
-      /^(\/student\/science\/spark-science\/unit-[23])(?:\/|$)/,
+      /^(\/student\/science\/spark-science\/unit-[234])(?:\/|$)/,
     )?.[1] ?? SPARK_UNIT_PATH;
   if (pathname.startsWith(`${unitPath}/activities/`)) {
     const nested = pathname.match(

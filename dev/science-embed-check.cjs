@@ -1,4 +1,5 @@
 const fs = require("node:fs"),
+  path = require("node:path"),
   vm = require("node:vm"),
   ts = require("typescript"),
   assert = require("node:assert/strict");
@@ -17,10 +18,10 @@ vm.runInNewContext(
 );
 const resolve = moduleValue.exports.scienceEmbedUrl;
 let count = 0;
-for (const folder of ["motion-unit2-v2", "forces-unit3-v1"]) {
+for (const folder of ["motion-unit2-v2", "forces-unit3-v1", "work-energy-unit4-v1"]) {
   const content = JSON.parse(
     fs.readFileSync(
-      `../step-backend/content/science-spark/${folder}/external.json`,
+      path.resolve(process.env.SPARK_SCIENCE_BACKEND ?? "../zayd-lms-backend", `content/science-spark/${folder}/external.json`),
       "utf8",
     ),
   );
@@ -37,7 +38,7 @@ for (const folder of ["motion-unit2-v2", "forces-unit3-v1"]) {
       count++;
     }
 }
-assert.equal(count, 11);
+assert.equal(count, 14);
 for (const url of [
   "javascript:alert(1)",
   "https://phet.colorado.edu.evil.test/sims/html/friction/latest/friction_en.html",
@@ -55,5 +56,5 @@ for (const url of [
 ])
   assert.throws(() => resolve("kahoot", url));
 console.log(
-  "Science embed URLs: all 11 supplied targets and unsafe URL rejection passed.",
+  "Science provider URL validation: all 14 supplied targets and unsafe URL rejection passed.",
 );

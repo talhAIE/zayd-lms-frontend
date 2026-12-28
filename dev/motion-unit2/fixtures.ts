@@ -1,24 +1,35 @@
 import { test, expect, type Page } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
-export const backend = path.resolve(process.cwd(), "../step-backend");
+export const backend = path.resolve(
+  process.cwd(),
+  process.env.SPARK_SCIENCE_BACKEND ?? "../zayd-lms-backend",
+);
 export const read = (p: string) =>
   JSON.parse(
     fs.readFileSync(path.join(backend, "content/science-spark", p), "utf8"),
   );
 export async function fixture(page: Page, unitNumber = 2) {
   const catalog = read(
-      unitNumber === 3
-        ? "forces-unit3-v1/catalog.json"
-        : "motion-unit2-v2/catalog.json",
+      unitNumber === 4
+        ? "work-energy-unit4-v1/catalog.json"
+        : unitNumber === 3
+          ? "forces-unit3-v1/catalog.json"
+          : "motion-unit2-v2/catalog.json",
     ),
     external = read(
-      unitNumber === 3
-        ? "forces-unit3-v1/external.json"
-        : "motion-unit2-v2/external.json",
+      unitNumber === 4
+        ? "work-energy-unit4-v1/external.json"
+        : unitNumber === 3
+          ? "forces-unit3-v1/external.json"
+          : "motion-unit2-v2/external.json",
     );
   const quizPrefix =
-    unitNumber === 3 ? "forces-quizzes-v1" : "motion-quizzes-v1";
+    unitNumber === 4
+      ? "work-energy-quizzes-v1"
+      : unitNumber === 3
+        ? "forces-quizzes-v1"
+        : "motion-quizzes-v1";
   const attempts = new Map<string, any>(),
     complete = new Set<string>();
   let incorrectCheck = false,
@@ -74,11 +85,18 @@ export async function fixture(page: Page, unitNumber = 2) {
       description: "American Grade 9 Science · Motion",
       grade: "9",
       unitTitle:
-        unitNumber === 3
-          ? "Unit 3: Forces and Newton's Laws"
-          : "Unit 2: Motion",
+        unitNumber === 4
+          ? "Unit 4: Work and Energy"
+          : unitNumber === 3
+            ? "Unit 3: Forces and Newton's Laws"
+            : "Unit 2: Motion",
       unitNumber,
-      unitKey: unitNumber === 3 ? "forces-unit-3" : "motion-unit-1",
+      unitKey:
+        unitNumber === 4
+          ? "work-energy-unit-4"
+          : unitNumber === 3
+            ? "forces-unit-3"
+            : "motion-unit-1",
       status: "in_progress",
       progressPct: Math.floor(
         (complete.size / (unitNumber === 3 ? 14 : 12)) * 100,
@@ -98,7 +116,7 @@ export async function fixture(page: Page, unitNumber = 2) {
       url = new URL(request.url()),
       p = url.pathname
         .replace("/api/v1", "")
-        .replace("/spark-science/units/3", "/spark-science"),
+        .replace(/\/spark-science\/units\/[34]/, "/spark-science"),
       method = request.method();
     const ok = async (data: any) =>
       route.fulfill({ json: { status: true, data } });
@@ -119,7 +137,17 @@ export async function fixture(page: Page, unitNumber = 2) {
             unitNumber,
             quizKey,
             title: q.title,
-            questions: q.questions,
+            questions: q.questions.map((question: any) =>
+              question.componentType === "cloze"
+                ? {
+                    ...question,
+                    fields: question.fields.map((f: any) => ({
+                      ...f,
+                      inputType: "text",
+                    })),
+                  }
+                : question,
+            ),
             answers: {},
             revision: 0,
             state: "in_progress",

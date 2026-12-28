@@ -4,6 +4,13 @@ import {
   type SparkQuizAttempt,
   type SparkQuestion,
 } from "@/services/sparkScienceService";
+import { ScienceQuizControls } from "./ScienceQuizControls";
+import {
+  answerString,
+  scienceQuestionAnswered,
+  scienceResponseText,
+  type ScienceAnswer,
+} from "./scienceQuizAnswers";
 import { Check, X } from "lucide-react";
 import { GradedAnswerSurface } from "@/components/learning/AnswerFeedback";
 import { ScienceQuizFeedback } from "./ScienceQuizFeedback";
@@ -215,7 +222,7 @@ export function MotionQuiz({
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, []);
-  const change = (question: SparkQuestion, value: Record<string, string>) => {
+  const change = (question: SparkQuestion, value: ScienceAnswer) => {
     if (
       checking ||
       server.current?.feedback?.[question.id] ||
@@ -415,39 +422,12 @@ export function MotionQuiz({
     questionFeedback = attempt.feedback?.[question.id],
     dirty = JSON.stringify(draft) !== JSON.stringify(attempt.answers),
     complete = attempt.questions.every((q) =>
-      q.componentType === "mcq"
-        ? !!draft[q.id]?.optionId
-        : q.componentType === "open_input"
-          ? !!draft[q.id]?.text?.trim()
-          : q.fields?.every(
-              (f) =>
-                draft[q.id]?.[f.id]?.trim() &&
-                (f.inputType === "text" ||
-                  Number.isFinite(Number(draft[q.id][f.id]))),
-            ),
+      scienceQuestionAnswered(q, draft[q.id]),
     );
-  const currentAnswered =
-    question.componentType === "mcq"
-      ? !!draft[question.id]?.optionId
-      : question.componentType === "open_input"
-        ? !!draft[question.id]?.text?.trim()
-        : !!question.fields?.every(
-            (f) =>
-              draft[question.id]?.[f.id]?.trim() &&
-              (f.inputType === "text" ||
-                Number.isFinite(Number(draft[question.id][f.id]))),
-          );
+  const currentAnswered = scienceQuestionAnswered(question, draft[question.id]);
   const allChecked = attempt.questions.every((q) => !!attempt.feedback?.[q.id]);
-  const responseText = (q: SparkQuestion) => {
-    const a = attempt.answers[q.id] ?? {};
-    return q.componentType === "mcq"
-      ? (q.options.find((o) => o.id === a.optionId)?.text ?? "No answer")
-      : q.componentType === "open_input"
-        ? (a.text ?? "No answer")
-        : (q.fields ?? [])
-            .map((f) => f.label + ": " + (a[f.id] ?? ""))
-            .join("\n");
-  };
+  const responseText = (q: SparkQuestion) =>
+    scienceResponseText(q, attempt.answers[q.id]);
   return (
     <section className="mx-auto max-w-4xl space-y-5 rounded-2xl border bg-white p-4 md:p-8">
       <button className="underline" onClick={onReturn}>
@@ -568,7 +548,7 @@ export function MotionQuiz({
             ))}
           </nav>
           <fieldset
-            disabled={uncertain || checking || !!questionFeedback}
+            disabled={uncertain || checking || conflict || !!questionFeedback}
             className="space-y-4"
           >
             <h2 className="text-lg font-semibold">
@@ -600,7 +580,53 @@ export function MotionQuiz({
                         <tr key={j}>
                           {r.map((cell, k) => (
                             <td key={k} className="border p-2">
-                              {cell}
+                              {(() => {
+                                const field = s.cells?.find(
+                                  (c) => c.row === j && c.column === k,
+                                )?.fieldId;
+                                if (!field) return cell;
+                                if (question.componentType !== "table_fill") {
+                                  const linked = attempt.questions.find(
+                                    (q) =>
+                                      q.linkedGroup &&
+                                      q.linkedGroup === question.linkedGroup &&
+                                      q.componentType === "table_fill",
+                                  );
+                                  return linked
+                                    ? answerString(draft[linked.id]?.[field]) ||
+                                        cell
+                                    : cell;
+                                }
+                                return (
+                                  <input
+                                    type="text"
+                                    inputMode="decimal"
+                                    maxLength={32}
+                                    className="w-24 max-w-full rounded border p-2"
+                                    aria-label={
+                                      question.fields?.find(
+                                        (f) => f.id === field,
+                                      )?.label ?? field
+                                    }
+                                    value={answerString(
+                                      draft[question.id]?.[field],
+                                    )}
+                                    onChange={(e) =>
+                                      change(question, {
+                                        ...Object.fromEntries(
+                                          (question.fields ?? []).map((f) => [
+                                            f.id,
+                                            answerString(
+                                              draft[question.id]?.[f.id],
+                                            ),
+                                          ]),
+                                        ),
+                                        [field]: e.target.value,
+                                      })
+                                    }
+                                  />
+                                );
+                              })()}
                             </td>
                           ))}
                         </tr>
@@ -665,7 +691,7 @@ export function MotionQuiz({
                 <textarea
                   className="mt-2 block min-h-40 w-full rounded-lg border p-3"
                   maxLength={4000}
-                  value={draft[question.id]?.text ?? ""}
+                  value={answerString(draft[question.id]?.text)}
                   onChange={(e) => change(question, { text: e.target.value })}
                 />
                 <span className="text-sm text-gray-500">
@@ -673,18 +699,26 @@ export function MotionQuiz({
                   when you check this answer.
                 </span>
               </label>
-            ) : (
+            ) : ["multi_select", "categorization", "matching"].includes(
+                question.componentType,
+              ) ? (
+              <ScienceQuizControls
+                question={question}
+                answer={draft[question.id] ?? {}}
+                onChange={(value) => change(question, value)}
+              />
+            ) : question.componentType === "table_fill" ? null : (
               question.fields?.map((f) => (
                 <label key={f.id} className="block">
                   {f.label} {f.unit && `(${f.unit})`}
                   <input
                     type="text"
                     inputMode={f.inputType === "text" ? "text" : "decimal"}
-                    className="ml-3 rounded border p-3"
+                    className="mt-2 block w-full max-w-sm rounded border p-3"
                     maxLength={
                       f.inputType === "text" ? (f.maxLength ?? 100) : 32
                     }
-                    value={draft[question.id]?.[f.id] ?? ""}
+                    value={answerString(draft[question.id]?.[f.id])}
                     onChange={(e) =>
                       change(question, {
                         ...Object.fromEntries(
