@@ -1,0 +1,32 @@
+{
+  "phase": 0,
+  "role": "frontend",
+  "commit": "cb11df77c3d698662d747a2e06c3caa73e2ea7e6",
+  "branch": "feat/adaptive-learning",
+  "root": "C:\\Users\\talha\\.codex\\worktrees\\adaptive-learning\\zayd-ai-frontend",
+  "pairedCommit": "9e5532bf6f3f49307b154aa251ce487652dd0973",
+  "initialStatus": "clean",
+  "protectedGitObjects": {
+    "src": "9e7198cae496f4cacfb9e231b67aa4daca630dd5",
+    "package.json": "caf261151f0d94cb488f844a3ebdfda49a28c6f9",
+    "tsconfig.json": "98abdc968d63cf195199ea4a6fbffb42ff18948a",
+    "public": "e6195b732a48bf803785d8b8d3aa961174f7a90e",
+    "pnpm-lock.yaml": "7c251f15ede001c38a49b140f7043d675b39eb8f",
+    "vite.config.ts": "9d0224113ed5e89e3c776d7c50dd7c483a0b0d46",
+    "tsconfig.app.json": "09c7732b663495359d7fe3b45f6d5152d1137d98",
+    "tsconfig.node.json": "821cf1a22537d86906771dcd650c5b091222bf85",
+    "netlify.toml": "112a9f8025ee05022c177d8b0b1f6068e9bc9fd6",
+    "vercel.json": "572a48d034d734e16db2e9c8d13dcb34ca59c432",
+    ".env.example": "950fdf15ec3ad12dc7d6ee1f3ac79369aa658478"
+  },
+  "planSha256": "15cfcbb46b4562a310a0cd218c962d060bfa770468c3de7a1ba3ccff4e64847a",
+  "originalParentCheckout": "C:\\Users\\talha\\Desktop\\newfeatzaydai\\zayd-ai-frontend",
+  "parentBranch": "feat/nafs_PM",
+  "parentHead": "22721b089789ab4104500234f04e39e97295bc27",
+  "parentStatusBeforePhase0Docs": "",
+  "preservedModifiedTrackedFileSha256": {},
+  "guidance": "No AGENTS.md found at inspected ancestors or among tracked repository files",
+  "remoteState": "Local refs only; no fetch/push",
+  "dependencySetup": "Ignored junction to existing parent node_modules; no install/generate/environment copy",
+  "sourceCompatibilityEvidence": "Pinned paired branch, contract hashes/scripts, type/build and existing-mode regression results; not a production deployment assertion"
+}

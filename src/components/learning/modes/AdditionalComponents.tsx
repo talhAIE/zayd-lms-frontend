@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { AlertCircle, ExternalLink, Send } from 'lucide-react';
 import { LearningComponent, LearningResource } from '@/services/learningService';
 import { GradedAnswerSurface, gradedAttemptKey } from '../AnswerFeedback';
@@ -92,6 +92,7 @@ export function FillInTheBlankComponent({ component, onAnswerChange, onSubmit, i
 export function WritingTableComponent({ component, onAnswerChange, onDraftSave, onSubmit, onBusyChange, isSubmitted }: { component: LearningComponent; onAnswerChange?: (response: Record<string, unknown>) => void; onDraftSave?: (response: Record<string, unknown>) => void; onSubmit?: Submit; onBusyChange?: (isBusy: boolean) => void; isSubmitted?: boolean }) {
   const content = component.content || {};
   const questions = Array.isArray(content.questions) ? content.questions.filter((question): question is Record<string, unknown> => !!question && typeof question === 'object' && !Array.isArray(question)) : [];
+  const answerIdPrefix = useId();
   const [values, setValues] = useState<Record<string, string>>(() => { const rows = component.attempt?.response?.rows; return Array.isArray(rows) ? Object.fromEntries(rows.filter((row): row is Record<string, unknown> => !!row && typeof row === 'object').map((row) => [text(row.questionId), text(row.sentence)])) : {}; });
   const [isSubmittingLocal, setIsSubmittingLocal] = useState(false);
   const draftSaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -134,16 +135,74 @@ export function WritingTableComponent({ component, onAnswerChange, onDraftSave, 
   };
 
   if (!questions.length) return <UnavailableComponent component={component} />;
-  return <section className="rounded-[18px] border border-[#E2E8F0] bg-white p-6 md:p-8 shadow-sm font-['Outfit',sans-serif]"><h2 className="text-xl font-bold text-[#0F172A]">{component.title}</h2>{text(content.instruction) && <p className="mt-2 text-sm text-[#64748B]">{text(content.instruction)}</p>}{text(content.vocabularyFocus) && <p className="mt-3 rounded-lg bg-[#FFF7ED] p-3 text-sm text-[#9A3412]"><strong>Academic vocabulary focus:</strong> {text(content.vocabularyFocus)}</p>}<div className="mt-5 overflow-x-auto"><table className="w-full min-w-[540px] text-left"><thead><tr className="bg-[#F8FAFC]"><th className="p-3 text-sm">Prompt</th><th className="p-3 text-sm">My sentence</th></tr></thead><tbody>{questions.map((question, index) => {
-    const id = text(question.id) || `question-${index}`;
-    const fieldRes = fieldResults.find((r: any) => r.id === id);
-    let borderClass = 'border-[#CBD5E1]';
-    if (locallySubmitted && fieldRes) {
-      borderClass = fieldRes.isCorrect ? 'border-[#10B981] bg-[#ECFDF5] text-[#065F46]' : 'border-[#EF4444] bg-[#FEF2F2] text-[#991B1B]';
-    }
-    return <tr key={id} className="border-t border-[#E2E8F0]"><td className="p-3 align-top text-sm text-[#334155]"><strong>{text(question.label)}</strong><p>{text(question.prompt)}</p>{text(question.hint) && <p className="mt-1 text-xs text-[#64748B]">Hint: {text(question.hint)}</p>}</td><td className="p-3"><textarea value={values[id] || ''} placeholder={text(question.placeholder) || text(content.studentBoxPlaceholder)} disabled={isSubmitted || isSubmittingLocal} onChange={(event) => { const next = { ...values, [id]: event.target.value }; setValues(next); const nextResponse = response(next); onAnswerChange?.(nextResponse); queueDraftSave(next); }} className={`min-h-24 w-full rounded-lg border p-3 text-sm outline-none focus:border-[#4F8DFB] disabled:bg-slate-50 transition-colors ${borderClass}`} /></td></tr>;
-  })}</tbody></table></div>{onSubmit && !isSubmitted && <button type="button" onClick={handleSubmit} disabled={isSubmittingLocal || questions.some((question, index) => !values[text(question.id) || `question-${index}`]?.trim())} className="mt-5 rounded-lg bg-[#4F8DFB] px-5 py-2.5 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50 hover:bg-[#3B82F6]">{isSubmittingLocal ? 'Saving...' : text(content.submitLabel) || 'Save my answers'}</button>}
-  </section>;
+  return (
+    <section className="min-w-0 rounded-[18px] border border-[#E2E8F0] bg-white p-4 shadow-sm sm:p-6 md:p-8 font-['Outfit',sans-serif]">
+      <h2 className="text-xl font-bold text-[#0F172A]">{component.title}</h2>
+      {text(content.instruction) && <p className="mt-2 text-sm text-[#64748B]">{text(content.instruction)}</p>}
+      {text(content.vocabularyFocus) && <p className="mt-3 rounded-lg bg-[#FFF7ED] p-3 text-sm text-[#9A3412]"><strong>Academic vocabulary focus:</strong> {text(content.vocabularyFocus)}</p>}
+      <div className="mt-5">
+        <div aria-hidden="true" className="hidden gap-6 bg-[#F8FAFC] px-3 py-3 text-sm font-bold sm:grid sm:grid-cols-2">
+          <span>Prompt</span>
+          <span>My sentence</span>
+        </div>
+        {questions.map((question, index) => {
+          const id = text(question.id) || `question-${index}`;
+          const answerId = `${answerIdPrefix}-${index}`;
+          const value = values[id] || '';
+          const label = text(question.label);
+          const prompt = text(question.prompt);
+          const hint = text(question.hint);
+          const fieldResult = fieldResults.find((result) => result?.id === id);
+          let borderClass = 'border-[#CBD5E1]';
+          if (locallySubmitted && fieldResult) {
+            borderClass = fieldResult.isCorrect ? 'border-[#10B981] bg-[#ECFDF5] text-[#065F46]' : 'border-[#EF4444] bg-[#FEF2F2] text-[#991B1B]';
+          }
+          const fieldSizing = 'col-start-1 row-start-1 min-h-24 min-w-0 w-full whitespace-pre-wrap [overflow-wrap:anywhere] rounded-lg border p-3 text-base sm:text-sm';
+
+          return (
+            <div key={id} className="grid gap-2 border-t border-[#E2E8F0] py-3 sm:grid-cols-2 sm:gap-6 sm:px-3">
+              <div className="min-w-0 text-sm text-[#334155] [overflow-wrap:anywhere]">
+                <label htmlFor={answerId} className="block">
+                  {label && <strong className="block">{label}</strong>}
+                  {prompt && <span className="block">{prompt}</span>}
+                  {!label && !prompt && <span className="sr-only">Answer {index + 1}</span>}
+                </label>
+                {hint && <p id={`${answerId}-hint`} className="mt-1 text-xs text-[#64748B]">Hint: {hint}</p>}
+              </div>
+              <div className="grid min-w-0 grid-cols-1">
+                {/* Match the textarea's wrapping so the grid grows with the answer, including a trailing newline. */}
+                <div aria-hidden="true" className={`${fieldSizing} invisible sm:hidden`}>{value}{' '}</div>
+                <textarea
+                  id={answerId}
+                  value={value}
+                  aria-describedby={hint ? `${answerId}-hint` : undefined}
+                  placeholder={text(question.placeholder) || text(content.studentBoxPlaceholder)}
+                  disabled={isSubmitted || isSubmittingLocal}
+                  onChange={(event) => {
+                    const next = { ...values, [id]: event.target.value };
+                    setValues(next);
+                    onAnswerChange?.(response(next));
+                    queueDraftSave(next);
+                  }}
+                  className={`${fieldSizing} resize-none overflow-hidden outline-none transition-colors focus:border-[#4F8DFB] disabled:bg-slate-50 sm:resize-y sm:overflow-auto ${borderClass}`}
+                />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      {onSubmit && !isSubmitted && (
+        <button
+          type="button"
+          onClick={handleSubmit}
+          disabled={isSubmittingLocal || questions.some((question, index) => !values[text(question.id) || `question-${index}`]?.trim())}
+          className="mt-5 rounded-lg bg-[#4F8DFB] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#3B82F6] disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {isSubmittingLocal ? 'Saving...' : text(content.submitLabel) || 'Save my answers'}
+        </button>
+      )}
+    </section>
+  );
 }
 
 export function ResourceComponent({ component, onInteract }: { component: LearningComponent; onInteract?: (resource: LearningResource, interactionType: 'opened' | 'downloaded') => void }) {

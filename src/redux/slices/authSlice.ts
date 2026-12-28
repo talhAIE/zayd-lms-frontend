@@ -2,6 +2,7 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 import { User } from '@/types/auth';
 import { clearAuthData } from '@/utils/tokenUtils';
+import { refreshAccessToken } from '@/config/ApiConfig';
 
 export type UserRole = 'student' | 'teacher' | 'zayd_super_admin' | 'zayd_school_admin' | 'nafs_super_admin' | 'nafs_school_admin';
 
@@ -186,25 +187,18 @@ export const refreshToken = createAsyncThunk(
         throw new Error('No refresh token available');
       }
 
-      const response = await axios.post(
-        `${import.meta.env.VITE_API_BASE_URL}/api/v1/auth/refresh`,
-        { refreshToken: refreshTokenValue }
-      );
-      
-      const data = response.data as { accessToken: string; refreshToken: string };
-      
-      // Store new tokens
-      localStorage.setItem('accessToken', data.accessToken);
-      localStorage.setItem('refreshToken', data.refreshToken);
+      const accessToken = await refreshAccessToken();
+      const data = { accessToken, refreshToken: localStorage.getItem('refreshToken') || '' };
       
       return {
         accessToken: data.accessToken,
         refreshToken: data.refreshToken
       };
     } catch (error: any) {
-      // If refresh fails, clear tokens and redirect to login
-      clearAuthData();
-      window.location.href = '/login';
+      // A late refresh from the previous account must not log out its replacement.
+      if (axios.isCancel(error) && localStorage.getItem('accessToken') && localStorage.getItem('refreshToken')) {
+        return { accessToken: localStorage.getItem('accessToken')!, refreshToken: localStorage.getItem('refreshToken')! };
+      }
       
       if (error.response && error.response.data) {
         return rejectWithValue(error.response.data.message || 'Token refresh failed');

@@ -1,0 +1,27 @@
+{
+  "phase": 8,
+  "types": "pass-both",
+  "newMasteryTests": 9,
+  "existingAdaptiveTests": 92,
+  "browserAssertions": 8,
+  "storageAcceptance": "synthetic-only",
+  "sqlServerAcceptance": "blocked",
+  "productionOperations": 0,
+  "sourceIsolation": {
+    "frontend": {
+      "isolation": "pass",
+      "changedFiles": 9
+    },
+    "backend": {
+      "isolation": "pass",
+      "changedFiles": 8
+    }
+  },
+  "logsSha256": {
+    "backend-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests.log": "e238d67805ab01dcc67fd0a2b2e398e01a0a6729ef57b53e72b386b1a0d67a36",
+    "mastery-tests.log": "c811cd35361f235cf6abb85e9a743a0d1d6640824728be832f160f78b53b00a6",
+    "browser.log": "efc126f51534b0897e28ae24a61ee7dbc7189208b684eb993c748a2bd627b5f6"
+  }
+}

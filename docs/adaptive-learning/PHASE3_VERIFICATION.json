@@ -1,0 +1,32 @@
+{
+  "phase": 3,
+  "status": "presentation-complete",
+  "phase2SqlServerAcceptance": "blocked-not-executed",
+  "frontendAppTypes": "pass",
+  "previewTypes": "pass",
+  "frontendProductionBundle": "pass",
+  "fixtureBundleExclusion": "pass",
+  "browser": {
+    "checks": 82,
+    "scenes": 16,
+    "widths": [
+      390,
+      1280
+    ],
+    "syntheticOnly": true,
+    "realAudioAccepted": false
+  },
+  "backendProjectionTests": 1,
+  "backendNonlocalTCP": 0,
+  "existingTeacherDashboardModified": false,
+  "productionOperations": 0,
+  "deployed": false,
+  "pushed": false,
+  "logsSha256": {
+    "backend-test.log": "806ebd696103782fe63e73df58938185c09e8f6f89d1fc3404a91c36e49d5ddf",
+    "browser.log": "49188028a66acd52786a838f2b1d3c89f377e6cf26e83b92f3edfb88b86f78bf",
+    "build.log": "06856a4cea7a2c5fbe74ba8644acdda7729da803bf7de3a17f7aacb7d184ff34",
+    "harness-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

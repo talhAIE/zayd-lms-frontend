@@ -1,20 +1,20 @@
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 // import { useAppSelector } from '@/redux/hooks';
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import Logo from "@/assets/zayd-logo.png";
 
-import { Menu, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { Menu, ChevronLeft } from "lucide-react";
 // import { ThemeToggle } from '@/components/theme-toggle';
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { logout } from "@/redux/slices/authSlice";
 import apiClient from "@/config/ApiConfig";
 import { toast } from "sonner";
 import StudentReportModal from "../ui/StudentReportModal";
-import { SidebarNavLink, type SidebarLabel } from "./SidebarNavLink";
+import type { SidebarLabel } from "./SidebarNavLink";
 import { sparkScienceBackTarget } from "@/utils/sparkScienceNavigation";
+
+import { StudentNavigation } from "./StudentNavigation";
 
 interface StudentLayoutProps {
   children: ReactNode;
@@ -243,84 +243,18 @@ export function StudentLayout({ children }: StudentLayoutProps) {
   ];
 
   return (
-    <div className="flex min-h-screen bg-background ">
-      {/* Mobile Sidebar Overlay */}
-      {sidebarOpen && (
-        <div
-          className="fixed inset-0 bg-black/50 z-40 xl:hidden"
-          onClick={() => setSidebarOpen(false)}
-        ></div>
-      )}
-
-      {/* Mobile Sidebar */}
-      <nav
-        className={`fixed top-0 left-0 bottom-0 w-72 bg-white z-50 transform transition-transform duration-300 ease-in-out xl:hidden ${
-          sidebarOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
-      >
-        <div className="h-full flex flex-col p-6">
-          <div className="flex items-center justify-between mb-8">
-            <Link
-              to="/student/dashboard"
-              className="flex items-center justify-center flex-1"
-            >
-              <img
-                src={Logo}
-                alt="Logo"
-                className="h-16 w-auto object-contain"
-              />
-            </Link>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setSidebarOpen(false)}
-              className="text-black hover:bg-gray-100 rounded-full"
-            >
-              <X className="h-5 w-5" />
-            </Button>
-          </div>
-          <ScrollArea className="flex-1">
-            <div className="space-y-2 pr-4">
-              {sidebarItems.map((item) => (
-                <SidebarNavLink key={item.path} to={item.path} label={item.label} active={isActive(item.path)} onClick={() => setSidebarOpen(false)} />
-              ))}
-            </div>
-          </ScrollArea>
-        </div>
-      </nav>
-      {/* )} */}
-
-      {/* Sidebar for desktop */}
-      <nav className={`hidden xl:flex xl:flex-col xl:fixed xl:inset-y-0 my-6 rounded-3xl mr-2 transition-all duration-300 z-50 bg-white shadow-sm ${isDesktopCollapsed ? 'xl:w-20' : 'xl:w-64'}`}>
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={() => setIsDesktopCollapsed(!isDesktopCollapsed)}
-          aria-label={isDesktopCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-          aria-expanded={!isDesktopCollapsed}
-          className="absolute top-20 -right-4 bg-white border border-gray-200 shadow-md rounded-full w-8 h-8 z-50 hidden xl:flex items-center justify-center hover:bg-gray-50 transition-all duration-300"
-        >
-          {isDesktopCollapsed ? <ChevronRight className="w-5 h-5 text-gray-600" /> : <ChevronLeft className="w-5 h-5 text-gray-600" />}
-        </Button>
-        <div className={isDesktopCollapsed ? "p-3" : "p-6"}>
-          <Link
-            to="/student/dashboard"
-            className="flex items-center justify-center gap-2 text-2xl font-bold text-black h-12"
-          >
-            <img src={Logo} alt="Logo" className={`transition-all duration-300 object-contain ${isDesktopCollapsed ? 'w-[45px]' : 'w-[70px]'}`} />
-          </Link>
-        </div>
-        <ScrollArea className="flex-1 mt-16 overflow-hidden">
-          <div className={`space-y-3 flex flex-col items-center transition-all duration-300 ${isDesktopCollapsed ? 'px-3' : 'px-4'}`}>
-            {sidebarItems.map((item) => (
-              <SidebarNavLink key={item.path} to={item.path} label={item.label} active={isActive(item.path)} collapsed={isDesktopCollapsed} />
-            ))}
-          </div>
-        </ScrollArea>
-      </nav>
+    <div className="student-layout flex min-h-screen bg-background" data-sidebar-collapsed={isDesktopCollapsed}>
+      <StudentNavigation
+        items={sidebarItems}
+        isActive={isActive}
+        collapsed={isDesktopCollapsed}
+        onToggle={() => setIsDesktopCollapsed((collapsed) => !collapsed)}
+        drawerOpen={sidebarOpen}
+        onCloseDrawer={() => setSidebarOpen(false)}
+      />
 
       {/* Main content */}
-      <div className={`flex flex-col flex-1 w-full max-w-full ${isPrimaryRoute ? 'overflow-x-clip' : 'overflow-x-hidden'} transition-all duration-300 ${isDesktopCollapsed ? 'xl:pl-20' : 'xl:pl-64'}`}>
+      <div className={`student-layout__content flex flex-col flex-1 w-full max-w-full ${isPrimaryRoute ? 'overflow-x-clip' : 'overflow-x-hidden'}`}>
         {/* Top header */}
         <header className={`sticky top-0 z-40 flex xl:hidden items-center justify-between ${isSparkScienceActivity || isAvatarActivity ? 'h-12 shrink-0' : 'h-16'} px-4 bg-background xl:px-8`}>
           <div className="flex items-center">
@@ -332,7 +266,10 @@ export function StudentLayout({ children }: StudentLayoutProps) {
             <Button
               variant="ghost"
               size="icon"
-              className="xl:hidden"
+              className="student-nav__control xl:hidden"
+              aria-label="Open mobile menu"
+              aria-expanded={sidebarOpen}
+              aria-controls="student-mobile-drawer"
               onClick={() => setSidebarOpen(true)}
             >
               <Menu className="h-6 w-6" />

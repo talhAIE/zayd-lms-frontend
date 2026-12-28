@@ -1,0 +1,29 @@
+{
+  "phase": 2,
+  "implementation": "prepared",
+  "acceptance": "blocked-disposable-provider",
+  "disposableSqlServer": "blocked-not-executed",
+  "focusedTestsPassed": 24,
+  "focusedTestsFailed": 0,
+  "typeChecks": {
+    "frontend": "passed",
+    "backend": "passed"
+  },
+  "prismaDesignValidation": "passed",
+  "migrationSealPreview": "passed",
+  "productionConnections": 0,
+  "productionSchemaApplications": 0,
+  "newTablesPrepared": 29,
+  "existingModes": "No business logic changes; only new flag mapping and example config additions",
+  "broadRegressionRerun": false,
+  "pushes": 0,
+  "deployments": 0,
+  "blocker": "No local SQL Server, LocalDB, Docker or explicitly configured disposable URL; local PostgreSQL is not a substitute",
+  "logs": {
+    "backend-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "schema-preview.log": "11946ae16b2b238da8d8d742b2bd764586ef361fbd4f0bd2791145a73c76bc80",
+    "schema.log": "afd7f0ab8d04fdfcb2da163266e82ce7e6d4ec28aeb80703a59acc9a48dfaf9c",
+    "tests.log": "cc04967f1ee0dd78c00e1b7b761d1149a9d0091bcc541e36b0529adc176984c5"
+  }
+}

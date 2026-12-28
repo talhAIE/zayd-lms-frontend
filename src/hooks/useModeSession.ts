@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useCallback, useContext } from 'react';
 import { AvatarReadingContext } from '@/components/avatar-reading/AvatarReadingContext';
+import { useAppSelector } from '@/redux/hooks';
 import { io, Socket } from 'socket.io-client';
 import { attachSocketAuthRecovery, isSocketAuthRecovering } from '@/utils/socketAuthRecovery';
 import { toast } from 'sonner';
@@ -119,6 +120,7 @@ function showPendingAudioInHistory(history: HistoryItem[], pending: HistoryItem)
 export function useModeSession({ lessonModeId, restartCompleted = false, onCompleted, onBadgeUnlocked, transport, ephemeral = false }: UseModeSessionOptions) {
   const contextTransport = useContext(AvatarReadingContext);
   const avatarTransport = transport ?? contextTransport;
+  const accountScope = useAppSelector(state => JSON.stringify([state.auth.user?.id, state.auth.user?.username]));
   const localAudioUrls = useRef(new Set<string>());
   const recordingStorageKey = `${avatarTransport?.storagePrefix ?? ''}${lessonModeId}`;
   const [socket, setSocket] = useState<Socket | null>(null);
@@ -335,6 +337,7 @@ export function useModeSession({ lessonModeId, restartCompleted = false, onCompl
       }
       if (!pendingAudioRef.current) {
         void (ephemeral ? Promise.resolve(null) : loadPendingReadingAudio(recordingStorageKey)).then((draft) => {
+          if (!newSocket.connected || modeSessionIdRef.current !== session.modeSessionId) return;
           if (!draft) {
             if (!pendingAudioRef.current) setHasPendingAudio(false);
             return;
@@ -639,7 +642,7 @@ export function useModeSession({ lessonModeId, restartCompleted = false, onCompl
       }
       setSocket((currentSocket) => currentSocket === newSocket ? null : currentSocket);
     };
-  }, [lessonModeId, avatarTransport, recordingStorageKey, sessionLoadAttempt, ephemeral]);
+  }, [lessonModeId, avatarTransport, recordingStorageKey, sessionLoadAttempt, ephemeral, accountScope]);
 
   const reloadSession = useCallback(() => setSessionLoadAttempt(attempt => attempt + 1), []);
 

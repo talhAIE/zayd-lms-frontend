@@ -1,0 +1,38 @@
+{
+  "phase": 6,
+  "status": "practice-engineering-complete",
+  "phase2SqlServerAcceptance": "blocked-not-executed",
+  "frontendAppTypes": "pass",
+  "backendAppTypes": "pass",
+  "newPracticeTests": 26,
+  "existingAdaptiveTests": 56,
+  "browser": {
+    "practiceAssertions": 38,
+    "pathRegressionAssertions": 30,
+    "widths": [
+      390,
+      1280
+    ],
+    "strictMode": true,
+    "realPracticeHttpAndGrading": true,
+    "storage": "synthetic SQL double",
+    "realDatabaseAcceptance": false,
+    "realMediaAcceptance": false
+  },
+  "existingModeSourcesUnchanged": true,
+  "schemasChanged": false,
+  "existingTeacherDashboardModified": false,
+  "adaptiveOnlyWrites": true,
+  "productionOperations": 0,
+  "pushed": false,
+  "deployed": false,
+  "logsSha256": {
+    "backend-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend-tests.log": "f2c5b36b170ed3a83aea959fd385afc570710a4f3dcadf53640f2b57d7a48be7",
+    "practice-tests.log": "d86b6424d70db3845660c01f786cec2540e29ad70197f19eca0b34c4154e1251",
+    "browser.log": "d828dfe6906b97e9993bb80d356fd7f9f2d6721ce151ce5ad88c5473e4d1189c",
+    "path-browser.log": "7991cd8b0e9190eeb106af4a67e96efb8997c33c476f54cf61e2c2adcdd9cb30",
+    "http-server.log": "bc7c1f683b988fe716ba36f2c24bf4e15a4dbc31485f37e7e6fe8e29254f558e"
+  }
+}

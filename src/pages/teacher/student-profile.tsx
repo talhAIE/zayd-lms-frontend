@@ -1,3 +1,4 @@
+import { AdaptiveTeacherPanel } from "@/components/adaptive-learning/AdaptiveTeacherPanel";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import TeacherDashboardProfile from "@/components/ui/TeacherDashboardProfile";
@@ -32,6 +33,7 @@ export default function StudentProfile() {
     return (
       <div className="min-h-screen p-4 border border-[var(--border-light)] rounded-3xl">
         <div className="max-w-7xl mx-auto">
+        <AdaptiveTeacherPanel studentId={studentId} />
           <div className="flex items-center justify-center min-h-[400px]">
             <div className="text-center">
               <p className="text-red-600 mb-4">
@@ -63,6 +65,7 @@ export default function StudentProfile() {
   return (
     <div className="min-h-screen p-4 border border-[var(--border-light)] rounded-3xl">
       <div className="max-w-7xl mx-auto">
+        <AdaptiveTeacherPanel studentId={studentId} />
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 md:gap-6">
           <div className="xl:col-span-3">
             {isLoading ? (

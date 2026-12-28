@@ -1,0 +1,32 @@
+{
+  "phase": 4,
+  "status": "diagnostic-engineering-complete",
+  "phase2SqlServerAcceptance": "blocked-not-executed",
+  "frontendAppTypes": "pass",
+  "backendAppTypes": "pass",
+  "focusedTests": 40,
+  "browser": {
+    "checks": 24,
+    "widths": [
+      390,
+      1280
+    ],
+    "realUiAndApiClient": true,
+    "syntheticHttp": true,
+    "realAudioAccepted": false
+  },
+  "backendStorageAcceptance": "synthetic-transactions-only",
+  "nonlocalTCP": 0,
+  "existingTeacherDashboardModified": false,
+  "productionOperations": 0,
+  "pushed": false,
+  "deployed": false,
+  "logsSha256": {
+    "backend-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend-tests.log": "682773352aa91e0899d2fe63905cdf1dfb2691d66fa290676612e2e08e588713",
+    "http-tests.log": "367f8b0f5dcff91c2fbc91d697b9fcd5950120fe2654abd738af7438ce338f54",
+    "browser.log": "559e9aaac164e13cc215daf36d0a9a9650ea68a1587cd6d03b6178258a735c06"
+  },
+  "sourceIsolation": "pass-both-branches-additive-integration-only"
+}

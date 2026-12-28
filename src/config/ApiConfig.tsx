@@ -45,16 +45,38 @@ export function refreshAccessToken(failedToken?: string | null): Promise<string>
     return Promise.reject(new Error('Authentication required'));
   }
   const operation = { identity, refreshToken, promise: null as unknown as Promise<string> };
-  operation.promise = axios.post(`${baseURL}/auth/refresh`, { refreshToken }, { timeout: 30000 })
+  const rotate = async () => {
+    if (sessionIdentity() !== identity) throw new axios.CanceledError('Session changed during refresh');
+    // Another tab may have rotated while this tab waited for the origin lock.
+    if (localStorage.getItem('refreshToken') !== refreshToken) {
+      const token = localStorage.getItem('accessToken');
+      if (!token) throw new axios.CanceledError('Session ended during refresh');
+      return { data: { accessToken: token, refreshToken: localStorage.getItem('refreshToken') } };
+    }
+    return axios.post(`${baseURL}/auth/refresh`, { refreshToken }, { timeout: 30000 });
+  };
+  const rotateAndStore = () => rotate()
     .then(({ data }) => {
-      if (sessionIdentity() !== identity || localStorage.getItem('refreshToken') !== refreshToken) {
+      if (sessionIdentity() !== identity) {
         throw new axios.CanceledError('Session changed during refresh');
+      }
+      if (localStorage.getItem('refreshToken') !== refreshToken) {
+        const current = localStorage.getItem('accessToken');
+        if (current && localStorage.getItem('refreshToken')) return current;
+        throw new axios.CanceledError('Session ended during refresh');
       }
       if (!data.accessToken || !data.refreshToken) throw new Error('Invalid refresh response');
       localStorage.setItem('accessToken', data.accessToken);
       localStorage.setItem('refreshToken', data.refreshToken);
       return data.accessToken as string;
-    })
+    });
+  const runRotation = async (): Promise<string> => {
+    if (typeof navigator !== 'undefined' && navigator.locks) {
+      return await navigator.locks.request('zayd-auth-refresh', rotateAndStore);
+    }
+    return await rotateAndStore();
+  };
+  operation.promise = runRotation()
     .catch(error => {
       if (sessionIdentity() !== identity || localStorage.getItem('refreshToken') !== refreshToken) {
         throw new axios.CanceledError('Session changed during refresh');

@@ -1,0 +1,725 @@
+{
+  "phase": 0,
+  "status": "complete-with-explicit-inherited-baseline-failures",
+  "recordedAt": "2026-12-16T11:30:49.767615+00:00",
+  "applicationChanges": false,
+  "schemaChanges": false,
+  "productionDatabaseConnections": 0,
+  "productionDataWrites": 0,
+  "cloudCalls": 0,
+  "pushes": 0,
+  "deployments": 0,
+  "worktreesAttached": true,
+  "branch": "feat/adaptive-learning",
+  "baselines": {
+    "frontend": "cb11df77c3d698662d747a2e06c3caa73e2ea7e6",
+    "backend": "9e5532bf6f3f49307b154aa251ce487652dd0973"
+  },
+  "planSha256": "15cfcbb46b4562a310a0cd218c962d060bfa770468c3de7a1ba3ccff4e64847a",
+  "databaseArchitecture": "New Adaptive* tables in the existing production database in later authorized phases; no separate production database",
+  "checkResults": [
+    {
+      "name": "frontend-app-types",
+      "role": "frontend",
+      "cwd": "C:\\Users\\talha\\.codex\\worktrees\\adaptive-learning\\zayd-ai-frontend",
+      "command": [
+        "C:/Program Files/nodejs/node.exe",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.app.json",
+        "--noEmit",
+        "--incremental",
+        "false"
+      ],
+      "exitCode": 0,
+      "seconds": 10.75,
+      "log": "frontend-app-types.log"
+    },
+    {
+      "name": "frontend-vite-types",
+      "role": "frontend",
+      "cwd": "C:\\Users\\talha\\.codex\\worktrees\\adaptive-learning\\zayd-ai-frontend",
+      "command": [
+        "C:/Program Files/nodejs/node.exe",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.node.json",
+        "--noEmit",
+        "--incremental",
+        "false"
+      ],
+      "exitCode": 0,
+      "seconds": 0.83,
+      "log": "frontend-vite-types.log"
+    },
+    {
+      "name": "frontend-production-bundle",
+      "role": "frontend",
+      "cwd": "C:\\Users\\talha\\.codex\\worktrees\\adaptive-learning\\zayd-ai-frontend",
+      "command": [
+        "C:/Program Files/nodejs/node.exe",
+        "node_modules/vite/bin/vite.js",
+        "build",
+        "--outDir",
+        "C:\\Users\\talha\\Desktop\\newfeatzaydai\\outputs\\adaptive-learning\\phase0\\frontend-dist"
+      ],
+      "exitCode": 1,
+      "seconds": 0.44,
+      "log": "frontend-production-bundle.log"
+    },
+    {
+      "name": "arabic-contract",
+      "role": "frontend",
+      "cwd": "C:\\Users\\talha\\.codex\\worktrees\\adaptive-learning\\zayd-ai-frontend",
+      "command": [
+        "C:/Program Files/nodejs/node.exe",
+        "dev/arabic-reading/contract-check.cjs",
+        "C:\\Users\\talha\\.codex\\worktrees\\adaptive-learning\\zayd-lms-backend"
+      ],
+      "exitCode": 0,
+      "seconds": 0.05,
+      "log": "arabic-contract.log"
+    },
+    {
+      "name": "step-contract",
+      "role": "frontend",
+      "cwd": "C:\\Users\\talha\\.codex\\worktrees\\adaptive-learning\\zayd-ai-frontend",
+      "command": [
+        "C:/Program Files/nodejs/node.exe",
+        "dev/step/contract-check.cjs",
+        "C:\\Users\\talha\\.codex\\worktrees\\adaptive-learning\\zayd-lms-backend\\docs\\step\\step-api.contract.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 0.05,
+      "log": "step-contract.log"
+    },
+    {
+      "name": "step-practice-contract",
+      "role": "frontend",
+      "cwd": "C:\\Users\\talha\\.codex\\worktrees\\adaptive-learning\\zayd-ai-frontend",
+      "command": [
+        "C:/Program Files/nodejs/node.exe",
+        "dev/step-practice/contract-check.cjs",
+        "C:\\Users\\talha\\.codex\\worktrees\\adaptive-learning\\zayd-lms-backend\\docs\\step\\step-practice.contract.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 0.03,
+      "log": "step-practice-contract.log"
+    },
+    {
+      "name": "nafs-practice-contract",
+      "role": "frontend",
+      "cwd": "C:\\Users\\talha\\.codex\\worktrees\\adaptive-learning\\zayd-ai-frontend",
+      "command": [
+        "C:/Program Files/nodejs/node.exe",
+        "dev/nafs-practice/contract-check.cjs",
+        "C:\\Users\\talha\\.codex\\worktrees\\adaptive-learning\\zayd-lms-backend\\docs\\nafs\\practice\\api.contract.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 0.53,
+      "log": "nafs-practice-contract.log"
+    },
+    {
+      "name": "auth-cross-tab",
+      "role": "frontend",
+      "cwd": "C:\\Users\\talha\\.codex\\worktrees\\adaptive-learning\\zayd-ai-frontend",
+      "command": [
+        "C:/Program Files/nodejs/node.exe",
+        "dev/auth-cross-tab-refresh-check.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.25,
+      "log": "auth-cross-tab.log"
+    },
+    {
+      "name": "pending-recording-owner",
+      "role": "frontend",
+      "cwd": "C:\\Users\\talha\\.codex\\worktrees\\adaptive-learning\\zayd-ai-frontend",
+      "command": [
+        "C:/Program Files/nodejs/node.exe",
+        "dev/pending-reading-owner-check.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.23,
+      "log": "pending-recording-owner.log"
+    },
+    {
+      "name": "socket-auth-recovery",
+      "role": "frontend",
+      "cwd": "C:\\Users\\talha\\.codex\\worktrees\\adaptive-learning\\zayd-ai-frontend",
+      "command": [
+        "C:/Program Files/nodejs/node.exe",
+        "dev/socket-auth-recovery-check.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.62,
+      "log": "socket-auth-recovery.log"
+    },
+    {
+      "name": "reading-audio-upload",
+      "role": "frontend",
+      "cwd": "C:\\Users\\talha\\.codex\\worktrees\\adaptive-learning\\zayd-ai-frontend",
+      "command": [
+        "C:/Program Files/nodejs/node.exe",
+        "dev/reading-audio-upload-check.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 1.0,
+      "log": "reading-audio-upload.log"
+    },
+    {
+      "name": "roleplay-upload-recovery",
+      "role": "frontend",
+      "cwd": "C:\\Users\\talha\\.codex\\worktrees\\adaptive-learning\\zayd-ai-frontend",
+      "command": [
+        "C:/Program Files/nodejs/node.exe",
+        "dev/roleplay-upload-recovery-check.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.28,
+      "log": "roleplay-upload-recovery.log"
+    },
+    {
+      "name": "arabic-presentation",
+      "role": "frontend",
+      "cwd": "C:\\Users\\talha\\.codex\\worktrees\\adaptive-learning\\zayd-ai-frontend",
+      "command": [
+        "C:/Program Files/nodejs/node.exe",
+        "dev/arabic-reading/presentation-check.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.36,
+      "log": "arabic-presentation.log"
+    },
+    {
+      "name": "arabic-recorder",
+      "role": "frontend",
+      "cwd": "C:\\Users\\talha\\.codex\\worktrees\\adaptive-learning\\zayd-ai-frontend",
+      "command": [
+        "C:/Program Files/nodejs/node.exe",
+        "dev/arabic-reading/mobile-recorder-check.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.25,
+      "log": "arabic-recorder.log"
+    },
+    {
+      "name": "inherited-arabic-isolation",
+      "role": "frontend",
+      "cwd": "C:\\Users\\talha\\.codex\\worktrees\\adaptive-learning\\zayd-ai-frontend",
+      "command": [
+        "C:/Program Files/nodejs/node.exe",
+        "dev/arabic-reading/isolation-check.cjs"
+      ],
+      "exitCode": 1,
+      "seconds": 0.11,
+      "log": "inherited-arabic-isolation.log"
+    },
+    {
+      "name": "backend-types",
+      "role": "backend",
+      "cwd": "C:\\Users\\talha\\.codex\\worktrees\\adaptive-learning\\zayd-lms-backend",
+      "command": [
+        "C:/Program Files/nodejs/node.exe",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "false"
+      ],
+      "exitCode": 0,
+      "seconds": 31.23,
+      "log": "backend-types.log"
+    },
+    {
+      "name": "backend-build-preserve-symlinks",
+      "role": "backend",
+      "cwd": "C:\\Users\\talha\\.codex\\worktrees\\adaptive-learning\\zayd-lms-backend",
+      "command": [
+        "C:/Program Files/nodejs/node.exe",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.build.json",
+        "--preserveSymlinks",
+        "true",
+        "--incremental",
+        "false",
+        "--outDir",
+        "C:\\Users\\talha\\Desktop\\newfeatzaydai\\outputs\\adaptive-learning\\phase0\\backend-dist"
+      ],
+      "exitCode": 0,
+      "seconds": 8.49,
+      "log": "backend-build-preserve-symlinks.log"
+    },
+    {
+      "name": "backend-offline-regression",
+      "role": "backend",
+      "cwd": "C:\\Users\\talha\\.codex\\worktrees\\adaptive-learning\\zayd-lms-backend",
+      "command": [
+        "C:/Program Files/nodejs/node.exe",
+        "--require",
+        "./test/arabic-reading/offline-network.cjs",
+        "node_modules/jest/bin/jest.js",
+        "--runInBand",
+        "--silent",
+        "--testPathPattern=modules/(arabic-reading|step|nafs|nafs-practice|primary|mode-sessions|auth|teacher)/|lms-feature-flags",
+        "--cacheDirectory",
+        "C:\\Users\\talha\\Desktop\\newfeatzaydai\\outputs\\adaptive-learning\\phase0\\jest-cache",
+        "--json",
+        "--outputFile=C:\\Users\\talha\\Desktop\\newfeatzaydai\\outputs\\adaptive-learning\\phase0\\backend-jest.json"
+      ],
+      "exitCode": 1,
+      "seconds": 50.64,
+      "log": "backend-offline-regression.log"
+    }
+  ],
+  "reruns": [
+    {
+      "name": "frontend-production-bundle",
+      "exitCode": 0,
+      "log": "frontend-production-bundle-retry.log",
+      "reason": "Initial sandbox EPERM on Vite timestamp config; approved rerun passed"
+    },
+    {
+      "name": "backend-offline-regression",
+      "exitCode": 1,
+      "log": "backend-offline-regression-retry.log",
+      "reason": "Initial sandbox EPERM on synthetic media file; approved rerun removes that environment failure, inherited HTTP fixture failures remain"
+    }
+  ],
+  "backendRegression": {
+    "passedTests": 792,
+    "failedTests": 73,
+    "skippedTests": 26,
+    "passedSuites": 52,
+    "failedSuites": 3,
+    "skippedSuites": 1,
+    "nonlocalNetworkAttempts": 0,
+    "failureGroups": [
+      {
+        "file": "src/modules/arabic-reading/arabic-reading.http.spec.ts",
+        "count": 56,
+        "cause": "Existing HTTP fixture does not provide TokenService required by JwtAccessStrategy",
+        "tests": [
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement Phase 8 disabled rejects GET /activities before Arabic storage",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement Phase 8 disabled rejects GET /activities/ar-reading-01 before Arabic storage",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement Phase 8 disabled rejects POST /activities/ar-reading-01/sessions before Arabic storage",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement Phase 8 disabled rejects GET /sessions/00000000-0000-4000-8000-000000000063 before Arabic storage",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement Phase 8 disabled rejects GET /sessions/00000000-0000-4000-8000-000000000063/messages before Arabic storage",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement Phase 8 disabled rejects POST /sessions/00000000-0000-4000-8000-000000000063/listen before Arabic storage",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement Phase 8 disabled rejects POST /sessions/00000000-0000-4000-8000-000000000063/retake before Arabic storage",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement Phase 8 disabled rejects POST /sessions/00000000-0000-4000-8000-000000000063/quiz/check before Arabic storage",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement Phase 8 disabled rejects POST /sessions/00000000-0000-4000-8000-000000000063/finish before Arabic storage",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement Phase 8 disabled rejects POST /sessions/00000000-0000-4000-8000-000000000063/audio before Arabic storage",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement Phase 8 disabled rejects POST /sessions/00000000-0000-4000-8000-000000000063/audio/status before Arabic storage",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement Phase 8 disabled rejects POST /sessions/00000000-0000-4000-8000-000000000063/audio/discard before Arabic storage",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement Phase 8 disabled rejects POST /sessions/00000000-0000-4000-8000-000000000063/media before Arabic storage",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement Phase 8 unprovisioned rejects GET /activities before Arabic storage",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement Phase 8 unprovisioned rejects GET /activities/ar-reading-01 before Arabic storage",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement Phase 8 unprovisioned rejects POST /activities/ar-reading-01/sessions before Arabic storage",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement Phase 8 unprovisioned rejects GET /sessions/00000000-0000-4000-8000-000000000063 before Arabic storage",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement Phase 8 unprovisioned rejects GET /sessions/00000000-0000-4000-8000-000000000063/messages before Arabic storage",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement Phase 8 unprovisioned rejects POST /sessions/00000000-0000-4000-8000-000000000063/listen before Arabic storage",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement Phase 8 unprovisioned rejects POST /sessions/00000000-0000-4000-8000-000000000063/retake before Arabic storage",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement Phase 8 unprovisioned rejects POST /sessions/00000000-0000-4000-8000-000000000063/quiz/check before Arabic storage",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement Phase 8 unprovisioned rejects POST /sessions/00000000-0000-4000-8000-000000000063/finish before Arabic storage",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement Phase 8 unprovisioned rejects POST /sessions/00000000-0000-4000-8000-000000000063/audio before Arabic storage",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement Phase 8 unprovisioned rejects POST /sessions/00000000-0000-4000-8000-000000000063/audio/status before Arabic storage",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement Phase 8 unprovisioned rejects POST /sessions/00000000-0000-4000-8000-000000000063/audio/discard before Arabic storage",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement Phase 8 unprovisioned rejects POST /sessions/00000000-0000-4000-8000-000000000063/media before Arabic storage",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement accepts multipart with stable attempt IDs and returns Arabic-only projected feedback",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement checks and finishes only owned quiz selections with strict proof DTOs and Arabic no-store responses",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement exposes digest-only status/discard through the same authenticated no-store Arabic boundary",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement rejects bad multipart metadata {\"expectedRevision\":\"\"}",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement rejects bad multipart metadata {\"expectedRevision\":\"1.0\"}",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement rejects bad multipart metadata {\"expectedRevision\":\"NaN\"}",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement rejects bad multipart metadata {\"format\":\"m3u8\"}",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement rejects bad multipart metadata {\"requestId\":\"invalid\"}",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement rejects bad multipart metadata {\"chunkId\":\"../private\"}",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement rejects unsupported content headers, missing files and oversized uploads",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement rejects unauthenticated, foreign and revoked recording requests before cloud processing",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement serves private authenticated MP3 bytes and never accepts arbitrary narration text",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement requires valid current password-version JWT and localizes authentication errors",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement denies teacher roles and a stale JWT claiming a teacher is a student",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement fails disabled requests before Arabic storage and sends no-store on errors",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement rejects SAUDI without choosing a ROW client or touching Arabic storage",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement does not inherit the shared JWT strategy default for a missing region claim",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement discovers/overviews three activities without starting attempts or revealing private data",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement keeps draft activities unavailable even for authorized testers",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement strictly rejects invalid/forged start DTO {}",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement strictly rejects invalid/forged start DTO {\"requestId\":\"bad\"}",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement strictly rejects invalid/forged start DTO {\"requestId\":\"00000000-0000-4000-8000-000000000063\",\"userId\":\"00000000-0000-4000-8000-000000000002\"}",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement strictly rejects invalid/forged start DTO {\"requestId\":\"00000000-0000-4000-8000-000000000063\",\"phase\":\"completed\"}",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement starts/resumes and accepts only a valid listen acknowledgement and numeric revision",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement returns 409 on stale revisions without losing saved state",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement does not distinguish foreign sessions from absent sessions",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement enforces grant revocation on session/history and exact request replays",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement bounds history and rejects arbitrary query/body properties",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement retakes seeded completed runs without resetting or revealing old results",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "Arabic module HTTP boundary with real JWT/role/DTO enforcement sanitizes unexpected storage failures without exposing stack or credentials",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          }
+        ]
+      },
+      {
+        "file": "src/modules/step/step.http.spec.ts",
+        "count": 9,
+        "cause": "Existing HTTP fixture does not provide TokenService required by JwtAccessStrategy",
+        "tests": [
+          {
+            "title": "STEP HTTP boundary with real JWT, roles and strict validation requires valid JWT and student role without touching another mode",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "STEP HTTP boundary with real JWT, roles and strict validation checks the database account role even when the JWT claims STUDENT",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "STEP HTTP boundary with real JWT, roles and strict validation reports the disabled flag before any STEP query and returns no-store responses",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "STEP HTTP boundary with real JWT, roles and strict validation exposes the course/section/topic hierarchy and learner-only attempt in the agreed envelope",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "STEP HTTP boundary with real JWT, roles and strict validation rejects invalid route IDs, unexpected query/body fields, and non-object empty bodies",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "STEP HTTP boundary with real JWT, roles and strict validation validates nested choices, revision types, UUID request IDs and attempts to inject scores",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "STEP HTTP boundary with real JWT, roles and strict validation runs save/resume/complete submission and returns only final marks",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "STEP HTTP boundary with real JWT, roles and strict validation does not issue media access for foreign users, wrong assets, revoked grants or completed attempts",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "STEP HTTP boundary with real JWT, roles and strict validation authenticates practice discovery and validates owned check/completion requests",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          }
+        ]
+      },
+      {
+        "file": "src/modules/nafs/nafs.http.spec.ts",
+        "count": 8,
+        "cause": "Existing HTTP fixture does not provide TokenService required by JwtAccessStrategy",
+        "tests": [
+          {
+            "title": "NAFS HTTP boundary with real JWT/role/validation guards and synthetic persistence requires a valid access token; student and teacher roles cannot cross endpoints",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "NAFS HTTP boundary with real JWT/role/validation guards and synthetic persistence uses no-store and an empty availability response when disabled",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "NAFS HTTP boundary with real JWT/role/validation guards and synthetic persistence teacher portal feature gate returns no results or filter choices without querying data",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "NAFS HTTP boundary with real JWT/role/validation guards and synthetic persistence teacher completion filters and pagination release only final marks, including zero",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "NAFS HTTP boundary with real JWT/role/validation guards and synthetic persistence rejects invented query/body fields, malformed IDs and client scores",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "NAFS HTTP boundary with real JWT/role/validation guards and synthetic persistence completes the real route flow, keeps keys private and disallows retry/edit",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "NAFS HTTP boundary with real JWT/role/validation guards and synthetic persistence does not allow another student to enumerate an attempt",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          },
+          {
+            "title": "NAFS HTTP boundary with real JWT/role/validation guards and synthetic persistence streams only referenced media to the authorized unfinished attempt",
+            "firstError": "Error: Nest can't resolve dependencies of the JwtAccessStrategy (ConfigService, UsersRepository, ?). Please make sure that the argument TokenService at index [2] is available in the RootTestModule module."
+          }
+        ]
+      }
+    ]
+  },
+  "frontendExistingModeRegression": {
+    "passedTests": 58,
+    "failedTests": 2,
+    "scope": "60 existing STEP/NAFS transport/session tests; no browser or server",
+    "failures": [
+      {
+        "file": "dev/nafs/practice-session.spec.ts:235",
+        "detail": "Expected earnedMarks 1; baseline returns 0"
+      },
+      {
+        "file": "dev/nafs/practice-session.spec.ts:260",
+        "detail": "Expected canFinish false after selection change; baseline returns true"
+      }
+    ]
+  },
+  "inheritedArabicIsolation": {
+    "exitCode": 1,
+    "baseline": "c6b4701",
+    "detail": "Existing Arabic-only allowlist rejects later integrated auth/practice changes at the selected frontend base"
+  },
+  "crossRepositoryContracts": {
+    "arabic": {
+      "frontend": "src/types/arabic-reading.contract.ts",
+      "backend": "src/modules/arabic-reading/arabic-reading.contract.ts",
+      "normalizedEqual": true,
+      "normalization": "CRLF/LF; STEP practice local import filename",
+      "frontendSha256": "3cc6b561f169ac7a546834a737340d0ae27a364b43081cf3b437c30a390c7a1f",
+      "backendSha256": "3cc6b561f169ac7a546834a737340d0ae27a364b43081cf3b437c30a390c7a1f"
+    },
+    "step": {
+      "frontend": "src/types/step.contract.ts",
+      "backend": "docs/step/step-api.contract.ts",
+      "normalizedEqual": true,
+      "normalization": "CRLF/LF; STEP practice local import filename",
+      "frontendSha256": "deb134b2a6f86549b87b85184f0b95ed0129d0e6a598083eaaf9e0596595481b",
+      "backendSha256": "deb134b2a6f86549b87b85184f0b95ed0129d0e6a598083eaaf9e0596595481b"
+    },
+    "step-practice": {
+      "frontend": "src/types/step-practice.contract.ts",
+      "backend": "docs/step/step-practice.contract.ts",
+      "normalizedEqual": true,
+      "normalization": "CRLF/LF; STEP practice local import filename",
+      "frontendSha256": "12de4ea0cb6af9c39a950108a4a580cef44743179e1db39a6ee037ed252e1994",
+      "backendSha256": "12de4ea0cb6af9c39a950108a4a580cef44743179e1db39a6ee037ed252e1994"
+    },
+    "nafs": {
+      "frontend": "src/types/nafs.contract.ts",
+      "backend": "docs/nafs/nafs-api.contract.ts",
+      "normalizedEqual": true,
+      "normalization": "CRLF/LF; STEP practice local import filename",
+      "frontendSha256": "2b39fbbebe9bfaeb7030fdbfb8c3bf5e2bd7de83d30500ebd2dbecbbb4320b0e",
+      "backendSha256": "2b39fbbebe9bfaeb7030fdbfb8c3bf5e2bd7de83d30500ebd2dbecbbb4320b0e"
+    },
+    "nafs-practice": {
+      "frontend": "src/types/nafs-practice.contract.ts",
+      "backend": "src/modules/nafs-practice/nafs-practice.contract.ts",
+      "normalizedEqual": true,
+      "normalization": "CRLF/LF; STEP practice local import filename",
+      "frontendSha256": "2f45e6d95e52049e1a4944eed4eb39d2b46780bd47af7e9c4c794e0cbfd8ca42",
+      "backendSha256": "2f45e6d95e52049e1a4944eed4eb39d2b46780bd47af7e9c4c794e0cbfd8ca42"
+    },
+    "science": {
+      "frontend": "src/types/science-spark.contract.ts",
+      "backend": "src/modules/science-spark/contracts/science-spark.contract.ts",
+      "normalizedEqual": true,
+      "normalization": "CRLF/LF; STEP practice local import filename; remove the three generated frontend Science header comments",
+      "frontendSha256": "83b37532ed706ff0fa2adb999e8e70465afc79b13c7d021791244c4b7fc0dba9",
+      "backendSha256": "83b37532ed706ff0fa2adb999e8e70465afc79b13c7d021791244c4b7fc0dba9"
+    }
+  },
+  "phase0Audit": {
+    "command": "node scripts/adaptive-learning/phase0-check.cjs",
+    "frontendExitCode": 0,
+    "backendExitCode": 0,
+    "protectedFrontendPaths": 11,
+    "protectedBackendPaths": 9,
+    "identicalSharedPlan": true,
+    "scope": "Branch/baseline, allowed setup files, identical plan/status and zero protected runtime/schema/config changes"
+  },
+  "localArtifacts": "C:\\Users\\talha\\Desktop\\newfeatzaydai\\outputs\\adaptive-learning\\phase0",
+  "logSha256": {
+    "arabic-contract.log": "7deb40fd4330e977ac3e14008fb9315f6640186b47925ffc11bd78d1a6de3d7d",
+    "arabic-presentation.log": "9f959983cfb7aa686c1ef88a9d5f3757bfd19d5f9fc3aa217343d0d1cf2ec94d",
+    "arabic-recorder.log": "f76bda4fa3a29bf162994c949b0218087af895dee6c012148c79b7c1c08a3308",
+    "auth-cross-tab.log": "306a440c373a3c9910a08eebd569140804ab264e55c7f125013de68536c9e6f1",
+    "backend-build-preserve-symlinks.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend-offline-regression-retry.log": "43c2c4e87d0f43a6c6abf89cf78f83baf80eeb8a437d56d27e04c80ccf9fa397",
+    "backend-offline-regression.log": "93a76150f7c6efe2191435a209df184400d4ed7db3fa4df5634965e3fb75a163",
+    "backend-phase0-audit.log": "0d598021b3d4a4ea3fd11604e08c98c54f15bf227996ebde61b5330d18145dee",
+    "backend-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend-app-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend-existing-modes.log": "569c78c5b9dadd5a62d9dd74546ebad2b92e0cd228371924cca2cee757bf29b7",
+    "frontend-phase0-audit.log": "19cf46bce08eda252c995e1a4cbd0562d3315353707a9063dbb25b505f749544",
+    "frontend-production-bundle-retry.log": "845b8722120e472168061ac817c132f2551a3021c2296ced5d13237da52d9679",
+    "frontend-production-bundle.log": "1d1f43a7e8591a40678850f4d8838adea1a46c5ad94e84334701fcda6590aa4f",
+    "frontend-vite-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "inherited-arabic-isolation.log": "09e14472591cd0acc8d6732d389e0fa75942a7bf175423e6b45ef0230fc76f05",
+    "nafs-practice-contract.log": "100a4b694195434f3724842fff58d6422234c19692053edab4540b016de098c9",
+    "pending-recording-owner.log": "7bd308b81de0ad2c72e293d636e9dbbb0ffdf3f9aecde4c2fb7e44c401dfddba",
+    "reading-audio-upload.log": "f0d041a19d9bc087af348013a5bb37b45dd06c16f6371115e7c159bba37bf6ef",
+    "roleplay-upload-recovery.log": "32b35841556a355f68f05599826ffbd383efe046acc73ad9d4e5dd512834395e",
+    "socket-auth-recovery.log": "a1fa8493127213fb8fa64c32bf03deb47ec560160177f262d14aa3fd917dae60",
+    "step-contract.log": "d9551f0b9aba3250d1d369d086e6ec29fc4d5e85006cf90c04fec63920ee8204",
+    "step-practice-contract.log": "765e818860475673ad8a7d2e1a4d8816d3eb408abffb92d12a194dff2f74e540"
+  },
+  "limitations": [
+    "No live database/cloud/microphone/browser acceptance",
+    "No claim all baseline tests pass",
+    "No runtime feature/flag/route/API/schema added in Phase 0",
+    "Scoring/mastery/product decisions remain for Phase 1",
+    "Frontend base diverges from locally recorded origin/main; do not merge blindly or treat this as release integration approval"
+  ]
+}

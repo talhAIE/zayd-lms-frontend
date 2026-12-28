@@ -1,0 +1,1560 @@
+[
+  {
+    "skillId": "grammar:1.1.1.1",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.1.1.2",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.1.1.3",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.1.1.4",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.1.1.5",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.1.1.6",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.1.2.1",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.1.2.2",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.1.2.3",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.1.2.4",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.1.2.5",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.1.3.1",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.1.3.2",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.1.3.3",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.1.3.4",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.1.3.5",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.1.3.6",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.1.4.1",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.1.4.2",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.1.4.3",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.1.4.4",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.1.4.5",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.2.1.1",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.2.1.2.1",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.2.1.2.2",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.2.1.2:core",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.2.1.3",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.2.1.4",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.2.2.1",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.2.2.2",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.2.2.3",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.2.3.1",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.2.3.2",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.2.3.3",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.2.3.4",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.2.4.1",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.2.4.2",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.3.1.1",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.3.1.2",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.3.1.3",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.4.1.1",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.4.1.2",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.4.1.3",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.4.2.1",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.4.2.2",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.4.2.3",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.4.2.4",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.4.3.1",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.4.3.2",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.4.3.3",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.5.1",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.5.2",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.5.3",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.5.4",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:1.5.5",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:2.1.1",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:2.1.2",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:2.1.3",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:2.1.4",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:2.1.5",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:2.1.6",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:2.2.1",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:2.2.2",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:2.2.3",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:2.2.4",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "grammar:2.2.5",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "A1": 2,
+      "A2": 2,
+      "B1": 2,
+      "B2": 2,
+      "C1": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "listening:chart-reading",
+    "sourceQuestions": 0,
+    "uniqueNormalizedItems": 0,
+    "sourceDifficultyCounts": {},
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "listening:comparison",
+    "sourceQuestions": 0,
+    "uniqueNormalizedItems": 0,
+    "sourceDifficultyCounts": {},
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "listening:detail",
+    "sourceQuestions": 0,
+    "uniqueNormalizedItems": 0,
+    "sourceDifficultyCounts": {},
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "listening:inference",
+    "sourceQuestions": 0,
+    "uniqueNormalizedItems": 0,
+    "sourceDifficultyCounts": {},
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "listening:main-idea",
+    "sourceQuestions": 0,
+    "uniqueNormalizedItems": 0,
+    "sourceDifficultyCounts": {},
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "listening:reference",
+    "sourceQuestions": 0,
+    "uniqueNormalizedItems": 0,
+    "sourceDifficultyCounts": {},
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "listening:vocabulary",
+    "sourceQuestions": 0,
+    "uniqueNormalizedItems": 0,
+    "sourceDifficultyCounts": {},
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "reading:chart-reading",
+    "sourceQuestions": 2,
+    "uniqueNormalizedItems": 2,
+    "sourceDifficultyCounts": {
+      "unlabelled": 2
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "reading:comparison",
+    "sourceQuestions": 0,
+    "uniqueNormalizedItems": 0,
+    "sourceDifficultyCounts": {},
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "reading:detail",
+    "sourceQuestions": 40,
+    "uniqueNormalizedItems": 40,
+    "sourceDifficultyCounts": {
+      "unlabelled": 40
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "reading:inference",
+    "sourceQuestions": 11,
+    "uniqueNormalizedItems": 11,
+    "sourceDifficultyCounts": {
+      "unlabelled": 11
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "reading:main-idea",
+    "sourceQuestions": 7,
+    "uniqueNormalizedItems": 7,
+    "sourceDifficultyCounts": {
+      "unlabelled": 7
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "reading:reference",
+    "sourceQuestions": 0,
+    "uniqueNormalizedItems": 0,
+    "sourceDifficultyCounts": {},
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "reading:vocabulary",
+    "sourceQuestions": 5,
+    "uniqueNormalizedItems": 5,
+    "sourceDifficultyCounts": {
+      "unlabelled": 5
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "unmapped:listening",
+    "sourceQuestions": 43,
+    "uniqueNormalizedItems": 43,
+    "sourceDifficultyCounts": {
+      "unlabelled": 43
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  },
+  {
+    "skillId": "unmapped:reading",
+    "sourceQuestions": 10,
+    "uniqueNormalizedItems": 10,
+    "sourceDifficultyCounts": {
+      "unlabelled": 10
+    },
+    "publishedPoolCounts": {
+      "DIAGNOSTIC_ONLY": 0,
+      "PRACTICE": 0,
+      "MASTERY_CHECK": 0
+    },
+    "readyForPublication": false,
+    "minimumIndependentFiveItemForms": 2,
+    "gap": "Unreviewed/unpartitioned; Grammar leaves mostly contain only 2 items per source level, insufficient to promise independent diagnostic/practice/hard-evidence/retry coverage."
+  }
+]

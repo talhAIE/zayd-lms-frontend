@@ -1,0 +1,17 @@
+{
+  "phase": 10,
+  "status": "preparation-complete-acceptance-blocked",
+  "offlineAssertions": 12,
+  "realContentPublished": false,
+  "academicApproval": false,
+  "sqlServerAcceptance": "blocked",
+  "actualFrontendAcceptance": "pending",
+  "applicationSourceChanged": false,
+  "productionOperations": 0,
+  "logsSha256": {
+    "tests.log": "dc8899f90684cfe7434d083d0a3c1d2394652d9ac8ee99ac4e59c78fff38a2e3",
+    "readiness.log": "0427887ccaa3d27b167f7b8115702624b6a0ba96edab92b0f65b6786e5083a6f",
+    "reject-draft.log": "6f06894bcdbf49306f599ac083dd3fd4aba3cec6e4ea32609e9dc252e6c30540",
+    "sqlserver.log": "f5102b2a26afef055b82dde284cc3c826686f1e012c02fd0feee70d66cb37df0"
+  }
+}

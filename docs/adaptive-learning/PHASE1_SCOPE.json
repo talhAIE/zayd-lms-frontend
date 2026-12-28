@@ -1,0 +1,23 @@
+{
+  "phase": 1,
+  "base": "e7e544476c8d59740ad8c95c922347e996320f23",
+  "runtimeChangesAllowed": false,
+  "allowedPrefixes": [
+    "docs/adaptive-learning/",
+    "scripts/adaptive-learning/",
+    "dev/adaptive-learning/"
+  ],
+  "allowedExact": [
+    "ZAYD Adaptive Exam & Learning Path Engine.md"
+  ],
+  "phase0HistoricalFilesImmutable": [
+    "docs/adaptive-learning/BASELINE.json",
+    "docs/adaptive-learning/PHASE0_STATUS.md",
+    "docs/adaptive-learning/PHASE0_VERIFICATION.json",
+    "docs/adaptive-learning/ISOLATION_POLICY.json",
+    "scripts/adaptive-learning/phase0-check.cjs"
+  ],
+  "boundaryExtension": "Backend content/adaptive-learning holds private unapproved source inventory only; no runtime/public assets/source originals copied",
+  "sameProductionDatabase": true,
+  "productionOperations": false
+}
