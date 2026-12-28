@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
-import { ChevronLeft, Moon, Sun, X } from "lucide-react";
+import { X } from "lucide-react";
 import Logo from "@/assets/zayd-logo.png";
 import type { SidebarLabel } from "./SidebarNavLink";
 import { StudentNavIcon } from "./StudentNavIcon";
 import "./student-sidebar.css";
 
 type Item = { path: string; label: SidebarLabel };
-export type StudentNavigationTheme = "light" | "dark";
 
 interface Props {
   items: Item[];
@@ -16,13 +15,10 @@ interface Props {
   onToggle: () => void;
   drawerOpen: boolean;
   onCloseDrawer: () => void;
-  theme: StudentNavigationTheme;
-  onToggleTheme: () => void;
-  studentName: string;
 }
 
 export function StudentNavigation({
-  items, isActive, collapsed, onToggle, drawerOpen, onCloseDrawer, theme, onToggleTheme, studentName,
+  items, isActive, collapsed, onToggle, drawerOpen, onCloseDrawer,
 }: Props) {
   const [replays, setReplays] = useState<Partial<Record<SidebarLabel, number>>>({});
   const [railReplay, setRailReplay] = useState(0);
@@ -61,24 +57,8 @@ export function StudentNavigation({
     setReplays((current) => ({ ...current, [label]: (current[label] ?? 0) + 1 }));
   };
 
-  const initials = studentName.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
-  const brand = (subtitle: string) => (
-    <Link to="/student/dashboard" className="student-nav__brand" aria-label="Zayd dashboard" onClick={onCloseDrawer}>
-      <span className="student-nav__logo"><img src={Logo} alt="" /></span>
-      <span className="student-nav__brand-text"><strong>ZAYD</strong><small>{subtitle}</small></span>
-    </Link>
-  );
-  const footer = () => (
-    <div className="student-nav__footer">
-      <div className="student-nav__profile" title={studentName}>
-        <span className="student-nav__avatar" aria-hidden="true">{initials}</span>
-        <span className="student-nav__profile-name">{studentName}</span>
-      </div>
-      <button className="student-nav__control" type="button" onClick={onToggleTheme} aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}>
-        {theme === "dark" ? <Moon key="dark" className="student-nav__theme-icon" aria-hidden="true" /> : <Sun key="light" className="student-nav__theme-icon" aria-hidden="true" />}
-      </button>
-    </div>
-  );
+  const activeSidebarIndex = items.findIndex(({ path }) => isActive(path));
+
   const links = (surface: "rail" | "drawer" | "dock") => items.map(({ path, label }, index) => {
     const itemReplay = replays[label] ?? 0;
     const railSequence = surface === "rail" ? railReplay : 0;
@@ -88,10 +68,10 @@ export function StudentNavigation({
         key={path}
         to={path}
         id={surface === "rail" ? `sidebar-${label.toLowerCase()}` : undefined}
-        className="student-nav__link"
+        className={surface === "rail" ? "student-sidebar__link" : "student-nav__link"}
         aria-label={label}
         aria-current={isActive(path) ? "page" : undefined}
-        data-tooltip={surface === "rail" && collapsed ? label : undefined}
+        title={surface === "rail" && collapsed ? label : undefined}
         style={surface === "rail" ? { "--icon-stagger": `${index * 55}ms` } as CSSProperties : undefined}
         onPointerEnter={(event) => { if (event.pointerType === "mouse") replay(label); }}
         onClick={(event) => {
@@ -101,33 +81,59 @@ export function StudentNavigation({
         }}
       >
         <StudentNavIcon key={`${itemReplay}-${railSequence}`} label={label} animated={itemReplay > 0 || railSequence > 0} />
-        <span className="student-nav__label">{surface === "dock" ? dockLabel : label}</span>
+        <span className={surface === "rail" ? "student-sidebar__label" : "student-nav__label"}>{surface === "dock" ? dockLabel : label}</span>
       </Link>
     );
   });
 
   return (
     <>
-      <aside className="student-nav__rail">
-        <div className="student-nav__header">
-          {brand("AI Learning")}
-          <button type="button" className="student-nav__control student-nav__collapse" aria-expanded={!collapsed} aria-controls="student-sidebar-links" aria-label={collapsed ? "Open sidebar" : "Close sidebar"} onClick={() => { setRailReplay((count) => count + 1); onToggle(); }}>
-            <ChevronLeft aria-hidden="true" />
+      <nav className="student-sidebar" aria-label="Student navigation">
+        <div className="student-sidebar__header">
+          <Link to="/student/dashboard" className="student-sidebar__home" tabIndex={collapsed ? -1 : undefined} aria-hidden={collapsed || undefined}>
+            <img src={Logo} alt="Zayd dashboard" />
+          </Link>
+          <button
+            type="button"
+            className="student-sidebar__toggle"
+            onClick={() => { setRailReplay((count) => count + 1); onToggle(); }}
+            aria-label={collapsed ? "Open sidebar" : "Close sidebar"}
+            aria-expanded={!collapsed}
+            aria-controls="student-sidebar-links"
+          >
+            <img className="student-sidebar__toggle-logo" src={Logo} alt="" />
+            <svg className="student-sidebar__toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="3" />
+              <path d="M8 4v16" />
+              <path d={collapsed ? "m13 9 3 3-3 3" : "m16 9-3 3 3 3"} />
+            </svg>
+            <span className="student-sidebar__tooltip" aria-hidden="true">
+              {collapsed ? "Open sidebar" : "Close sidebar"}
+            </span>
           </button>
         </div>
-        <span className="student-nav__section-label">Workspace</span>
-        <nav id="student-sidebar-links" className="student-nav__links" aria-label="Student navigation">{links("rail")}</nav>
-        {footer()}
-      </aside>
+        <div className="student-sidebar__scroll">
+          <div id="student-sidebar-links" className="student-sidebar__links">
+            <div
+              aria-hidden="true"
+              className="student-sidebar__selection"
+              style={{
+                opacity: activeSidebarIndex === -1 ? 0 : undefined,
+                transform: `translateY(calc(${Math.max(0, activeSidebarIndex)} * var(--sidebar-row-height)))`,
+              }}
+            />
+            {links("rail")}
+          </div>
+        </div>
+      </nav>
       <nav className="student-nav__dock" aria-label="Student quick navigation">{links("dock")}</nav>
       <div className="student-nav__backdrop" data-open={drawerOpen} aria-hidden="true" onClick={onCloseDrawer} />
       <aside id="student-mobile-drawer" role="dialog" aria-modal={drawerOpen || undefined} aria-label="Student menu" className="student-nav__drawer" data-open={drawerOpen} aria-hidden={!drawerOpen}>
         <div className="student-nav__header">
-          {brand("Student Portal")}
+          <Link to="/student/dashboard" aria-label="Zayd dashboard" onClick={onCloseDrawer}><img className="student-nav__drawer-logo" src={Logo} alt="" /></Link>
           <button ref={closeButton} type="button" className="student-nav__control" aria-label="Close drawer" onClick={onCloseDrawer}><X aria-hidden="true" /></button>
         </div>
         <nav className="student-nav__links" aria-label="Student menu">{links("drawer")}</nav>
-        {footer()}
       </aside>
     </>
   );
