@@ -5,7 +5,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Logo from "@/assets/zayd-logo.png";
 
-import { Menu, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { Menu, X, ChevronLeft } from "lucide-react";
 // import { ThemeToggle } from '@/components/theme-toggle';
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
@@ -15,6 +15,8 @@ import { toast } from "sonner";
 import StudentReportModal from "../ui/StudentReportModal";
 import { SidebarNavLink, type SidebarLabel } from "./SidebarNavLink";
 import { sparkScienceBackTarget } from "@/utils/sparkScienceNavigation";
+
+import "./student-sidebar.css";
 
 interface StudentLayoutProps {
   children: ReactNode;
@@ -242,8 +244,10 @@ export function StudentLayout({ children }: StudentLayoutProps) {
     { path: "/student/support", label: "Support" },
   ];
 
+  const activeSidebarIndex = sidebarItems.findIndex((item) => isActive(item.path));
+
   return (
-    <div className="flex min-h-screen bg-background ">
+    <div className="student-layout flex min-h-screen bg-background" data-sidebar-collapsed={isDesktopCollapsed}>
       {/* Mobile Sidebar Overlay */}
       {sidebarOpen && (
         <div
@@ -290,37 +294,49 @@ export function StudentLayout({ children }: StudentLayoutProps) {
       </nav>
       {/* )} */}
 
-      {/* Sidebar for desktop */}
-      <nav className={`hidden xl:flex xl:flex-col xl:fixed xl:inset-y-0 my-6 rounded-3xl mr-2 transition-all duration-300 z-50 bg-white shadow-sm ${isDesktopCollapsed ? 'xl:w-20' : 'xl:w-64'}`}>
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={() => setIsDesktopCollapsed(!isDesktopCollapsed)}
-          aria-label={isDesktopCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-          aria-expanded={!isDesktopCollapsed}
-          className="absolute top-20 -right-4 bg-white border border-gray-200 shadow-md rounded-full w-8 h-8 z-50 hidden xl:flex items-center justify-center hover:bg-gray-50 transition-all duration-300"
-        >
-          {isDesktopCollapsed ? <ChevronRight className="w-5 h-5 text-gray-600" /> : <ChevronLeft className="w-5 h-5 text-gray-600" />}
-        </Button>
-        <div className={isDesktopCollapsed ? "p-3" : "p-6"}>
-          <Link
-            to="/student/dashboard"
-            className="flex items-center justify-center gap-2 text-2xl font-bold text-black h-12"
-          >
-            <img src={Logo} alt="Logo" className={`transition-all duration-300 object-contain ${isDesktopCollapsed ? 'w-[45px]' : 'w-[70px]'}`} />
+      <nav className="student-sidebar" aria-label="Student navigation">
+        <div className="student-sidebar__header">
+          <Link to="/student/dashboard" className="student-sidebar__home" tabIndex={isDesktopCollapsed ? -1 : undefined} aria-hidden={isDesktopCollapsed || undefined}>
+            <img src={Logo} alt="Zayd dashboard" />
           </Link>
+          <button
+            type="button"
+            className="student-sidebar__toggle"
+            onClick={() => setIsDesktopCollapsed((collapsed) => !collapsed)}
+            aria-label={isDesktopCollapsed ? "Open sidebar" : "Close sidebar"}
+            aria-expanded={!isDesktopCollapsed}
+            aria-controls="student-sidebar-links"
+          >
+            <img className="student-sidebar__toggle-logo" src={Logo} alt="" />
+            <svg className="student-sidebar__toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="3" />
+              <path d="M8 4v16" />
+              <path d={isDesktopCollapsed ? "m13 9 3 3-3 3" : "m16 9-3 3 3 3"} />
+            </svg>
+            <span className="student-sidebar__tooltip" aria-hidden="true">
+              {isDesktopCollapsed ? "Open sidebar" : "Close sidebar"}
+            </span>
+          </button>
         </div>
-        <ScrollArea className="flex-1 mt-16 overflow-hidden">
-          <div className={`space-y-3 flex flex-col items-center transition-all duration-300 ${isDesktopCollapsed ? 'px-3' : 'px-4'}`}>
+        <div className="student-sidebar__scroll">
+          <div id="student-sidebar-links" className="student-sidebar__links">
+            <div
+              aria-hidden="true"
+              className="student-sidebar__selection"
+              style={{
+                opacity: activeSidebarIndex === -1 ? 0 : undefined,
+                transform: `translateY(calc(${Math.max(0, activeSidebarIndex)} * var(--sidebar-row-height)))`,
+              }}
+            />
             {sidebarItems.map((item) => (
-              <SidebarNavLink key={item.path} to={item.path} label={item.label} active={isActive(item.path)} collapsed={isDesktopCollapsed} />
+              <SidebarNavLink key={item.path} to={item.path} label={item.label} active={isActive(item.path)} collapsed={isDesktopCollapsed} compact />
             ))}
           </div>
-        </ScrollArea>
+        </div>
       </nav>
 
       {/* Main content */}
-      <div className={`flex flex-col flex-1 w-full max-w-full ${isPrimaryRoute ? 'overflow-x-clip' : 'overflow-x-hidden'} transition-all duration-300 ${isDesktopCollapsed ? 'xl:pl-20' : 'xl:pl-64'}`}>
+      <div className={`student-layout__content flex flex-col flex-1 w-full max-w-full ${isPrimaryRoute ? 'overflow-x-clip' : 'overflow-x-hidden'}`}>
         {/* Top header */}
         <header className={`sticky top-0 z-40 flex xl:hidden items-center justify-between ${isSparkScienceActivity || isAvatarActivity ? 'h-12 shrink-0' : 'h-16'} px-4 bg-background xl:px-8`}>
           <div className="flex items-center">
