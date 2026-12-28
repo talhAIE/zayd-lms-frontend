@@ -14,7 +14,7 @@ import StudentReportModal from "../ui/StudentReportModal";
 import type { SidebarLabel } from "./SidebarNavLink";
 import { sparkScienceBackTarget } from "@/utils/sparkScienceNavigation";
 
-import { StudentNavigation, type StudentNavigationTheme } from "./StudentNavigation";
+import { StudentNavigation } from "./StudentNavigation";
 
 interface StudentLayoutProps {
   children: ReactNode;
@@ -22,14 +22,6 @@ interface StudentLayoutProps {
 
 export function StudentLayout({ children }: StudentLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [navigationTheme, setNavigationTheme] = useState<StudentNavigationTheme>(() => {
-    try { return localStorage.getItem("zayd.student.navigationTheme") === "light" ? "light" : "dark"; }
-    catch { return "dark"; }
-  });
-  useEffect(() => {
-    try { localStorage.setItem("zayd.student.navigationTheme", navigationTheme); }
-    catch { /* Theme selection still works without storage. */ }
-  }, [navigationTheme]);
   const [isDesktopCollapsed, setIsDesktopCollapsed] = useState(() => {
     try { return sessionStorage.getItem("zayd.sidebar.collapsed") === "true"; }
     catch { return false; }
@@ -250,11 +242,8 @@ export function StudentLayout({ children }: StudentLayoutProps) {
     { path: "/student/support", label: "Support" },
   ];
 
-  const studentName = [user?.firstName, user?.lastName].filter(Boolean).join(" ")
-    || user?.name || user?.username || "Student";
-
   return (
-    <div className="student-layout flex min-h-screen bg-background" data-sidebar-collapsed={isDesktopCollapsed} data-navigation-theme={navigationTheme}>
+    <div className="student-layout flex min-h-screen bg-background" data-sidebar-collapsed={isDesktopCollapsed}>
       <StudentNavigation
         items={sidebarItems}
         isActive={isActive}
@@ -262,15 +251,12 @@ export function StudentLayout({ children }: StudentLayoutProps) {
         onToggle={() => setIsDesktopCollapsed((collapsed) => !collapsed)}
         drawerOpen={sidebarOpen}
         onCloseDrawer={() => setSidebarOpen(false)}
-        theme={navigationTheme}
-        onToggleTheme={() => setNavigationTheme((theme) => theme === "dark" ? "light" : "dark")}
-        studentName={studentName}
       />
 
       {/* Main content */}
       <div className={`student-layout__content flex flex-col flex-1 w-full max-w-full ${isPrimaryRoute ? 'overflow-x-clip' : 'overflow-x-hidden'}`}>
         {/* Top header */}
-        <header className={`student-layout__header sticky top-0 z-40 flex xl:hidden items-center justify-between ${isSparkScienceActivity || isAvatarActivity ? 'h-12 shrink-0' : 'h-16'} px-4 bg-background xl:px-8`}>
+        <header className={`sticky top-0 z-40 flex xl:hidden items-center justify-between ${isSparkScienceActivity || isAvatarActivity ? 'h-12 shrink-0' : 'h-16'} px-4 bg-background xl:px-8`}>
           <div className="flex items-center">
             {(scienceBackTarget || isPrimaryRoute) && (
               <Button variant="ghost" size="icon" onClick={handleBack} aria-label="Back">
@@ -325,7 +311,7 @@ export function StudentLayout({ children }: StudentLayoutProps) {
             </svg>
           </Button>
         </header>
-        <header className={`student-layout__header sticky top-0 z-40 hidden xl:flex items-center justify-between bg-background px-8 ${isSparkScienceActivity || isAvatarActivity ? 'h-12 shrink-0 py-2' : 'h-16 py-10'}`}>
+        <header className={`sticky top-0 z-40 hidden xl:flex items-center justify-between bg-background px-8 ${isSparkScienceActivity || isAvatarActivity ? 'h-12 shrink-0 py-2' : 'h-16 py-10'}`}>
           <div className="flex items-center">
             <Button
               variant="ghost"
