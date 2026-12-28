@@ -1,6 +1,6 @@
 import AdaptivePage from '@/pages/student/adaptive-learning/AdaptivePage';
 import OnboardingPage from "@/pages/public/OnboardingPage";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, Outlet } from "react-router-dom";
 import { useAppSelector } from "@/redux/hooks";
 
 // Layouts
@@ -78,19 +78,6 @@ const AppRoutes = () => {
     if (!isAuthenticated) return <Navigate to="/login" replace />;
     if (!isDirectoryAdmin(user?.role)) return <Navigate to="/home" replace />;
     return <TeacherLayout portal="admin">{children}</TeacherLayout>;
-  };
-
-  // Protected route component for students
-  const StudentRoute = ({ children }: { children: JSX.Element }) => {
-    // if (!isAuthenticated) {
-    //   return <Navigate to="/login" replace />;
-    // }
-
-    // if (user?.role !== 'student') {
-    //   return <Navigate to="/" replace />;
-    // }
-
-    return children;
   };
 
   return (
@@ -184,181 +171,25 @@ const AppRoutes = () => {
         <Route path="units/:unitKey/activities/:activityKey" element={<ScienceActivityPage />} />
         <Route path="*" element={<Navigate to="/student/courses" replace />} />
       </Route>
-      <Route
-        path="/student/dashboard"
-        element={
-          <StudentRoute>
-            <StudentLayout>
-              <StudentDashboard />
-            </StudentLayout>
-          </StudentRoute>
-        }
-      />
-
-      <Route
-        path="/student/achievements"
-        element={
-          <StudentRoute>
-            <StudentLayout>
-              <Rewards />
-            </StudentLayout>
-          </StudentRoute>
-        }
-      />
-
-      <Route
-        path="/student/courses"
-        element={
-          <StudentRoute>
-            <StudentLayout>
-              <StudentCourses />
-            </StudentLayout>
-          </StudentRoute>
-        }
-      />
-      <Route
-        path="/student/practice-gradebook"
-        element={
-          <StudentRoute>
-            <StudentLayout>
-              <PracticeGradebook />
-            </StudentLayout>
-          </StudentRoute>
-        }
-      />
-      <Route
-        path="/student/courses/:courseId"
-        element={
-          <StudentRoute>
-            <StudentLayout>
-              <CourseUnits />
-            </StudentLayout>
-          </StudentRoute>
-        }
-      />
-      <Route
-        path="/student/courses/:courseId/units/:unitId"
-        element={
-          <StudentRoute>
-            <StudentLayout>
-              <UnitLessons />
-            </StudentLayout>
-          </StudentRoute>
-        }
-      />
-      <Route
-        path="/student/courses/:courseId/units/:unitId/overview"
-        element={
-          <StudentRoute>
-            <StudentLayout>
-              <UnitOverview />
-            </StudentLayout>
-          </StudentRoute>
-        }
-      />
-      <Route
-        path="/student/courses/:courseId/units/:unitId/lessons/:lessonId"
-        element={
-          <StudentRoute>
-            <StudentLayout>
-              <Lesson />
-            </StudentLayout>
-          </StudentRoute>
-        }
-      />
-      <Route
-        path="/student/courses/:courseId/units/:unitId/lessons/:lessonId/modes/:modeId/direct"
-        element={
-          <StudentRoute>
-            <StudentLayout>
-              <DirectActivityPlay />
-            </StudentLayout>
-          </StudentRoute>
-        }
-      />
-      <Route
-        path="/student/courses/:courseId/units/:unitId/lessons/:lessonId/modes/:modeId"
-        element={
-          <StudentRoute>
-            <StudentLayout>
-              <ComponentModePlay />
-            </StudentLayout>
-          </StudentRoute>
-        }
-      />
-
-      {/* Learning Mode Topic Routes */}
-      <Route
-        path="/student/courses/reading-mode"
-        element={
-          <StudentRoute>
-            <StudentLayout>
-              <ReadingModeTopics />
-            </StudentLayout>
-          </StudentRoute>
-        }
-      />
-      <Route
-        path="/student/courses/roleplay-mode"
-        element={
-          <StudentRoute>
-            <StudentLayout>
-              <RolePlayModeTopics />
-            </StudentLayout>
-          </StudentRoute>
-        }
-      />
-      <Route
-        path="/student/courses/listening-mode"
-        element={
-          <StudentRoute>
-            <StudentLayout>
-              <ListeningModeTopics />
-            </StudentLayout>
-          </StudentRoute>
-        }
-      />
-      <Route
-        path="/student/courses/debate-mode"
-        element={
-          <StudentRoute>
-            <StudentLayout>
-              <DebateModeTopics />
-            </StudentLayout>
-          </StudentRoute>
-        }
-      />
-      <Route
-        path="/student/courses/chat/:topicId/:topicName"
-        element={
-          <StudentRoute>
-            <StudentLayout>
-              <Chat />
-            </StudentLayout>
-          </StudentRoute>
-        }
-      />
-
-      <Route
-        path="/student/leaderboard"
-        element={
-          <StudentRoute>
-            <StudentLayout>
-              <Leaderboard />
-            </StudentLayout>
-          </StudentRoute>
-        }
-      />
-      <Route
-        path="/student/support"
-        element={
-          <StudentRoute>
-            <StudentLayout>
-              <Support />
-            </StudentLayout>
-          </StudentRoute>
-        }
-      />
+      <Route element={<StudentLayout><Outlet /></StudentLayout>}>
+        <Route path="/student/dashboard" element={<StudentDashboard />} />
+        <Route path="/student/achievements" element={<Rewards />} />
+        <Route path="/student/courses" element={<StudentCourses />} />
+        <Route path="/student/practice-gradebook" element={<PracticeGradebook />} />
+        <Route path="/student/courses/:courseId" element={<CourseUnits />} />
+        <Route path="/student/courses/:courseId/units/:unitId" element={<UnitLessons />} />
+        <Route path="/student/courses/:courseId/units/:unitId/overview" element={<UnitOverview />} />
+        <Route path="/student/courses/:courseId/units/:unitId/lessons/:lessonId" element={<Lesson />} />
+        <Route path="/student/courses/:courseId/units/:unitId/lessons/:lessonId/modes/:modeId/direct" element={<DirectActivityPlay />} />
+        <Route path="/student/courses/:courseId/units/:unitId/lessons/:lessonId/modes/:modeId" element={<ComponentModePlay />} />
+        <Route path="/student/courses/reading-mode" element={<ReadingModeTopics />} />
+        <Route path="/student/courses/roleplay-mode" element={<RolePlayModeTopics />} />
+        <Route path="/student/courses/listening-mode" element={<ListeningModeTopics />} />
+        <Route path="/student/courses/debate-mode" element={<DebateModeTopics />} />
+        <Route path="/student/courses/chat/:topicId/:topicName" element={<Chat />} />
+        <Route path="/student/leaderboard" element={<Leaderboard />} />
+        <Route path="/student/support" element={<Support />} />
+      </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
