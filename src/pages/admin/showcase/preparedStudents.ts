@@ -1,12 +1,13 @@
 import { readStudents, type StudentResult } from "./readStudents";
 import type { Selection, Workbook } from "./reportData";
+import { readMathSource, type MathSource } from "./mathSource";
 
 export type StudentWorkbook = {
   workbook: Workbook;
   students: StudentResult[];
   benchmarkRows: [string, string][];
   source?: {
-    template: string;
+    math?: MathSource;
     progress: boolean;
     notes: string[];
     checks: [string, string][];
@@ -31,6 +32,8 @@ type SourceProfile = {
   ds?: number[];
   a?: (number | null)[];
   b?: string;
+  n?: number;
+  s?: number | null;
 };
 
 type SourceReport = {
@@ -85,11 +88,12 @@ function normalize(name: string) {
   return name.normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
 }
 
-function parsePreparedHtml(html: string, workbook: Workbook, students: StudentResult[]) {
+function parsePreparedHtml(html: string, workbook: Workbook, students: StudentResult[]): Omit<StudentWorkbook, "workbook"> {
   // Read the embedded payload as data. The supplied report's scripts are never executed.
   const dataset = html.match(/<script[^>]*\bid=["']dataset["'][^>]*>([\s\S]*?)<\/script>/i)?.[1];
   if (!dataset) return { students, benchmarkRows: [], source: undefined };
   const report: SourceReport = JSON.parse(dataset);
+  const math = workbook.subject === "math" ? readMathSource(report, workbook.grade) : undefined;
   const profiles = (report.students ?? report.rows ?? []).filter((profile) =>
     profile.grade === undefined || profile.grade === workbook.grade);
   const benchmarkRows = (report.benchmarks ?? []).flatMap((item) =>
@@ -126,13 +130,14 @@ function parsePreparedHtml(html: string, workbook: Workbook, students: StudentRe
   return {
     benchmarkRows,
     source: {
-      template: html,
+      math,
       progress: /const VIEWS\s*=\s*\[[^\]]*['"]progress['"]/.test(html),
       notes: report.notes ?? [],
       checks: report.checks ?? [],
       placements: [...placements].map(([band, count]): [string, string] => [band, String(count)]),
-      drills,
-      items: (report.items ?? []).map((item, index) => {
+      drills: math ? math.drills.map(({ title, teach, check }) => [title, teach + "\n" + check]) : drills,
+      items: math ? math.items.map((item) => [String(item.q), item.skill, math.domains[item.domain],
+        String(item.correct), String(math.students.filter((student) => student.band !== "abs").length)]) : (report.items ?? []).map((item, index) => {
         const assessed = profiles.filter((profile) => profile.b !== "abs" && typeof profile.a?.[index] === "number");
         const correct = assessed.filter((profile) => profile.a?.[index] === 1).length;
         return [String(item.q), item.skill, report.domains?.[item.d] ?? "", String(correct), String(assessed.length)];
@@ -183,12 +188,13 @@ function parsePreparedHtml(html: string, workbook: Workbook, students: StudentRe
         const ranked = report.idx.map((questions, index) => ({ index, share: scores[index] / questions.length }));
         const lowest = ranked.reduce((weakest, item) => item.share < weakest.share ? item : weakest, ranked[0]);
         if (lowest && lowest.share < 1 && practice[lowest.index]) {
-          support.push(["Practice", practice[lowest.index]]);
+          support.push(["Practice", math?.practice[lowest.index] ?? practice[lowest.index]]);
         }
         if (report.items && profile.a) {
           const answers = profile.a;
           const missed = report.items.filter((_, index) => answers[index] === 0);
-          if (missed.length) details = [...details, ...missed.map(({ q, skill }): [string, string] => ["Question " + q + " to revisit", skill])];
+          if (missed.length) details = [...details, ...missed.map(({ q, skill }): [string, string] =>
+            ["Question " + q + " to revisit", math?.items.find((item) => item.q === q)?.skill ?? skill])];
         }
       }
       return { ...student, section: profile.section || report.section || student.section, need, notes, details, support, progress };

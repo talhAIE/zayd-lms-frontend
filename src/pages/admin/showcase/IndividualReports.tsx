@@ -4,7 +4,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/zayd-logo.png";
 import { ReportSections, type ReportSection } from "./ReportSections";
-import { SchoolTemplate } from "./SchoolTemplate";
+import { MathReport } from "./MathReport";
 import { ReportFilters } from "./ReportFilters";
 import { loadStudentWorkbook, openPreparedHtml, preparedHtmlDigest, type StudentWorkbook } from "./preparedStudents";
 import type { DetailBlock } from "./detailPdf";
@@ -317,8 +317,8 @@ export function IndividualReports({ selection, uploaded, matchedWorkbook, studen
       {expectsTemplate && !source && <section className="showcase-card">
         <h2>Prepared HTML report</h2>
         {pending ? <p role="status">Checking for the prepared report…</p> : <>
-          <p className="showcase-muted">The template isn’t available from this server. The tabs below show the workbook view. Open the supplied HTML file to see its own tabs, charts, and student details.</p>
-          <div className="showcase-roster-filters"><label>Open prepared HTML report
+          <p className="showcase-muted">The prepared report data isn’t available from this server. You can use the workbook view below or import the supplied source data into the Zayd report.</p>
+          <div className="showcase-roster-filters"><label>Import prepared report data
             <input type="file" accept=".html,.htm,text/html" disabled={openingTemplate} onChange={(event) => {
               const file = event.currentTarget.files?.[0];
               event.currentTarget.value = "";
@@ -340,13 +340,13 @@ export function IndividualReports({ selection, uploaded, matchedWorkbook, studen
           </select>
         </label></div>
       </section>}
-      {!studentMode && !source && !(expectsTemplate && pending) && classes.length > 0 && <div className="showcase-roster-filters showcase-class-filter">
+      {!studentMode && !source?.math && !(expectsTemplate && pending) && classes.length > 0 && <div className="showcase-roster-filters showcase-class-filter">
         <label>Class <select value={classFilter} onChange={(event) => setClassFilter(event.target.value)}>
           <option value="">All classes</option>{classes.map((item) => <option key={item}>{item}</option>)}
         </select></label>
       </div>}
-      {!studentMode && source
-        ? <SchoolTemplate source={source.template} section={params.get("section") ?? "overview"} school={school.name} cohort={cohort} />
+      {!studentMode && source?.math
+        ? <MathReport source={source.math} section={params.get("section")} school={school.name} grade={grade} onChange={changeSection} />
         : expectsTemplate && pending
         ? null
         : studentMode && !active

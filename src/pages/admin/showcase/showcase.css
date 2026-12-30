@@ -313,21 +313,18 @@
 .showcase-placement-stats strong { font-size: 1.45rem; line-height: 1; }
 .showcase-placement-stats span { grid-column: 2; font-size: .82rem; color: var(--report-muted); }
 .showcase-source-notes { margin: 12px 0 0 18px; list-style: disc; color: var(--report-muted); }
-.showcase-template {
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid var(--report-line);
-  border-radius: 14px;
-  background: #fff;
+.showcase .showcase-math-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.showcase-math-bar { margin-block: 10px 15px; }
+.showcase-math-bar > div:first-child { display: flex; flex-wrap: wrap; gap: 0 12px; justify-content: space-between; margin-bottom: 5px; }
+.showcase-math-bar > div:first-child span { color: var(--report-muted); font-variant-numeric: tabular-nums; }
+.showcase-math-students { display: grid; gap: 6px; }
+.showcase-math-students button {
+  display: flex; justify-content: space-between; gap: 10px; padding: 9px 12px;
+  border: 1px solid var(--report-line); border-radius: 8px; text-align: left;
 }
-.showcase-template iframe {
-  display: block;
-  width: 100%;
-  height: clamp(560px, 82vh, 1000px);
-  border: 0;
-}
-.showcase-template-status:not(:empty) {
-  padding: 8px 14px;
-  color: var(--report-muted);
+.showcase-math-students button:is(:hover, [aria-pressed="true"]) { background: #edf5ff; border-color: #a7c9ff; }
+.showcase-math-drill { border-top: 1px solid var(--report-line); padding-top: 12px; margin-top: 12px; }
+@media (max-width: 640px) {
+  .showcase .showcase-math-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .showcase-workbook-heading { margin-top: 20px; }
