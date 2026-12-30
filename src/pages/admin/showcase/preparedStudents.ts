@@ -19,6 +19,7 @@ export type StudentWorkbook = {
 
 type SourceProfile = {
   name: string;
+  source?: string;
   section?: string;
   grade?: number;
   placement?: string | null;
@@ -84,6 +85,26 @@ export async function openPreparedHtml(file: File, workbook: Workbook) {
   return source;
 }
 
+async function fetchPreparedHtml(workbook: Workbook, signal: AbortSignal) {
+  const digest = preparedHtmlDigest(workbook);
+  if (!digest) return "";
+  const token = localStorage.getItem("accessToken");
+  const headers: HeadersInit = token ? { Authorization: "Bearer " + token } : {};
+  const apiOrigin = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/+$/, "");
+  const url = apiOrigin ? apiOrigin + "/api/v1/admin/showcase/reports/" + digest
+    : "/api/v1/showcase/source/" + workbook.sha256 + "/report";
+  const response = await fetch(url, { headers, signal, cache: "no-store" });
+  if (signal.aborted || token !== localStorage.getItem("accessToken")) throw Error("Session changed");
+  return response.ok && response.headers.get("content-type")?.includes("text/plain")
+    ? verifyPreparedHtml(await response.arrayBuffer(), workbook) : "";
+}
+
+export async function loadPreparedSource(workbook: Workbook, signal: AbortSignal) {
+  const html = await fetchPreparedHtml(workbook, signal);
+  if (signal.aborted) return;
+  return html ? parsePreparedHtml(html, workbook, []).source : undefined;
+}
+
 function normalize(name: string) {
   return name.normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
 }
@@ -115,6 +136,19 @@ function parsePreparedHtml(html: string, workbook: Workbook, students: StudentRe
   const sourceBands: Record<string, string> = {
     on: "On Level", dev: "Developing", found: "Foundation", abs: "Not yet assessed",
   };
+  const sourceStudents: StudentResult[] = profiles.filter((profile) => !profile.source || profile.source === workbook.name).map((profile, index) => {
+    const scores = profile.boy ?? profile.m;
+    const detailRows: [string, string][] = measures.flatMap(({ key, name }) => {
+      const value = scores?.[key];
+      return value == null ? [] : [[name.replace(/&middot;/g, "·"), String(value)]];
+    });
+    return {
+      id: String(index + 1), label: profile.name, section: profile.section ?? report.section ?? "A",
+      placement: String(profile.boy?.place ?? profile.place ?? profile.placement ??
+        (profile.b ? sourceBands[profile.b] : undefined) ?? "Not recorded"),
+      metrics: [], details: detailRows, need: profile.need ?? "", notes: profile.notes ?? "", support: [],
+    };
+  });
   const placements = new Map<string, number>();
   for (const profile of profiles) {
     const band = String(profile.post?.place ?? profile.place ?? profile.placement ??
@@ -143,7 +177,7 @@ function parsePreparedHtml(html: string, workbook: Workbook, students: StudentRe
         return [String(item.q), item.skill, report.domains?.[item.d] ?? "", String(correct), String(assessed.length)];
       }),
     },
-    students: students.map((student) => {
+    students: (students.length ? students : sourceStudents).map((student) => {
       const matches = profiles.filter((profile) => normalize(profile.name) === normalize(student.label));
       const profile = matches.length === 1 ? matches[0] : matches.find((item) =>
         item.section && normalize(item.section) === normalize(student.section));
@@ -210,12 +244,14 @@ export async function loadStudentWorkbook(workbook: Workbook, signal: AbortSigna
     file ? Promise.resolve(file) : fetch(base + "/workbook", { headers, signal, cache: "no-store" }).then((response) => {
       if (!response.ok || !response.headers.get("content-type")?.includes("spreadsheet")) throw Error("Workbook unavailable");
       return response.arrayBuffer();
-    }),
-    fetch(base + "/report", { headers, signal, cache: "no-store" })
-      .then(async (response) => response.ok && response.headers.get("content-type")?.includes("text/plain")
-        ? verifyPreparedHtml(await response.arrayBuffer(), workbook) : "").catch(() => ""),
+    }).catch(() => undefined),
+    fetchPreparedHtml(workbook, signal).catch(() => ""),
   ]);
   if (signal.aborted || token !== localStorage.getItem("accessToken")) throw Error("Session changed");
+  if (!bytes) {
+    if (!html) throw Error("Prepared report unavailable");
+    return { workbook, ...parsePreparedHtml(html, workbook, []) };
+  }
   const source = await readStudents(bytes, workbook);
   if (!html) return { workbook, ...source };
   const prepared = parsePreparedHtml(html, workbook, source.students);

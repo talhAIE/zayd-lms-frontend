@@ -6,7 +6,7 @@ import logo from "@/assets/zayd-logo.png";
 import { ReportSections, type ReportSection } from "./ReportSections";
 import { MathReport } from "./MathReport";
 import { ReportFilters } from "./ReportFilters";
-import { loadStudentWorkbook, openPreparedHtml, preparedHtmlDigest, type StudentWorkbook } from "./preparedStudents";
+import { loadPreparedSource, loadStudentWorkbook, openPreparedHtml, preparedHtmlDigest, type StudentWorkbook } from "./preparedStudents";
 import type { DetailBlock } from "./detailPdf";
 import {
   average, bandColors, bandLabels, benchmarkHighlights, buildReport, reportNotes, reportUrl, subjectName, sum,
@@ -56,12 +56,31 @@ export function IndividualReports({ selection, uploaded, matchedWorkbook, studen
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState("");
   const [openedTemplate, setOpenedTemplate] = useState<StudentWorkbook["source"]>();
+  const [storedTemplate, setStoredTemplate] = useState<StudentWorkbook["source"]>();
+  const [checkingTemplate, setCheckingTemplate] = useState(true);
   const [openingTemplate, setOpeningTemplate] = useState(false);
   const [templateError, setTemplateError] = useState("");
   const schoolUrl = reportUrl(selection, "school");
   const cohort = "Grade " + selection.grade + " · " + subjectName(selection.subject);
   const { school: schoolId, grade, subject } = selection;
   const requestedWorkbook = studentMode ? student?.workbook : undefined;
+
+  const templateWorkbook = school.files[0];
+  const workbookSource = school.files.map((file) => (uploaded[file.sha256] ?? loaded[file.sha256])?.source).find(Boolean);
+  useEffect(() => {
+    const controller = new AbortController();
+    if (studentMode || workbookSource || !templateWorkbook || !preparedHtmlDigest(templateWorkbook)) {
+      setCheckingTemplate(false);
+      return;
+    }
+    setCheckingTemplate(true);
+    void loadPreparedSource(templateWorkbook, controller.signal).then((source) => {
+      if (!controller.signal.aborted) setStoredTemplate(source);
+    }).catch(() => {}).finally(() => {
+      if (!controller.signal.aborted) setCheckingTemplate(false);
+    });
+    return () => controller.abort();
+  }, [studentMode, templateWorkbook, workbookSource]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -107,7 +126,7 @@ export function IndividualReports({ selection, uploaded, matchedWorkbook, studen
   const focusRows = [...needCounts.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label))
     .slice(0, 5).map(({ label, count }) => [label, count + (count === 1 ? " learner" : " learners")]);
 
-  const source = openedTemplate ?? workbooks.find((entry) => entry.source)?.source;
+  const source = openedTemplate ?? workbookSource ?? storedTemplate;
   const expectsTemplate = !studentMode && Boolean(preparedHtmlDigest(selection)) && school.files.length > 0;
 
   async function openTemplate(file?: File) {
@@ -316,7 +335,7 @@ export function IndividualReports({ selection, uploaded, matchedWorkbook, studen
       {exportError && <p role="alert" className="showcase-error">{exportError}</p>}
       {expectsTemplate && !source && <section className="showcase-card">
         <h2>Prepared HTML report</h2>
-        {pending ? <p role="status">Checking for the prepared report…</p> : <>
+        {checkingTemplate ? <p role="status">Checking for the prepared report…</p> : <>
           <p className="showcase-muted">The prepared report data isn’t available from this server. You can use the workbook view below or import the supplied source data into the Zayd report.</p>
           <div className="showcase-roster-filters"><label>Import prepared report data
             <input type="file" accept=".html,.htm,text/html" disabled={openingTemplate} onChange={(event) => {
@@ -340,14 +359,14 @@ export function IndividualReports({ selection, uploaded, matchedWorkbook, studen
           </select>
         </label></div>
       </section>}
-      {!studentMode && !source?.math && !(expectsTemplate && pending) && classes.length > 0 && <div className="showcase-roster-filters showcase-class-filter">
+      {!studentMode && !source?.math && !(expectsTemplate && checkingTemplate) && classes.length > 0 && <div className="showcase-roster-filters showcase-class-filter">
         <label>Class <select value={classFilter} onChange={(event) => setClassFilter(event.target.value)}>
           <option value="">All classes</option>{classes.map((item) => <option key={item}>{item}</option>)}
         </select></label>
       </div>}
       {!studentMode && source?.math
         ? <MathReport source={source.math} section={params.get("section")} school={school.name} grade={grade} onChange={changeSection} />
-        : expectsTemplate && pending
+        : expectsTemplate && checkingTemplate
         ? null
         : studentMode && !active
         ? <section className="showcase-card">
