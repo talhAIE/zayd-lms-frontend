@@ -4,6 +4,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/zayd-logo.png";
 import { ReportSections, type ReportSection } from "./ReportSections";
+import { SchoolTemplate } from "./SchoolTemplate";
 import { ReportFilters } from "./ReportFilters";
 import { loadStudentWorkbook, type StudentWorkbook } from "./preparedStudents";
 import type { DetailBlock } from "./detailPdf";
@@ -110,6 +111,13 @@ export function IndividualReports({ selection, uploaded, matchedWorkbook, studen
     return [name, String(members.length), ...counts.map(String)];
   });
   const classHeaders = ["Class", "Learners", ...bandLabels];
+  const visibleClassRows = classFilter ? classRows.filter(([name]) => name === classFilter) : classRows;
+  const workbookRows = workbooks.flatMap(({ workbook, students }) => {
+    const group = classFilter ? students.filter((learner) => learner.section === classFilter) : students;
+    if (!group.length) return [];
+    return [[workbook.name, String(group.length), ...bandLabels.map((_, index) =>
+      String(group.filter(({ placement }) => placementBand(placement) === index).length))]];
+  });
   const progressMeasures = ["Phonemic awareness", "Letter naming", "Letter-sound mapping", "CVC decoding", "Digraphs", "Listening comprehension", "Placement"];
   const schoolProgressHeaders = ["Student", "Phonemic /25", "Letters/min", "Sounds /15", "CVC /10", "Digraphs /10", "Listening /8", "Placement"];
   const progressRows = inClass.flatMap(({ learner }) => learner.progress?.length ? [[learner.label,
@@ -218,8 +226,22 @@ export function IndividualReports({ selection, uploaded, matchedWorkbook, studen
       <p className="showcase-caption showcase-muted">This uses the HTML report’s roster and the follow-up placement where the source provides one.</p>
     </section>}</> },
     { id: "classes", label: "Class Results", content: <section className="showcase-card"><h2>Class results</h2>
-      {classRows.length ? <ReportTable headers={classHeaders} rows={classFilter ? classRows.filter(([name]) => name === classFilter) : classRows} />
+      {visibleClassRows.length ? school.id === "khalidiya" ?
+        <div className="showcase-comparison">{visibleClassRows.map(([name, size, ...counts]) => (
+          <div key={name} className="showcase-school">
+            <div className="showcase-school-name"><strong>{name}</strong><span>{size} learners</span></div>
+            <div className="showcase-bar" aria-hidden="true">{counts.map((count, index) =>
+              <span key={bandLabels[index]} style={{ width: Number(count) / Number(size) * 100 + "%", background: bandColors[index] }} />)}</div>
+            <div className="showcase-band-counts">{counts.map((count, index) =>
+              <span key={bandLabels[index]} title={bandLabels[index]}><i style={{ background: bandColors[index] }} /><span className="sr-only">{bandLabels[index]}: </span>{count}</span>)}</div>
+          </div>
+        ))}</div>
+        : <ReportTable headers={classHeaders} rows={visibleClassRows} />
         : <p role="status">{pending ? "Loading class results…" : "No class results are available for this selection."}</p>}
+      {school.id === "fayhaa" && workbookRows.length > 0 && <>
+        <h3 className="showcase-workbook-heading">Workbook groups</h3>
+        <ReportTable headers={["Score sheet", ...classHeaders.slice(1)]} rows={workbookRows} />
+      </>}
     </section> },
     { id: "skills", label: "Skills & Tasks", content: <>
       <section className="showcase-card"><h2>School skill averages</h2>
@@ -286,12 +308,14 @@ export function IndividualReports({ selection, uploaded, matchedWorkbook, studen
           </select>
         </label></div>
       </section>}
-      {!studentMode && classes.length > 0 && <div className="showcase-roster-filters showcase-class-filter">
+      {!studentMode && !source && classes.length > 0 && <div className="showcase-roster-filters showcase-class-filter">
         <label>Class <select value={classFilter} onChange={(event) => setClassFilter(event.target.value)}>
           <option value="">All classes</option>{classes.map((item) => <option key={item}>{item}</option>)}
         </select></label>
       </div>}
-      {studentMode && !active
+      {!studentMode && source
+        ? <SchoolTemplate source={source.template} section={params.get("section") ?? "overview"} school={school.name} cohort={cohort} />
+        : studentMode && !active
         ? <section className="showcase-card">
           <p role="status">{pending && student ? "Loading student report…" : "Choose a learner to view their individual results."}</p>
           <Link className="showcase-report-link" to={schoolUrl + "&section=students"}>Open student roster</Link>

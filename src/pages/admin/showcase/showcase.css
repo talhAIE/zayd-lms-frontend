@@ -313,3 +313,21 @@
 .showcase-placement-stats strong { font-size: 1.45rem; line-height: 1; }
 .showcase-placement-stats span { grid-column: 2; font-size: .82rem; color: var(--report-muted); }
 .showcase-source-notes { margin: 12px 0 0 18px; list-style: disc; color: var(--report-muted); }
+.showcase-template {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--report-line);
+  border-radius: 14px;
+  background: #fff;
+}
+.showcase-template iframe {
+  display: block;
+  width: 100%;
+  height: clamp(560px, 82vh, 1000px);
+  border: 0;
+}
+.showcase-template-status:not(:empty) {
+  padding: 8px 14px;
+  color: var(--report-muted);
+}
+.showcase-workbook-heading { margin-top: 20px; }
