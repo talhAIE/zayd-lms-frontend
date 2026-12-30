@@ -1,5 +1,5 @@
 import { readStudents, type StudentResult } from "./readStudents";
-import type { Workbook } from "./reportData";
+import type { Selection, Workbook } from "./reportData";
 
 export type StudentWorkbook = {
   workbook: Workbook;
@@ -59,14 +59,26 @@ const preparedHtmlDigests: Record<string, string> = {
   "forqan-math-2": "c77690076c1b86544a190e3d967a135fedfdd0adbda8a6295f68875dfc91d1f5",
 };
 
-async function verifyPreparedHtml(response: Response, workbook: Workbook) {
-  const key = workbook.school + "-" + workbook.subject;
-  const expected = preparedHtmlDigests[key + "-" + workbook.grade] ?? preparedHtmlDigests[key];
-  if (!expected || !response.ok || !response.headers.get("content-type")?.includes("text/plain")) return "";
-  const bytes = await response.arrayBuffer();
+export function preparedHtmlDigest(selection: Selection) {
+  const key = selection.school + "-" + selection.subject;
+  return preparedHtmlDigests[key + "-" + selection.grade] ?? preparedHtmlDigests[key];
+}
+
+async function verifyPreparedHtml(bytes: ArrayBuffer, selection: Selection) {
+  const expected = preparedHtmlDigest(selection);
+  if (!expected) return "";
   const digest = await crypto.subtle.digest("SHA-256", bytes);
   const actual = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
   return actual === expected ? new TextDecoder().decode(bytes) : "";
+}
+
+export async function openPreparedHtml(file: File, workbook: Workbook) {
+  if (file.size > 5 * 1024 * 1024) throw Error("Choose the supplied HTML report.");
+  const html = await verifyPreparedHtml(await file.arrayBuffer(), workbook);
+  if (!html) throw Error("This HTML file does not match the selected school, grade, and subject.");
+  const { source } = parsePreparedHtml(html, workbook, []);
+  if (!source) throw Error("The selected HTML report has no assessment data.");
+  return source;
 }
 
 function normalize(name: string) {
@@ -194,7 +206,8 @@ export async function loadStudentWorkbook(workbook: Workbook, signal: AbortSigna
       return response.arrayBuffer();
     }),
     fetch(base + "/report", { headers, signal, cache: "no-store" })
-      .then((response) => verifyPreparedHtml(response, workbook)).catch(() => ""),
+      .then(async (response) => response.ok && response.headers.get("content-type")?.includes("text/plain")
+        ? verifyPreparedHtml(await response.arrayBuffer(), workbook) : "").catch(() => ""),
   ]);
   if (signal.aborted || token !== localStorage.getItem("accessToken")) throw Error("Session changed");
   const source = await readStudents(bytes, workbook);
