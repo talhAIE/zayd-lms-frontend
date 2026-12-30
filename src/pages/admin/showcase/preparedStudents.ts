@@ -6,7 +6,6 @@ export type StudentWorkbook = {
   students: StudentResult[];
   benchmarkRows: [string, string][];
   source?: {
-    html: string;
     progress: boolean;
     notes: string[];
     checks: [string, string][];
@@ -114,7 +113,6 @@ function parsePreparedHtml(html: string, workbook: Workbook, students: StudentRe
   return {
     benchmarkRows,
     source: {
-      html,
       progress: /const VIEWS\s*=\s*\[[^\]]*['"]progress['"]/.test(html),
       notes: report.notes ?? [],
       checks: report.checks ?? [],

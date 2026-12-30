@@ -31,15 +31,3 @@ export function ReportSections({ tabs, active, onChange }: {
       aria-labelledby={id + "-" + selected.id} tabIndex={0}>{selected.content}</div>
   </>;
 }
-
-export function PreparedReportFrame({ source }: { source: string }) {
-  const document = new DOMParser().parseFromString(source, "text/html");
-  document.querySelectorAll("base, iframe, frame, object, embed, link, meta[http-equiv]").forEach((node) => node.remove());
-  document.querySelectorAll("a[href]:not([href^='#']), area[href]").forEach((node) => node.removeAttribute("href"));
-  const csp = document.createElement("meta");
-  csp.httpEquiv = "Content-Security-Policy";
-  csp.content = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; form-action 'none'; base-uri 'none'";
-  document.head.prepend(csp);
-  return <iframe className="showcase-source-frame" title="Original prepared assessment report"
-    sandbox="allow-scripts" referrerPolicy="no-referrer" srcDoc={"<!doctype html>" + document.documentElement.outerHTML} />;
-}

@@ -26,16 +26,41 @@ export async function saveDetailPdf(report: DetailReport) {
   }
   const pages: HTMLElement[] = [];
   const contents: HTMLElement[] = [];
+  const [summary, ...remainingBlocks] = report.blocks;
+  const highlightCount = report.kind === "School report" ? 4 : 2;
+  const highlights = (summary?.rows ?? []).slice(0, highlightCount);
+  const highlightSummary = highlights.length > 0 && highlights.every((row) => row.length === 2 && row[1].length <= 96);
+  const blocks = highlightSummary
+    ? [{ ...summary, rows: summary.rows.slice(highlights.length) }, ...remainingBlocks]
+    : report.blocks;
+
   function newPage() {
     const page = element("article", stage);
+    const firstPage = pages.length === 0;
+    if (!firstPage) page.className = "showcase-pdf-continuation";
     const header = element("header", page);
+    const badge = element("div", header);
+    badge.className = "showcase-pdf-brand";
     const image = document.createElement("img");
     image.src = logo;
     image.alt = "Zayd";
-    header.append(image);
-    element("p", header, report.kind);
+    badge.append(image);
+    const subtitle = firstPage && highlightSummary && highlights.length === summary.rows.length
+      ? report.kind + " / " + summary.title : report.kind;
+    element("p", header, subtitle).className = "showcase-pdf-kicker";
     element("h1", header, report.title);
     element("p", header, report.subtitle);
+    if (firstPage && highlightSummary) {
+      const cards = element("div", page);
+      cards.className = "showcase-pdf-highlights";
+      for (const [label, value] of highlights) {
+        const card = element("div", cards);
+        const result = element("strong", card, value);
+        result.dir = "auto";
+        if (value.length > 14) result.className = "showcase-pdf-highlight-text";
+        element("span", card, label);
+      }
+    }
     const body = element("main", page);
     pages.push(page);
     contents.push(body);
@@ -46,10 +71,11 @@ export async function saveDetailPdf(report: DetailReport) {
     await document.fonts.ready;
     let body = newPage();
     const contentLimit = (content: HTMLElement) => 1123 - content.offsetTop - 66;
-    for (const block of report.blocks) {
+    for (const block of blocks) {
       if (!block.rows.length) continue;
       function openSection(continued: boolean) {
         const section = element("section", body);
+        if (block.title === "Scoring reference") section.className = "showcase-pdf-reference";
         element("h2", section, continued ? block.title + " (continued)" : block.title);
         const table = element("table", section);
         if (block.headers) {
@@ -83,8 +109,12 @@ export async function saveDetailPdf(report: DetailReport) {
         content.style.transform = "scale(" + scale + ")";
         content.style.width = "calc(100% / " + scale + ")";
       }
-      const footer = element("footer", page, "ZAYD  /  " + report.kind + "       " + (index + 1) + " / " + pages.length);
+      const footer = element("footer", page);
       footer.className = "showcase-pdf-footer";
+      const footerLabel = element("div", footer);
+      element("strong", footerLabel, "ZAYD");
+      element("span", footerLabel, report.kind);
+      element("span", footer, (index + 1) + " / " + pages.length);
       const canvas = await html2canvas(page, { scale: 2, backgroundColor: "#ffffff", logging: false });
       if (index) pdf.addPage();
       pdf.addImage(canvas.toDataURL("image/jpeg", .95), "JPEG", 0, 0, 210, 297);

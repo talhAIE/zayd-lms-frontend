@@ -186,18 +186,82 @@
   color: #102643;
   font: 15px/1.45 Outfit, Arial, sans-serif;
 }
-.showcase-pdf-stage header { min-height: 148px; padding: 23px 132px 24px 42px; background: #102643; color: white; }
-.showcase-pdf-stage header img { position: absolute; width: 72px; height: 80px; top: 25px; right: 42px; object-fit: contain; padding: 9px; background: white; border-radius: 10px; }
-.showcase-pdf-stage header h1 { font-size: 35px; font-weight: 700; line-height: 1.1; margin: 5px 0 8px; }
-.showcase-pdf-stage header p:first-of-type { color: #a6ede5; font-weight: 650; }
-.showcase-pdf-stage main { padding: 22px 42px 0; }
-.showcase-pdf-stage section { margin-bottom: 18px; }
-.showcase-pdf-stage h2 { font-size: 21px; font-weight: 650; margin: 0 0 7px; }
+.showcase-pdf-stage header {
+  position: relative;
+  min-height: 200px;
+  padding: 33px 180px 40px 56px;
+  background: linear-gradient(141deg, #102643 0%, #102643 77%, #1a3d68 77%, #1a3d68 89%, #215183 89%, #215183 100%);
+  color: #fff;
+}
+.showcase-pdf-stage .showcase-pdf-brand {
+  position: absolute;
+  top: 41px;
+  right: 56px;
+  width: 108px;
+  height: 112px;
+  padding: 14px;
+  background: #fff;
+  border-radius: 13px;
+}
+.showcase-pdf-stage .showcase-pdf-brand img { width: 100%; height: 100%; object-fit: contain; }
+.showcase-pdf-stage header h1 { font-size: 37px; font-weight: 700; line-height: 1.13; margin: 14px 0 10px; overflow-wrap: anywhere; }
+.showcase-pdf-stage header p { color: #dceaff; }
+.showcase-pdf-stage header .showcase-pdf-kicker {
+  width: fit-content;
+  padding-top: 14px;
+  color: #a6ede5;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+  background: linear-gradient(#42d3c5, #42d3c5) left top / 33px 4px no-repeat;
+}
+.showcase-pdf-stage .showcase-pdf-continuation header { min-height: 154px; padding-block: 24px; }
+.showcase-pdf-stage .showcase-pdf-continuation .showcase-pdf-brand { width: 78px; height: 84px; top: 28px; padding: 9px; }
+.showcase-pdf-stage .showcase-pdf-continuation header h1 { font-size: 30px; margin-top: 8px; }
+.showcase-pdf-stage .showcase-pdf-highlights {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 13px;
+  margin: -19px 56px 0;
+}
+.showcase-pdf-stage .showcase-pdf-highlights > div {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px 11px;
+  background: white;
+  border: 1px solid #d2e1f1;
+  border-radius: 11px;
+}
+.showcase-pdf-stage .showcase-pdf-highlights strong {
+  display: block;
+  font-size: 28px;
+  line-height: 1.12;
+  color: #065ff0;
+  overflow-wrap: anywhere;
+}
+.showcase-pdf-stage .showcase-pdf-highlights > div:nth-child(3n) strong { color: #087d76; }
+.showcase-pdf-stage .showcase-pdf-highlights .showcase-pdf-highlight-text { font-size: 17px; line-height: 1.25; }
+.showcase-pdf-stage .showcase-pdf-highlights span { display: block; margin-top: 5px; color: #465b74; font-size: 12px; }
+.showcase-pdf-stage main { padding: 23px 56px 0; }
+.showcase-pdf-stage section {
+  margin-bottom: 17px;
+  padding: 13px 15px;
+  border: 1px solid #d2e1f1;
+  border-radius: 11px;
+  background: #fff;
+}
+.showcase-pdf-stage .showcase-pdf-reference { background: #f1f9f8; }
+.showcase-pdf-stage h2 { font-size: 20px; font-weight: 700; margin: 0 0 8px; }
 .showcase-pdf-stage table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-.showcase-pdf-stage thead { background: #eaf3ff; }
-.showcase-pdf-stage th, .showcase-pdf-stage td { padding: 7px 10px; text-align: start; border-bottom: 1px solid #dce6f0; overflow-wrap: anywhere; white-space: pre-line; vertical-align: top; }
+.showcase-pdf-stage thead { background: #edf4fd; }
+.showcase-pdf-stage th, .showcase-pdf-stage td { padding: 7px 8px; text-align: start; border-bottom: 1px solid #dce6f0; overflow-wrap: anywhere; white-space: pre-line; vertical-align: top; }
+.showcase-pdf-stage tr:last-child td { border-bottom: 0; }
+.showcase-pdf-stage th { color: #465b74; font-size: 12px; }
 .showcase-pdf-stage td:first-child { font-weight: 600; }
-.showcase-pdf-stage .showcase-pdf-footer { position: absolute; bottom: 23px; left: 42px; right: 42px; padding-top: 8px; border-top: 1px solid #dce6f0; color: #465b74; font-size: 12px; }
+.showcase-pdf-stage .showcase-pdf-footer { position: absolute; bottom: 23px; left: 56px; right: 56px; display: flex; justify-content: space-between; padding-top: 8px; border-top: 1px solid #dce6f0; color: #465b74; font-size: 11px; }
+.showcase-pdf-stage .showcase-pdf-footer strong { margin-right: 14px; color: #065ff0; }
 .showcase-section-tabs {
   display: flex;
   align-items: stretch;
@@ -248,5 +312,4 @@
 .showcase-placement-stats i { width: 9px; height: 9px; border-radius: 50%; }
 .showcase-placement-stats strong { font-size: 1.45rem; line-height: 1; }
 .showcase-placement-stats span { grid-column: 2; font-size: .82rem; color: var(--report-muted); }
-.showcase-source-frame { width: 100%; min-height: 760px; margin-top: 14px; border: 1px solid var(--report-line); border-radius: 12px; }
 .showcase-source-notes { margin: 12px 0 0 18px; list-style: disc; color: var(--report-muted); }

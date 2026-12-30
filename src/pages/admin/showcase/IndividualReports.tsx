@@ -3,7 +3,7 @@ import { ArrowLeft, Download, FileSpreadsheet } from "lucide-react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/zayd-logo.png";
-import { PreparedReportFrame, ReportSections, type ReportSection } from "./ReportSections";
+import { ReportSections, type ReportSection } from "./ReportSections";
 import { ReportFilters } from "./ReportFilters";
 import { loadStudentWorkbook, type StudentWorkbook } from "./preparedStudents";
 import type { DetailBlock } from "./detailPdf";
@@ -242,11 +242,6 @@ export function IndividualReports({ selection, uploaded, matchedWorkbook, studen
       {!notes && !focusRows.length && !source?.drills.length && <p>No school-wide support priorities were recorded for this selection.</p>}
     </section> },
     { id: "scoring", label: "Scoring Reference", content: scoring },
-    ...(source ? [{ id: "source", label: "Original Report", content: <section className="showcase-card">
-      <h2>Original prepared report</h2>
-      <p className="showcase-muted">This source includes its own class, student, and support views. The School Report tabs above use the selected grade and class.</p>
-      <PreparedReportFrame source={source.html} />
-    </section> }] : []),
   ];
 
   const studentTabs: ReportSection[] = active ? [
