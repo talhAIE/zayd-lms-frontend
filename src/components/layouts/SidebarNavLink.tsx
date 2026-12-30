@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { PiSquaresFourFill, PiBookOpenBold, PiTrophyBold, PiChartBarBold, PiHeadsetBold } from "react-icons/pi";
+import { PiSquaresFourFill, PiBookOpenBold, PiTrophyBold, PiChartBarBold, PiHeadsetBold, PiFileTextBold } from "react-icons/pi";
 
 const icons = {
   Dashboard: PiSquaresFourFill,
@@ -7,12 +7,14 @@ const icons = {
   Achievements: PiTrophyBold,
   Leaderboard: PiChartBarBold,
   Support: PiHeadsetBold,
+  Reports: PiFileTextBold,
 };
-export type SidebarLabel = keyof typeof icons;
+export type SidebarLabel = Exclude<keyof typeof icons, "Reports">;
+export type DashboardSidebarLabel = keyof typeof icons;
 
 export function SidebarNavLink({ to, label, active, collapsed = false, onClick }: {
   to: string;
-  label: SidebarLabel;
+  label: DashboardSidebarLabel;
   active: boolean;
   collapsed?: boolean;
   onClick?: () => void;
