@@ -9,3 +9,7 @@ export function isDirectoryAdmin(role?: string): boolean {
     role?.toLowerCase() as (typeof directoryAdminRoles)[number],
   );
 }
+
+export function canViewShowcaseReports(role?: string): boolean {
+  return role?.toLowerCase() === "zayd_super_admin";
+}

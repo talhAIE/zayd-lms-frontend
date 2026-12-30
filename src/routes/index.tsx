@@ -1,6 +1,7 @@
 import AdaptivePage from '@/pages/student/adaptive-learning/AdaptivePage';
 import OnboardingPage from "@/pages/public/OnboardingPage";
 import { Routes, Route, Navigate, Outlet } from "react-router-dom";
+import { lazy, Suspense } from "react";
 import { useAppSelector } from "@/redux/hooks";
 
 // Layouts
@@ -46,7 +47,7 @@ import Chat from "@/pages/student/ChatPage";
 // Teacher Pages
 import TeacherDashboard from "@/pages/teacher/dashboard";
 import AdminDashboard, { AdminStudentProfile } from "@/pages/admin/AdminDashboard";
-import { isDirectoryAdmin } from "@/utils/adminRoles";
+import { canViewShowcaseReports, isDirectoryAdmin } from "@/utils/adminRoles";
 import StudentProfile from "@/pages/teacher/student-profile";
 
 // Auth Pages
@@ -56,6 +57,8 @@ import Leaderboard from "@/pages/student/Leaderboard";
 
 import Rewards from "@/pages/student/Rewards";
 import Support from "@/pages/student/support";
+
+const ShowcaseReports = lazy(() => import("@/pages/admin/showcase/ShowcaseReports"));
 
 const AppRoutes = () => {
   const { user, isAuthenticated } = useAppSelector((state) => state.auth);
@@ -74,9 +77,10 @@ const AppRoutes = () => {
     );
   };
 
-  const AdminRoute = ({ children }: { children: JSX.Element }) => {
+  const AdminRoute = ({ children, showcase = false }: { children: JSX.Element; showcase?: boolean }) => {
     if (!isAuthenticated) return <Navigate to="/login" replace />;
     if (!isDirectoryAdmin(user?.role)) return <Navigate to="/home" replace />;
+    if (showcase && !canViewShowcaseReports(user?.role)) return <Navigate to="/admin/dashboard" replace />;
     return <TeacherLayout portal="admin">{children}</TeacherLayout>;
   };
 
@@ -88,6 +92,7 @@ const AppRoutes = () => {
       <Route path="/home" element={<HomeRedirect />} />
       <Route path="/admin/login" element={<Navigate to="/login" replace />} />
       <Route path="/admin/dashboard" element={<AdminRoute><AdminDashboard /></AdminRoute>} />
+      <Route path="/admin/reports/*" element={<AdminRoute showcase><Suspense fallback={<p role="status">Loading reports…</p>}><ShowcaseReports /></Suspense></AdminRoute>} />
       <Route path="/admin/students/:studentId" element={<AdminRoute><AdminStudentProfile /></AdminRoute>} />
       <Route path="/chinese" element={<MainChinese />} />
       <Route path="/onboarding" element={<OnboardingPage />} />
