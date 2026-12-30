@@ -4,9 +4,9 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/zayd-logo.png";
 import { ReportSections, type ReportSection } from "./ReportSections";
-import { SchoolTemplate } from "./SchoolTemplate";
+import { MathReport } from "./MathReport";
 import { ReportFilters } from "./ReportFilters";
-import { loadStudentWorkbook, type StudentWorkbook } from "./preparedStudents";
+import { loadStudentWorkbook, openPreparedHtml, preparedHtmlDigest, type StudentWorkbook } from "./preparedStudents";
 import type { DetailBlock } from "./detailPdf";
 import {
   average, bandColors, bandLabels, benchmarkHighlights, buildReport, reportNotes, reportUrl, subjectName, sum,
@@ -55,6 +55,9 @@ export function IndividualReports({ selection, uploaded, matchedWorkbook, studen
   const [search, setSearch] = useState("");
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState("");
+  const [openedTemplate, setOpenedTemplate] = useState<StudentWorkbook["source"]>();
+  const [openingTemplate, setOpeningTemplate] = useState(false);
+  const [templateError, setTemplateError] = useState("");
   const schoolUrl = reportUrl(selection, "school");
   const cohort = "Grade " + selection.grade + " · " + subjectName(selection.subject);
   const { school: schoolId, grade, subject } = selection;
@@ -104,7 +107,21 @@ export function IndividualReports({ selection, uploaded, matchedWorkbook, studen
   const focusRows = [...needCounts.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label))
     .slice(0, 5).map(({ label, count }) => [label, count + (count === 1 ? " learner" : " learners")]);
 
-  const source = workbooks.find((entry) => entry.source)?.source;
+  const source = openedTemplate ?? workbooks.find((entry) => entry.source)?.source;
+  const expectsTemplate = !studentMode && Boolean(preparedHtmlDigest(selection)) && school.files.length > 0;
+
+  async function openTemplate(file?: File) {
+    if (!file || openingTemplate || !school.files[0]) return;
+    setOpeningTemplate(true);
+    setTemplateError("");
+    try {
+      setOpenedTemplate(await openPreparedHtml(file, school.files[0]));
+    } catch (error) {
+      setTemplateError(error instanceof Error ? error.message : "The prepared HTML report could not be opened.");
+    } finally {
+      setOpeningTemplate(false);
+    }
+  }
   const classRows = classes.map((name) => {
     const members = learners.filter(({ learner }) => learner.section === name);
     const counts = bandLabels.map((_, i) => members.filter(({ learner }) => placementBand(learner.placement) === i).length);
@@ -297,6 +314,21 @@ export function IndividualReports({ selection, uploaded, matchedWorkbook, studen
         </Button>}
       </div>
       {exportError && <p role="alert" className="showcase-error">{exportError}</p>}
+      {expectsTemplate && !source && <section className="showcase-card">
+        <h2>Prepared HTML report</h2>
+        {pending ? <p role="status">Checking for the prepared report…</p> : <>
+          <p className="showcase-muted">The prepared report data isn’t available from this server. You can use the workbook view below or import the supplied source data into the Zayd report.</p>
+          <div className="showcase-roster-filters"><label>Import prepared report data
+            <input type="file" accept=".html,.htm,text/html" disabled={openingTemplate} onChange={(event) => {
+              const file = event.currentTarget.files?.[0];
+              event.currentTarget.value = "";
+              void openTemplate(file);
+            }} />
+          </label></div>
+          {openingTemplate && <p role="status">Checking the selected HTML report…</p>}
+          {templateError && <p role="alert" className="showcase-error">{templateError}</p>}
+        </>}
+      </section>}
       {studentMode && learners.length > 0 && <section className="showcase-card showcase-report-filters">
         <div className="showcase-roster-filters"><label>Student
           <select value={active?.key ?? ""} onChange={(event) => {
@@ -308,13 +340,15 @@ export function IndividualReports({ selection, uploaded, matchedWorkbook, studen
           </select>
         </label></div>
       </section>}
-      {!studentMode && !source && classes.length > 0 && <div className="showcase-roster-filters showcase-class-filter">
+      {!studentMode && !source?.math && !(expectsTemplate && pending) && classes.length > 0 && <div className="showcase-roster-filters showcase-class-filter">
         <label>Class <select value={classFilter} onChange={(event) => setClassFilter(event.target.value)}>
           <option value="">All classes</option>{classes.map((item) => <option key={item}>{item}</option>)}
         </select></label>
       </div>}
-      {!studentMode && source
-        ? <SchoolTemplate source={source.template} section={params.get("section") ?? "overview"} school={school.name} cohort={cohort} />
+      {!studentMode && source?.math
+        ? <MathReport source={source.math} section={params.get("section")} school={school.name} grade={grade} onChange={changeSection} />
+        : expectsTemplate && pending
+        ? null
         : studentMode && !active
         ? <section className="showcase-card">
           <p role="status">{pending && student ? "Loading student report…" : "Choose a learner to view their individual results."}</p>
