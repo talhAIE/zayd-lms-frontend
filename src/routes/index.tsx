@@ -1,4 +1,5 @@
 import AdaptivePage from '@/pages/student/adaptive-learning/AdaptivePage';
+import { lazy, Suspense } from "react";
 import OnboardingPage from "@/pages/public/OnboardingPage";
 import { Routes, Route, Navigate, Outlet } from "react-router-dom";
 import { useAppSelector } from "@/redux/hooks";
@@ -58,6 +59,8 @@ import Leaderboard from "@/pages/student/Leaderboard";
 import Rewards from "@/pages/student/Rewards";
 import Support from "@/pages/student/support";
 
+const StepLandingPage = lazy(() => import("@/pages/public/step/StepLandingPage"));
+
 const AppRoutes = () => {
   const { user, isAuthenticated } = useAppSelector((state) => state.auth);
 
@@ -86,6 +89,7 @@ const AppRoutes = () => {
     <Routes>
       <Route path="/reading-demo" element={<PublicReadingPage />} />
       {/* Public Routes */}
+      <Route path="/step" element={<Suspense fallback={<div className="min-h-screen bg-[#f3f9f4]" aria-label="جاري تحميل واحة STEP" />}><StepLandingPage /></Suspense>} />
       <Route path="/" element={isAuthenticated && isDirectoryAdmin(user?.role) ? <Navigate to="/admin/dashboard" replace /> : <Main />} />
       <Route path="/home" element={<HomeRedirect />} />
       <Route path="/admin/login" element={<Navigate to="/login" replace />} />
