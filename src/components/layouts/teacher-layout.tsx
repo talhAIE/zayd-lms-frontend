@@ -11,8 +11,8 @@ import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { logout } from "@/redux/slices/authSlice";
 import { toast } from "sonner";
 import StudentReportModal from "../ui/StudentReportModal";
-import { SidebarNavLink, type DashboardSidebarLabel } from "./SidebarNavLink";
-import { canViewShowcaseReports, isDirectoryAdmin } from "@/utils/adminRoles";
+import { SidebarNavLink, type SidebarLabel } from "./SidebarNavLink";
+import { isDirectoryAdmin, isZaydSuperAdmin } from "@/utils/adminRoles";
 // import {
 //   DropdownMenu,
 //   DropdownMenuContent,
@@ -62,8 +62,6 @@ export function TeacherLayout({ children, portal = "teacher" }: TeacherLayoutPro
   let formattedTitle;
   if (location.pathname.startsWith("/teacher/student-profile/")) {
     formattedTitle = "Student Profile";
-  } else if (location.pathname.startsWith("/admin/reports")) {
-    formattedTitle = "Reports";
   } else {
     formattedTitle = decodeAndFormatTitle(lastSegment).split(":")[0];
   }
@@ -77,7 +75,7 @@ export function TeacherLayout({ children, portal = "teacher" }: TeacherLayoutPro
   }, [isAuthenticated, user, navigate, portal]);
 
   const isActive = (path: string) => {
-    return location.pathname === path || location.pathname.startsWith(path + "/");
+    return location.pathname === path;
   };
 
   const handleLogout = async () => {
@@ -94,10 +92,10 @@ export function TeacherLayout({ children, portal = "teacher" }: TeacherLayoutPro
     setIsReportModalOpen(false);
   };
 
-  const sidebarItems: { path: string; label: DashboardSidebarLabel }[] = [
+  const sidebarItems: { path: string; label: SidebarLabel | "Reports" }[] = [
     { path: portal === "admin" ? "/admin/dashboard" : "/teacher/dashboard", label: "Dashboard" },
   ];
-  if (portal === "admin" && canViewShowcaseReports(user?.role)) {
+  if (portal === "admin" && isZaydSuperAdmin(user?.role)) {
     sidebarItems.push({ path: "/admin/reports", label: "Reports" });
   }
 

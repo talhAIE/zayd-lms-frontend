@@ -10,11 +10,10 @@ const icons = {
   Reports: PiFileTextBold,
 };
 export type SidebarLabel = Exclude<keyof typeof icons, "Reports">;
-export type DashboardSidebarLabel = keyof typeof icons;
 
 export function SidebarNavLink({ to, label, active, collapsed = false, onClick }: {
   to: string;
-  label: DashboardSidebarLabel;
+  label: keyof typeof icons;
   active: boolean;
   collapsed?: boolean;
   onClick?: () => void;
