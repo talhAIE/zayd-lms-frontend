@@ -10,6 +10,6 @@ export function isDirectoryAdmin(role?: string): boolean {
   );
 }
 
-export function canViewShowcaseReports(role?: string): boolean {
+export function isZaydSuperAdmin(role?: string): boolean {
   return role?.toLowerCase() === "zayd_super_admin";
 }
