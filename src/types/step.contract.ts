@@ -163,4 +163,5 @@ export interface StepSubmitRequest {
 }
 export interface StepCoursesView {
   courses: StepCourseSummary[];
+  enrollmentPreviewAllowed?: false;
 }

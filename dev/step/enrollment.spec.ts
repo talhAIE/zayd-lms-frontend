@@ -6,13 +6,26 @@ const english = 'Please contact the school administration to enroll in the cours
 const arabic = 'يرجي التواصل مع ادارة المدرسة للالتحاق بالدورة او عبر واتساب على الرقم 0530531170';
 const lockedName = 'STEP — enrollment required';
 
-async function setup(page: Page, schoolCategory: string, grade: string | number | null, region = 'ROW') {
+async function setup(page: Page, schoolCategory: string, grade: string | number | null, region = 'ROW', schoolName?: string) {
   const state = await mock(page);
   state.empty = true;
   await page.addInitScript(profile => {
     localStorage.setItem('AiTutorUser', JSON.stringify(profile));
-  }, {...user, schoolCategory, grade, region});
+  }, {...user, schoolCategory, grade, region, schoolName});
   return state;
+}
+
+for (const enrolled of [false, true]) {
+  test(`Mawhoob Tech hides STEP with enrollment set to ${enrolled}`, async ({page}) => {
+    const state = await setup(page, 'Saudi', '10', 'ROW', 'Mawhoob Tech School');
+    state.empty = !enrolled;
+    await page.goto('/student/step/courses/step');
+    await expect(page).toHaveURL(/\/student\/courses$/);
+    await expect(page.getByText('Existing English course', {exact:true})).toBeVisible();
+    await expect(page.getByRole('button', {name: lockedName, exact:true})).toHaveCount(0);
+    await expect(page.getByRole('link', {name:'Open STEP', exact:true})).toHaveCount(0);
+    expect(state.requests.filter(request => request.path.startsWith('/step/'))).toEqual([]);
+  });
 }
 
 for (const school of ['Saudi', 'American']) for (const grade of [10, 11, 12]) {
@@ -41,6 +54,17 @@ for (const school of ['Saudi', 'American']) for (const grade of [10, 11, 12]) {
     await expect(page).toHaveURL(/\/student\/courses$/);
   });
 }
+
+test('server school exclusion hides the preview if the saved profile lacks a school name', async ({page}) => {
+  await setup(page, 'Saudi', '10');
+  await page.route('**/api/v1/step/courses', route => route.fulfill({
+    json: {status: true, data: {courses: [], enrollmentPreviewAllowed: false}},
+  }));
+  await page.goto('/student/courses');
+  await expect(page.getByText('Existing English course', {exact:true})).toBeVisible();
+  await expect(page.getByText('Loading courses...', {exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button', {name: lockedName, exact:true})).toHaveCount(0);
+});
 
 test('American 2025 and grade label formatting support keyboard opening', async ({page}) => {
   await setup(page, ' American-2025 ', 'Grade 11');

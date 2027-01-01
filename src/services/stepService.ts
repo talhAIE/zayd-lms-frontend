@@ -78,7 +78,7 @@ async function request<T>(
 const id = encodeURIComponent;
 // STEP-owned transport; all reads and mutations share the account/lifetime guard.
 export const stepService = {
-  courses: async (owner: StepOwner, signal: AbortSignal) => {
+  courses: async (owner: StepOwner, signal: AbortSignal): Promise<StepCoursesView> => {
     try {
       const value = await request<StepCoursesView>(owner, signal, {
         url: "/step/courses",

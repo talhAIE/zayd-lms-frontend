@@ -10,6 +10,7 @@ export interface User {
     username: string;
     phoneNumber: string;
     schoolCategory: string;
+    schoolName?: string;
   }
   
   export interface LoginCredentials {

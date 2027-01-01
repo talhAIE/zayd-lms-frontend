@@ -8,6 +8,9 @@ import {
 } from "@/services/stepService";
 
 const Context = createContext<StepOwner | null>(null);
+const isMawhoobTech = (schoolName?: string) =>
+  schoolName?.trim().toLowerCase() === "mawhoob tech school";
+
 export function useStepOwner() {
   const { user, isAuthenticated } = useAppSelector((s) => s.auth);
   const [storageRevision, updateStorage] = useState(0);
@@ -20,9 +23,11 @@ export function useStepOwner() {
     return () => window.removeEventListener("storage", changed);
   }, []);
   const region = (user as typeof user & { region?: string })?.region ?? "ROW";
+  const excludedSchool = isMawhoobTech(user?.schoolName);
   return useMemo(() => {
     if (
       !isAuthenticated ||
+      excludedSchool ||
       user?.role !== "student" ||
       !user.id ||
       !user.username
@@ -36,12 +41,16 @@ export function useStepOwner() {
     user?.username,
     user?.role,
     isAuthenticated,
+    excludedSchool,
     region,
     storageRevision,
   ]);
 }
 export function StepSession() {
   const owner = useStepOwner();
+  const { user, isAuthenticated } = useAppSelector((s) => s.auth);
+  if (isAuthenticated && user?.role === "student" && isMawhoobTech(user.schoolName))
+    return <Navigate to="/student/courses" replace />;
   if (!owner) return <Navigate to="/login" replace />;
   return (
     <Context.Provider key={stepOwnerKey(owner)} value={owner}>

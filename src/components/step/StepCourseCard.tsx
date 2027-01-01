@@ -58,7 +58,8 @@ function Card({
       .then((value) => {
         if (!sameStepOwner(owner, controller.signal)) return;
         const course = value.courses[0];
-        const next = course ? "available" : previewEligible ? "locked" : "hidden";
+        const showPreview = previewEligible && value.enrollmentPreviewAllowed !== false;
+        const next = course ? "available" : showPreview ? "locked" : "hidden";
         setCourse(course);
         setState(next);
         onStatusChange?.(next);
