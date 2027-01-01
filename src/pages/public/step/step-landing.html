@@ -1,0 +1,536 @@
+<!-- Adapted from the user-supplied sfh-mns-zyd.html. Scripts are mounted separately. -->
+<!-- ======= الترويسة ======= -->
+<header class="site">
+  <div class="wrap header-row">
+    <a class="logo" href="/" aria-label="العودة إلى الصفحة الرئيسية لمنصة زيد">
+      <img class="step-brand-logo" src="__STEP_LOGO__" width="45" height="56" alt="زيد — Zayd" /><span class="step-brand-wordmark"><b>واحة <bdi dir="ltr">STEP</bdi></b><span>من منصة زيد</span></span>
+    </a>
+    <nav class="main" id="mainNav" aria-label="القائمة الرئيسية">
+      <ul>
+        <li><a href="#tutor">المدرّس الذكي</a></li>
+        <li><a href="#try">جرّب أسلوب زيد</a></li>
+        <li><a href="#simulations">بنك المحاكاة</a></li>
+        <li><a href="#journey">رحلتك في زيد</a></li>
+        <li><a href="#paths">المسارات</a></li>
+        <li><a href="#stories">قصص النجاح</a></li>
+        <li><a href="#faq">الأسئلة الشائعة</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-dark header-cta" href="#dates">مواعيد الدورات</a>
+    <button class="burger" id="burger" aria-controls="mainNav" aria-label="فتح القائمة" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#20594a" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ======= البطل ======= -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-badge"><span class="dot"></span>واحة <span class="en">STEP Oasis</span> من زيد · برنامج تحضيري لطلاب الثانوي</span>
+      <h1>تفهم النص… لكن تتردد بين <span class="no">إجابتين متشابهتين</span>؟<br><span class="step-gradient-text">في واحة STEP</span> تحسمها <span class="yes">بالدليل</span>.</h1>
+      <p class="lead">تعرف القاعدة، لكنك تختار الفعل الخطأ في السؤال؟ <b>واحة STEP</b> برنامج تحضيري لطلاب المرحلة الثانوية يجمع أساسيات اللغة الإنجليزية مع أسئلة بأسلوب STEP، ويستعد بك للاختبار <b>بخطة واضحة</b>: حدّد ما هو مطلوب، ابحث عن الدليل، وافهم لماذا إجابةٌ صحيحة وأخرى ليست كذلك — مع <b>مدرّس ذكي</b> يشرح لك، و<b>بنك ضخم من اختبارات المحاكاة</b> يجهّزك للاختبار الحقيقي.</p>
+      <div class="hero-cta">
+        <a class="btn btn-dark" href="#try">جرّب التدريب</a>
+        <a class="btn btn-line" href="#dates">عرض مواعيد الدورات</a>
+      </div>
+      <ul class="hero-points">
+        <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>نتدرّب على المهارة نفسها، وعلى كيفية استخدامها أثناء الحل</li>
+        <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>مدرّس ذكي يشرح لماذا الإجابة صحيحة، ولماذا الأخرى ليست كذلك</li>
+        <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>بنك ضخم من اختبارات المحاكاة يجهّزك لأجواء الاختبار الحقيقي</li>
+      </ul>
+    </div>
+
+    <!-- نموذج تفاعلي للمدرّس الذكي -->
+    <div class="step-hero-visual">
+      <figure class="step-character step-character--hero" aria-hidden="true"><img src="__STEP_WELCOME__" width="555" height="993" alt="" fetchpriority="high" /></figure>
+    <div class="tutor-card" id="tutor-demo">
+      <div class="tutor-head">
+        <span class="tutor-avatar"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M18.5 15.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg></span>
+        <span><b>مدرّس زيد الذكي</b><span>يشرح، لا يصحّح فقط</span></span>
+        <span class="live">جرّب بنفسك</span>
+      </div>
+      <p class="q-label">سؤال من قسم القواعد <span class="en">Structure</span> — اختر إجابتك:</p>
+      <p class="q-text">By the time we arrived at the hall, the lecture <span class="blank">______</span> .</p>
+      <div class="options" id="options">
+        <button class="option" data-opt="a"><span class="letter">A</span>starts</button>
+        <button class="option" data-opt="b"><span class="letter">B</span>will start</button>
+        <button class="option" data-opt="c"><span class="letter">C</span>had already started</button>
+        <button class="option" data-opt="d"><span class="letter">D</span>start</button>
+      </div>
+      <div class="feedback" id="feedback" aria-live="polite">
+        <p class="verdict"><span class="ic" id="verdictIcon"></span><span id="verdictText"></span></p>
+        <p id="feedbackText"></p>
+        <div class="timeline" aria-hidden="true">
+          <span class="ev">المحاضرة بدأت أولًا<b>had already started</b></span>
+          <svg class="arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 6l6 6-6 6"/></svg>
+          <span class="ev">ثم وصلنا نحن<b>we arrived</b></span>
+        </div>
+        <div class="ask-chips">
+          <button class="chip" data-ask="why">لماذا لا نستخدم <span class="en">started</span> فقط؟</button>
+          <button class="chip" data-ask="example">أعطني مثالًا آخر</button>
+          <button class="chip" data-ask="retry">سؤال مشابه للتثبيت</button>
+        </div>
+        <div class="chip-answer" id="chipAnswer"></div>
+      </div>
+      <p class="tutor-note">نموذج تفاعلي مصغّر من تجربة المدرّس الذكي داخل منصة زيد</p>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= الفرق ======= -->
+__STEP_COMPARISON__
+
+<!-- ======= لمن يناسب البرنامج ======= -->
+<section id="who">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">لمن يناسب واحة STEP؟</span>
+      <h2>أيّ طالبٍ <span class="hl">أنت؟</span></h2>
+      <p>أغلب طلاب الثانوي لا تنقصهم المعلومة وحدها؛ تنقصهم طريقة استخدامها تحت ضغط السؤال. حدّد صورتك، وستعرف أين يركّز تدريبك.</p>
+    </div>
+    <div class="personas">
+      <article class="persona">
+        <p class="quote">«أتوقف عند كل كلمة، وتختلط عليّ <span class="hl">القواعد والمفردات</span>»</p>
+        <p>تقرأ الجملة فتتعثر في كلمة لا تعرفها، أو قاعدة لا تستقر في ذهنك، فيضيع معنى الجملة كلها.</p>
+        <p class="focus"><b>تركيز تدريبك</b>معنى الجملة وسياقها أولًا: كيف تفهم الفكرة دون ترجمة كل كلمة، وكيف تبني الجملة خطوة بخطوة.</p>
+      </article>
+      <article class="persona">
+        <p class="quote">«أفهم عمومًا… لكني أخطئ بين <span class="hl">خيارين متشابهين</span>»</p>
+        <p>تصل إلى إجابتين تبدوان صحيحتين، فتختار بالأحاسيس، وتكتشف بعدها أن الأخرى كانت هي الصواب.</p>
+        <p class="focus"><b>تركيز تدريبك</b>البحث عن الدليل داخل النص أو الجملة، واستبعاد المشتّتات واحدًا واحدًا حتى تبقى إجابة واحدة.</p>
+      </article>
+      <article class="persona">
+        <p class="quote">«أعرف الطريقة، لكن <span class="hl">الوقت يسرقني</span>»</p>
+        <p>تحلّ جيدًا حين لا يوجد مؤقّت، لكنك تتوقف طويلًا عند سؤال صعب فيضيع وقت أسئلة أسهل بعده.</p>
+        <p class="focus"><b>تركيز تدريبك</b>تحديد المطلوب بسرعة من أول قراءة، ومعرفة متى تتجاوز السؤال وتعود إليه لاحقًا.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======= كيف يشرح المدرّس الذكي ======= -->
+<section id="tutor">
+  <div class="wrap">
+    <div class="step-section-intro"><div class="sec-head">
+      <span class="tag">المدرّس الذكي</span>
+      <h2>كل إجابة عندنا لها <span class="hl">أربع طبقات</span> من الشرح</h2>
+      <p>لا يكتفي مدرّس زيد الذكي بإخبارك أن إجابتك صحيحة أو خاطئة، بل يمشي معك خطوة بخطوة حتى تفهم الفكرة وتقدر تطبّقها على سؤال لم تره من قبل.</p>
+    </div><figure class="step-character step-character--tutor" aria-hidden="true"><img src="__STEP_TABLET__" width="1024" height="1017" alt="" loading="lazy" decoding="async" /></figure></div>
+    <div class="layers">
+      <article class="layer">
+        <span class="step-num">01</span>
+        <h3>لماذا الصحيحة صحيحة؟</h3>
+        <p>يحدّد لك الدليل داخل السؤال نفسه: الكلمة المفتاحية، أو الجملة في النص، أو الإشارة في المقطع الصوتي.</p>
+        <p class="ex">الدليل هنا: <span class="en">By the time</span> تعني «بحلول الوقت الذي…» أي حدثان في الماضي.</p>
+      </article>
+      <article class="layer">
+        <span class="step-num">02</span>
+        <h3>لماذا كان اختيارك مغريًا؟</h3>
+        <p>أغلب الخيارات الخاطئة في <span class="en">STEP</span> مصمّمة لتخدعك. نشرح لك الفخ بدل أن نتركك تقع فيه مجددًا.</p>
+        <p class="ex">اخترت <span class="en">starts</span>؟ لأن الجملة تبدو حاضرة، لكن <span class="en">arrived</span> ماضٍ يحكم الجملة كلها.</p>
+      </article>
+      <article class="layer">
+        <span class="step-num">03</span>
+        <h3>ما القاعدة أو المهارة؟</h3>
+        <p>يربط السؤال بالمهارة التي يقيسها الاختبار فعلًا، بصياغة قصيرة تحفظها وتستدعيها بسرعة يوم الاختبار.</p>
+        <p class="ex">حدثان في الماضي؟ الأسبق يأخذ <span class="en">had + التصريف الثالث</span>.</p>
+      </article>
+      <article class="layer">
+        <span class="step-num">04</span>
+        <h3>سؤال مشابه فورًا</h3>
+        <p>الفهم لا يثبت بالقراءة فقط. يعطيك المدرّس سؤالًا جديدًا على المهارة نفسها لتتأكد أن الفكرة صارت عندك.</p>
+        <p class="ex"><span class="en">When I called, she ______ dinner.</span> جرّبها بنفس المنطق.</p>
+      </article>
+    </div>
+
+    <div class="skills">
+      <h3>مجالات التدريب في <span class="en">STEP Oasis</span></h3>
+      <p>خمسة مجالات تبني المهارة وطريقة استخدامها أثناء الحل معًا، لأن معرفة القاعدة وحدها لا تكفي إذا لم تعرف متى وكيف تطبّقها في السؤال.</p>
+      <div class="skills-grid">
+        <article class="skill">
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V9M12 20V4M19 20v-7"/></svg></span>
+          <h4>القواعد وبناء الجملة <span class="en">Grammar</span></h4>
+          <p>الفاعل والفعل، والأزمنة، والضمائر — مع تنبيه دائم: أقرب كلمة إلى الفراغ ليست دائمًا هي الفاعل.</p>
+        </article>
+        <article class="skill">
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></span>
+          <h4>المفردات في السياق <span class="en">Vocabulary</span></h4>
+          <p>لا تحتاج ترجمة كل كلمة. تتدرّب على استنتاج المعنى من سياق الجملة والكلمات المحيطة بها.</p>
+        </article>
+        <article class="skill">
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
+          <h4>فهم المقروء <span class="en">Reading</span></h4>
+          <p>الفرق بين الموضوع والفكرة الرئيسية والتفاصيل، وأسئلة «لماذا» تحتاج الجملة التي تذكر السبب نفسه.</p>
+        </article>
+        <article class="skill">
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4.5" height="7" rx="2"/><rect x="16.5" y="14" width="4.5" height="7" rx="2"/></svg></span>
+          <h4>الاستماع <span class="en">Listening</span></h4>
+          <p>الفكرة العامة أولًا، ثم التفصيلة المحددة: تاريخ، أو سبب، أو قرار، أو تغيير حدث في الحوار.</p>
+        </article>
+        <article class="skill">
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span>
+          <h4>استراتيجيات الحل والوقت <span class="en">Strategies</span></h4>
+          <p>اقرأ المطلوب أولًا، واستبعد المبالغة والمعلومة المضافة، وتجاوز السؤال الصعب لتعود إليه لاحقًا.</p>
+        </article>
+        <article class="skill">
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4z"/></svg></span>
+          <h4>مدرّس ذكي + بنك محاكاة <span class="en">Zayd Edge</span></h4>
+          <p>ميزة زيد: شرح يبيّن لماذا إجابة صحيحة وأخرى لا، وبنك ضخم من اختبارات المحاكاة يجهّزك للاختبار الحقيقي.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= مختبر أسلوب زيد ======= -->
+<section class="lab" id="try">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">جرّب أسلوب زيد</span>
+      <h2>ثلاثة أسئلة بأسلوب <span class="hl">STEP</span>… ولكل سؤال خدعته</h2>
+      <p>هكذا تتعلّم في زيد فعلًا: سؤال حقيقي الأسلوب، وتلميح تحت السؤال إن احتجته قبل الحل، ثم تغذية راجعة لا تقول «صح أو خطأ» فقط، بل تكشف لك <b>الخدعة</b> و<b>أسرع طريقة للإجابة</b> يوم الاختبار. جرّب القواعد والقراءة والاستماع. <b>ملحوظة:</b> هذه أسئلة تدريبية من إعداد البرنامج بأسلوب STEP، وليست أسئلة من الاختبار الرسمي.</p>
+    </div>
+
+    <div class="lab-tabs" role="tablist" aria-label="أنواع الأسئلة">
+      <button class="lab-tab active" data-q="grammar" role="tab" aria-selected="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V9M12 20V4M19 20v-7"/></svg>
+        قواعد <span class="en">Grammar</span>
+        <span class="done-mark"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+      </button>
+      <button class="lab-tab" data-q="reading" role="tab" aria-selected="false">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+        قراءة <span class="en">Reading</span>
+        <span class="done-mark"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+      </button>
+      <button class="lab-tab" data-q="listening" role="tab" aria-selected="false">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4.5" height="7" rx="2"/><rect x="16.5" y="14" width="4.5" height="7" rx="2"/></svg>
+        استماع <span class="en">Listening</span>
+        <span class="done-mark"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+      </button>
+    </div>
+
+    <div class="lab-card">
+      <div class="lab-q">
+        <p class="q-kind" id="labKind"></p>
+        <div id="labPassage"></div>
+        <p class="lab-question" id="labQuestion"></p>
+        <div class="lab-options" id="labOptions"></div>
+        <div class="hint-zone">
+          <button class="hint-btn" id="hintBtn" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>
+            أعطني تلميحًا قبل الحل
+          </button>
+          <div class="hint-box" id="hintBox" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="lab-side">
+        <div class="lab-score">
+          <span class="dots" id="labDots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="labScoreText">أجبت عن 0 من 3 أسئلة</span>
+        </div>
+        <div class="lab-feedback" id="labFeedback" aria-live="polite"></div>
+        <button class="btn btn-dark lab-next" id="labNext"></button>
+      </div>
+    </div>
+
+    <div class="lab-finish" id="labFinish" aria-live="polite">
+      <div>
+        <h3 id="labFinishTitle"></h3>
+        <p id="labFinishText"></p>
+      </div>
+      <a class="btn btn-dark" href="#simulations">أكمل في بنك المحاكاة</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======= بنك المحاكاة ======= -->
+<section class="sims" id="simulations">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">بنك اختبارات المحاكاة</span>
+      <h2>تدرّب كما ستختبر… <span class="hl">حتى لا يفاجئك شيء</span></h2>
+      <p>بنك ضخم من اختبارات المحاكاة يعتمد عليه طلابنا في الاستعداد: نماذج كاملة تحاكي الاختبار الحقيقي في أقسامه وتوقيته وضغطه، وتدريبات مركّزة لكل قسم على حدة. الهدف بسيط: أن يكون يوم الاختبار مجرد محاكاة أخرى تعرفها جيدًا.</p>
+    </div>
+
+    <div class="sim-grid">
+      <div>
+        <div class="sim-modes" role="tablist" aria-label="أنماط المحاكاة">
+          <button class="sim-mode active" data-mode="full" role="tab" aria-selected="true">
+            <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span>
+            <span><b>محاكاة كاملة</b><span>اختبار كامل بأقسامه الأربعة وتوقيت حقيقي، كما في يوم الاختبار تمامًا.</span></span>
+          </button>
+          <button class="sim-mode" data-mode="section" role="tab" aria-selected="false">
+            <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>
+            <span><b>تدريب قسم واحد</b><span>ركّز على قسم بعينه — قراءة أو استماع أو قواعد — بجلسات قصيرة مركّزة.</span></span>
+          </button>
+          <button class="sim-mode" data-mode="errors" role="tab" aria-selected="false">
+            <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5"/><path d="M3.5 3.5v5h5"/></svg></span>
+            <span><b>مراجعة أخطائك</b><span>أسئلة أخطأت فيها من قبل تعود إليك بصيغ جديدة حتى تتقنها.</span></span>
+          </button>
+        </div>
+        <div class="sim-detail" id="simDetail" aria-live="polite"></div>
+      </div>
+
+      <div class="report" aria-label="نموذج تقرير جاهزية بعد المحاكاة">
+        <div class="report-head"><b>تقرير جاهزيتك</b><span>نموذج تقرير</span></div>
+        <p>بعد كل محاكاة، لا تحصل على درجة فقط، بل على خريطة واضحة: أين أنت قوي، وأين يضيع وقتك ودرجاتك.</p>
+        <div class="ready-row">
+          <div class="lbl"><span>فهم المقروء <span class="en">Reading</span></span><b>82%</b></div>
+          <div class="bar"><i style="width:82%"></i></div>
+        </div>
+        <div class="ready-row">
+          <div class="lbl"><span>القواعد <span class="en">Structure</span></span><b>74%</b></div>
+          <div class="bar"><i style="width:74%"></i></div>
+        </div>
+        <div class="ready-row">
+          <div class="lbl"><span>الاستماع <span class="en">Listening</span></span><b>58%</b></div>
+          <div class="bar"><i class="low" style="width:58%"></i></div>
+        </div>
+        <div class="ready-row">
+          <div class="lbl"><span>التحليل الكتابي <span class="en">Compositional Analysis</span></span><b>69%</b></div>
+          <div class="bar"><i style="width:69%"></i></div>
+        </div>
+        <div class="report-tip">
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4z"/></svg></span>
+          <p><b>توجيه المدرّس الذكي:</b> الاستماع هو أسرع طريق لرفع درجتك الآن. خصّصنا لك ثلاث جلسات استماع مركّزة هذا الأسبوع، ثم محاكاة كاملة لقياس الفرق.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sim-feats">
+      <div class="sim-feat"><b>أجواء الاختبار الحقيقي</b><p>توقيت صارم، تنقّل بين الأقسام، وضغط وقت يشبه يوم الاختبار — لتعتاد عليه قبل أن يهمّ فعلًا.</p></div>
+      <div class="sim-feat"><b>شرح بعد كل محاكاة</b><p>كل سؤال في البنك له شرح من المدرّس الذكي، فلا تنتهي المحاكاة بدرجة، بل تبدأ منها خطة تحسين.</p></div>
+      <div class="sim-feat"><b>جاهزية تُقاس بالأرقام</b><p>تتبّع تطوّر كل قسم عبر محاكياتك المتتالية، واعرف متى تصبح جاهزًا فعلًا لحجز اختبارك.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= رحلة زيد ======= -->
+<section class="journey" id="journey">
+  <div class="wrap">
+    <div class="step-section-intro"><div class="sec-head">
+      <span class="tag">كيف يعمل التدريب؟</span>
+      <h2>افهم، جرّب، راجع… <span class="hl">ثم حاكِ الاختبار</span></h2>
+      <p>مشاهدة الشرح وحدها لا تكفي. في واحة STEP كل مهارة تمرّ بالدورة نفسها حتى تثبت، ثم تُختبر في محاكاة كاملة.</p>
+    </div><figure class="step-character step-character--journey" aria-hidden="true"><img src="__STEP_GUIDE__" width="803" height="686" alt="" loading="lazy" decoding="async" /></figure></div>
+    <div class="stairs">
+      <article class="stair s1">
+        <span class="n">الخطوة 01</span>
+        <h3>افهم الطريقة بمثال محلول</h3>
+        <p>نحلّ مثالًا أمامك خطوة بخطوة: ما المطلوب؟ أين الدليل؟ ولماذا نستبعد كل خيار آخر؟</p>
+      </article>
+      <article class="stair s2">
+        <span class="n">الخطوة 02</span>
+        <h3>جرّب بنفسك أولًا</h3>
+        <p>تحلّ السؤال بنفسك قبل أن ترى الإجابة، لأن المحاولة الصادقة هي ما يكشف نقطة ترددك الحقيقية.</p>
+      </article>
+      <article class="stair s3">
+        <span class="n">الخطوة 03</span>
+        <h3>راجع لماذا أخطأت</h3>
+        <p>هل أخطأت في فهم المطلوب، أم في القاعدة، أم اخترت خيارًا لا يدعمه دليل؟ ثم تعيد تدريب المهارة نفسها.</p>
+      </article>
+      <article class="stair s4">
+        <span class="n">الخطوة 04</span>
+        <h3>حاكِ الاختبار الحقيقي</h3>
+        <p>محاكاة كاملة من بنك المحاكاة بتوقيت حقيقي، وتقرير جاهزية يوجّه خطوتك التالية… حتى يصبح الاختبار الحقيقي خطوة تعرفها.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======= المسارات ======= -->
+<section id="paths">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="tag">مسارات زيد</span>
+      <h2>اختر مسارك حسب <span class="hl">موعد اختبارك</span></h2>
+      <p>كل المسارات تجمع ركيزتي زيد: مدرّس ذكي يشرح، وبنك محاكاة يجهّز. الفرق فقط في الإيقاع والتركيز.</p>
+    </div>
+    <div class="paths-grid">
+      <article class="path">
+        <span class="when">عندك وقت كافٍ</span>
+        <h3>مسار الانطلاقة</h3>
+        <p>تأسيس هادئ من مستواك الحالي، لبناء لغة قوية قبل الدخول في ضغط المحاكيات.</p>
+        <ul>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>دروس تأسيس في القواعد والمفردات</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>شرح المدرّس الذكي لكل تدريب</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>تدريبات قسمية من بنك المحاكاة</li>
+        </ul>
+        <a class="btn btn-line" href="#planner">هل يناسبني؟</a>
+      </article>
+      <article class="path featured">
+        <span class="when">اختبارك قريب</span>
+        <h3>المسار المكثّف</h3>
+        <p>تركيز كامل على رفع درجتك في الوقت المتاح: محاكيات متتالية وشرح فوري لكل خطأ.</p>
+        <ul>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>محاكيات كاملة بتوقيت حقيقي</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>تقرير جاهزية وخطة بعد كل محاكاة</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>مراجعة أخطاء مركّزة حتى الإتقان</li>
+        </ul>
+        <a class="btn btn-lime" href="#planner">هل يناسبني؟</a>
+      </article>
+      <article class="path">
+        <span class="when">مستواك متقدم</span>
+        <h3>مسار الجاهزية</h3>
+        <p>لغتك جيدة وتحتاج صقلًا: محاكيات بمستوى الاختبار الحقيقي لرفع درجتك إلى سقفها.</p>
+        <ul>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>محاكيات متقدمة بأصعب الأسئلة</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>تحليل دقيق لفخاخ الخيارات</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>تدريب على إدارة الوقت والسرعة</li>
+        </ul>
+        <a class="btn btn-line" href="#planner">هل يناسبني؟</a>
+      </article>
+    </div>
+
+    <div class="planner" id="planner">
+      <div>
+        <h3>ما المسار الأنسب لك؟</h3>
+        <p class="intro">أجب عن سؤالين، وسنقترح عليك نقطة البداية المناسبة في زيد.</p>
+        <p class="group-label">متى اختبارك؟</p>
+        <div class="pills" data-group="when">
+          <button class="pill" data-val="soon">خلال شهر</button>
+          <button class="pill active" data-val="mid">من شهر إلى ثلاثة</button>
+          <button class="pill" data-val="later">أكثر من ثلاثة أشهر</button>
+        </div>
+        <p class="group-label">كيف تقيّم مستواك في الإنجليزية؟</p>
+        <div class="pills" data-group="level">
+          <button class="pill" data-val="beginner">مبتدئ</button>
+          <button class="pill active" data-val="intermediate">متوسط</button>
+          <button class="pill" data-val="advanced">متقدم</button>
+        </div>
+      </div>
+      <div class="plan-result" aria-live="polite">
+        <p class="lbl">اقتراح زيد لك</p>
+        <h4 id="planTitle"></h4>
+        <p id="planText"></p>
+        <ul id="planList"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= مواعيد الدورات ======= -->
+<section class="dates" id="dates">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">مواعيد الدورات</span>
+      <h2>دورتان قادمتان… <span class="hl">اختر موعدك</span></h2>
+      <p>كل دورة من دورات واحة STEP تمتد أربعة أسابيع من التدريب المركّز على المهارة وطريقة الحل، مع شرح المدرّس الذكي ومحاكيات بنك زيد.</p>
+    </div>
+    <div class="dates-grid">
+      <article class="date-card featured">
+        <div class="date-badge"><b>24</b><span>يناير</span></div>
+        <div>
+          <h3>الدورة الأولى</h3>
+          <p class="range">24 يناير – 18 فبراير · 4 أسابيع</p>
+          <p>ابدأ مبكرًا وابنِ الأساس بهدوء: قواعد ومفردات وقراءة واستماع واستراتيجيات حل، خطوة بخطوة.</p>
+        </div>
+      </article>
+      <article class="date-card">
+        <div class="date-badge"><b>21</b><span>مارس</span></div>
+        <div>
+          <h3>الدورة الثانية</h3>
+          <p class="range">21 مارس – 15 أبريل · 4 أسابيع</p>
+          <p>موعد ثانٍ لمن يناسبه البدء لاحقًا، بالخطة نفسها: افهم الطريقة، جرّب بنفسك، راجع أخطاءك، وحاكِ الاختبار.</p>
+        </div>
+      </article>
+    </div>
+    <p class="dates-note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01" stroke-width="2.8"/></svg>
+      <span>تنبيه مهم: التسجيل في دورة واحة STEP يجهّزك للاختبار، لكنه لا يحجز لك مقعدًا في اختبار STEP الرسمي؛ حجز الاختبار الرسمي خطوة منفصلة تتم عبر الجهة المنظّمة.</span>
+    </p>
+    <div class="dates-cta">
+      <a class="btn btn-lime" href="#try">جرّب التدريب أولًا</a>
+      <a class="btn btn-line" href="#faq">عندي سؤال قبل التسجيل</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======= قصص النجاح ======= -->
+<section class="stories" id="stories">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">قصص نجاح</span>
+      <h2>درجات لم تصعد بالصدفة… <span class="hl">بل خطوة بخطوة</span></h2>
+      <p>كل قصة نجاح في زيد تبدأ من النقطة نفسها: محاكاة تشخيصية تكشف الحقيقة، ومدرّس ذكي يشرح كل خطأ، وبنك محاكاة يحوّل الفهم إلى درجة. اختر قصة واقرأ كيف صعدت الدرجة.</p>
+      <span class="note-pill">القصص والدرجات التالية أمثلة توضيحية، تُستبدل بقصص طلاب زيد الحقيقية ودرجاتهم الموثقة</span>
+    </div>
+
+    <div class="story-tabs" role="tablist" aria-label="اختر قصة نجاح">
+      <button class="story-tab active" data-story="sara" role="tab" aria-selected="true"><span class="ava">س</span>سارة<span class="jump">68 ← 92</span></button>
+      <button class="story-tab" data-story="mohammed" role="tab" aria-selected="false"><span class="ava">م</span>محمد<span class="jump">61 ← 85</span></button>
+      <button class="story-tab" data-story="noura" role="tab" aria-selected="false"><span class="ava">ن</span>نورة<span class="jump">74 ← 94</span></button>
+    </div>
+
+    <div class="story-card" aria-live="polite">
+      <div>
+        <p class="story-quote" id="storyQuote"></p>
+        <div class="story-meta" id="storyMeta"></div>
+        <ul class="story-changed" id="storyChanged"></ul>
+      </div>
+      <div class="story-chart" aria-label="صعود الدرجة من التشخيص إلى الاختبار الحقيقي">
+        <h3 id="storyChartTitle"></h3>
+        <p>من أول محاكاة تشخيصية… إلى يوم الاختبار الحقيقي</p>
+        <div class="score-stairs" id="scoreStairs"></div>
+        <div class="score-labels">
+          <span>المحاكاة التشخيصية</span>
+          <span>محاكاة بعد أسبوعين</span>
+          <span>محاكاة قبل الاختبار</span>
+          <span class="final">الاختبار الحقيقي</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-cta">
+      <div>
+        <h3>قصتك القادمة تبدأ من درجتك اليوم</h3>
+        <p>لا تحتاج أن تكون جاهزًا لتبدأ؛ تحتاج فقط أن تعرف أين تقف. ابدأ بمحاكاة تشخيصية، ودع المدرّس الذكي يرسم لك أول خطوة.</p>
+      </div>
+      <a class="btn btn-lime" href="#planner">ابدأ قصتك في زيد</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======= الأسئلة الشائعة ======= -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="tag">عندك سؤال؟</span>
+      <h2>الأسئلة <span class="hl">الشائعة</span></h2>
+    </div>
+    <div class="faq-wrap">
+      <article class="faq-item step-faq-item"><h3 class="step-faq-question-heading"><button type="button" class="step-faq-question" id="step-faq-1-question" aria-expanded="false" aria-controls="step-faq-1-answer"><span>مستواي ضعيف في الإنجليزية، من أين أبدأ؟</span><svg class="step-faq-chevron" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 10 4 4 4-4"/></svg></button></h3><div class="step-faq-answer-collapse" id="step-faq-1-answer" role="region" aria-labelledby="step-faq-1-question" aria-hidden="true" data-open="false"><div class="step-faq-answer-inner"><p class="step-faq-answer">ابدأ من القواعد والجمل القصيرة: الفاعل والفعل وبناء الجملة، مع مفردات في سياقها. البرنامج تحضيري مصمم لطلاب الثانوي، فيبني الأساس أولًا ثم ينتقل بك تدريجيًا إلى أسئلة بأسلوب STEP ومحاكيات كاملة.</p></div></div></article>
+      <article class="faq-item step-faq-item"><h3 class="step-faq-question-heading"><button type="button" class="step-faq-question" id="step-faq-2-question" aria-expanded="false" aria-controls="step-faq-2-answer"><span>مستواي جيد، فما الذي سيضيفه لي البرنامج؟</span><svg class="step-faq-chevron" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 10 4 4 4-4"/></svg></button></h3><div class="step-faq-answer-collapse" id="step-faq-2-answer" role="region" aria-labelledby="step-faq-2-question" aria-hidden="true" data-open="false"><div class="step-faq-answer-inner"><p class="step-faq-answer">تركيزك سيكون على نقاط التردد: الخياران المتشابهان، والفخاخ المتكررة، وإدارة الوقت. تتدرّب بمجموعات موقوتة من بنك المحاكاة، ويشرح لك المدرّس الذكي لماذا إجابة صحيحة وأخرى ليست كذلك، حتى تحسم بسرعة وبدليل.</p></div></div></article>
+      <article class="faq-item step-faq-item"><h3 class="step-faq-question-heading"><button type="button" class="step-faq-question" id="step-faq-3-question" aria-expanded="false" aria-controls="step-faq-3-answer"><span>هل يجب أن أترجم كل كلمة في النص؟</span><svg class="step-faq-chevron" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 10 4 4 4-4"/></svg></button></h3><div class="step-faq-answer-collapse" id="step-faq-3-answer" role="region" aria-labelledby="step-faq-3-question" aria-hidden="true" data-open="false"><div class="step-faq-answer-inner"><p class="step-faq-answer">لا. ترجمة كل كلمة تبطئك وتضيّع الفكرة. في واحة STEP تتدرّب على فهم معنى الجملة وسياقها، واستنتاج معنى الكلمة الجديدة من الكلمات المحيطة بها، والبحث عن الدليل الذي يحتاجه السؤال فقط.</p></div></div></article>
+      <article class="faq-item step-faq-item"><h3 class="step-faq-question-heading"><button type="button" class="step-faq-question" id="step-faq-4-question" aria-expanded="false" aria-controls="step-faq-4-answer"><span>هل تكفي مشاهدة الشرح لأتحسّن؟</span><svg class="step-faq-chevron" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 10 4 4 4-4"/></svg></button></h3><div class="step-faq-answer-collapse" id="step-faq-4-answer" role="region" aria-labelledby="step-faq-4-question" aria-hidden="true" data-open="false"><div class="step-faq-answer-inner"><p class="step-faq-answer">لا، المشاهدة وحدها لا تكفي. طريقتنا: افهم الطريقة بمثال محلول، ثم حلّ بنفسك قبل كشف الإجابة، ثم راجع لماذا أخطأت — في المطلوب أم القاعدة أم خيار بلا دليل — وأعد تدريب المهارة نفسها حتى تثبت.</p></div></div></article>
+      <article class="faq-item step-faq-item"><h3 class="step-faq-question-heading"><button type="button" class="step-faq-question" id="step-faq-5-question" aria-expanded="false" aria-controls="step-faq-5-answer"><span>هل التسجيل في الدورة يحجز لي اختبار STEP الرسمي؟</span><svg class="step-faq-chevron" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 10 4 4 4-4"/></svg></button></h3><div class="step-faq-answer-collapse" id="step-faq-5-answer" role="region" aria-labelledby="step-faq-5-question" aria-hidden="true" data-open="false"><div class="step-faq-answer-inner"><p class="step-faq-answer">لا. التسجيل في دورة واحة STEP يجهّزك للاختبار بالتدريب والمحاكاة، أما حجز مقعدك في اختبار STEP الرسمي فهو خطوة منفصلة تتم عبر الجهة المنظّمة للاختبار.</p></div></div></article>
+      <article class="faq-item step-faq-item"><h3 class="step-faq-question-heading"><button type="button" class="step-faq-question" id="step-faq-6-question" aria-expanded="false" aria-controls="step-faq-6-answer"><span>ما الفرق بين مدرّس زيد الذكي والتصحيح العادي؟ وكيف يجهّزني بنك المحاكاة؟</span><svg class="step-faq-chevron" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 10 4 4 4-4"/></svg></button></h3><div class="step-faq-answer-collapse" id="step-faq-6-answer" role="region" aria-labelledby="step-faq-6-question" aria-hidden="true" data-open="false"><div class="step-faq-answer-inner"><p class="step-faq-answer">التصحيح العادي يقول «صح أو خطأ» فقط. مدرّس زيد الذكي يشرح لماذا الإجابة صحيحة، ولماذا كان اختيارك مغريًا لكنه خاطئ، وأين الدليل. وبنك المحاكاة الضخم يدرّبك بمحاكيات كاملة بتوقيت حقيقي وتقرير جاهزية لكل قسم، حتى يكون الاختبار الحقيقي تجربة تعرفها.</p></div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ======= دعوة أخيرة ======= -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta step-branded-cta">
+      <figure class="step-character step-character--closing" aria-hidden="true"><img src="__STEP_CELEBRATE__" width="1024" height="1017" alt="" loading="lazy" decoding="async" /></figure>
+      <div class="step-cta-copy"><h2>ابدأ بسؤال واحد… واعرف خطوتك التالية</h2>
+      <p>جرّب تدريب واحة STEP الآن، واكتشف أين تتردد فعلًا: في المطلوب، أم القاعدة، أم بين خيارين متشابهين؟ ثم اختر موعد دورتك وابدأ بخطة واضحة.</p>
+      <div class="row">
+        <a class="btn btn-lime" href="#try">جرّب التدريب</a>
+        <a class="btn btn-line" href="#dates">عرض مواعيد الدورات</a>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ======= التذييل ======= -->
+__STEP_FOOTER__

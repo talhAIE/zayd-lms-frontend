@@ -1,4 +1,5 @@
 import Navbar from "./navbar";
+import MainStepSpotlight from "./MainStepSpotlight";
 import { useRef } from "react";
 import { useLandingMotion } from "./useLandingMotion";
 import HeroSection from "./hero-section";
@@ -51,6 +52,7 @@ export default function Main() {
 
         {/* Section 8: Impact & 10x Speaking Stats */}
         <ImpactStatsSection />
+        <MainStepSpotlight />
 
         {/* Section 9: Pricing Tiers & 50% Limited Time Offer */}
         <PricingSection />

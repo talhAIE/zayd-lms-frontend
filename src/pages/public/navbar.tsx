@@ -3,6 +3,15 @@ import { Menu, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import navLogoPng from "@/assets/landing-page/logo.png";
 import "./navbar.css";
+import "./step-landing-entry.css";
+import "./navbar-reference.css";
+
+function StepNavButton({ onClick }: { onClick?: () => void }) {
+  return <Link to="/step" className="landing-nav__step-reference" onClick={onClick} aria-label="اكتشف واحة STEP">
+    <svg className="landing-nav__sparkle" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 6.2L20.5 10l-6.4 1.8L12 18l-2.1-6.2L3.5 10l6.4-1.8L12 2zm7 13l1 2.8 2.8 1-2.8 1-1 2.8-1-2.8-2.8-1 2.8-1 1-2.8z" /></svg>
+    <span>واحة <bdi dir="ltr" lang="en">STEP</bdi></span><span className="landing-nav__new-tag">جديد</span>
+  </Link>;
+}
 
 const navItems = [
   { name: "الرئيسية", href: "#home" },
@@ -37,7 +46,7 @@ export default function Navbar() {
       window.scrollTo({ top: 0, behavior });
     } else if (target) {
       window.scrollTo({
-        top: target.getBoundingClientRect().top + window.scrollY - 86,
+        top: target.getBoundingClientRect().top + window.scrollY - (document.querySelector(".landing-nav")?.getBoundingClientRect().height ?? 70) - 16,
         behavior,
       });
     }
@@ -57,7 +66,7 @@ export default function Navbar() {
           <img src={navLogoPng} alt="زيد — الرئيسية" className="h-[56px] w-[45px] object-contain" />
         </a>
 
-        <nav aria-label="التنقل الرئيسي" className="hidden items-center gap-6 min-[820px]:flex">
+        <nav aria-label="التنقل الرئيسي" className="landing-nav__desktop hidden items-center gap-5 min-[1120px]:flex">
           {navItems.map((item) => (
             <a
               key={item.href}
@@ -79,6 +88,7 @@ export default function Navbar() {
         </nav>
 
         <div className="landing-nav__actions flex items-center gap-1">
+          <div className="landing-nav__step-action"><StepNavButton /></div>
           <a
             href="#pricing"
             onClick={(event) => {
@@ -93,7 +103,7 @@ export default function Navbar() {
             to="/login"
             className={`landing-nav__action inline-flex h-[30px] min-w-[96px] items-center justify-center rounded-full bg-[#5999ED] px-5 text-[12px] font-bold text-white transition-colors hover:bg-[#4085DD] ${focusStyle}`}
           >
-            جرب زيـــد
+            جرب زيد
           </Link>
           <button
             type="button"
@@ -101,7 +111,7 @@ export default function Navbar() {
             aria-label={mobileMenuOpen ? "إغلاق القائمة" : "فتح القائمة"}
             aria-expanded={mobileMenuOpen}
             aria-controls="landing-mobile-navigation"
-            className={`landing-nav__toggle mr-2 flex h-9 w-9 items-center justify-center rounded-full text-[#414141] hover:bg-[#DFEAFC] min-[820px]:hidden ${focusStyle}`}
+            className={`landing-nav__toggle mr-2 flex h-9 w-9 items-center justify-center rounded-full text-[#414141] hover:bg-[#DFEAFC] min-[1120px]:hidden ${focusStyle}`}
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -112,8 +122,9 @@ export default function Navbar() {
         <nav
           id="landing-mobile-navigation"
           aria-label="التنقل على الهاتف"
-          className="landing-nav__mobile absolute inset-x-0 top-full flex flex-col gap-1 border-t border-[#DFEAFC] bg-[#EFF5FF] px-6 py-4 shadow-sm min-[820px]:hidden"
+          className="landing-nav__mobile absolute inset-x-0 top-full flex flex-col gap-1 border-t border-[#DFEAFC] bg-[#EFF5FF] px-6 py-4 shadow-sm min-[1120px]:hidden"
         >
+          <StepNavButton onClick={() => setMobileMenuOpen(false)} />
           {navItems.map((item) => (
             <a
               key={item.href}

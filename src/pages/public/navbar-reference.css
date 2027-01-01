@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* Main header dimensions and STEP glow button from the supplied zayd_step (1).html. */
+.public-landing .landing-nav { background: rgb(255 255 255 / 92%); backdrop-filter: blur(14px); border-bottom: 1px solid rgb(15 23 42 / 8%); font-family: "Alexandria", system-ui, sans-serif; line-height: 1.65; animation: none; }
+.landing-nav .landing-nav__shell { max-width: 1160px; height: auto; min-height: 68px; padding: 12px 20px; gap: 16px; }
+.landing-nav .landing-nav__shell > a img { display: block; height: 44px; width: auto; transition: transform 200ms ease; }
+.landing-nav .landing-nav__shell > a:hover img { transform: scale(1.04); }
+.landing-nav .landing-nav__desktop { display: flex; align-items: center; gap: 20px; }
+.landing-nav .landing-nav__link { padding: 0; color: #475569; font-size: 14px; font-weight: 600; line-height: 1.65; transition: color 200ms ease; white-space: nowrap; }
+.landing-nav .landing-nav__link:hover, .landing-nav .landing-nav__link[aria-current="location"] { color: #1d63ed; font-weight: 600; translate: none; }
+.landing-nav .landing-nav__link::after { inset-inline: 0; bottom: -6px; height: 2.5px; background: linear-gradient(90deg, #1d63ed, #2dd4bf); }
+.landing-nav .landing-nav__link:hover:not([aria-current="location"])::after { scale: 0 1; }
+.landing-nav .landing-nav__actions { gap: 10px; }
+.landing-nav .landing-nav__action { height: auto; min-width: 0; padding: 9px 18px; font-size: 13.5px; font-weight: 700; line-height: 1.65; background: #0f766e; }
+.landing-nav .landing-nav__action[href="/login"] { padding: 9px 20px; background: linear-gradient(135deg, #1d63ed, #2563eb); box-shadow: 0 6px 18px #1d63ed47; }
+.landing-nav .landing-nav__action:hover { opacity: .94; translate: 0 -1px; background: #0f766e; }
+.landing-nav .landing-nav__action[href="/login"]:hover { background: linear-gradient(135deg, #1d63ed, #2563eb); box-shadow: 0 10px 24px #1d63ed5c; }
+.landing-nav .landing-nav__step-reference {
+  position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px;
+  border-radius: 999px; font-family: inherit; font-size: 13.5px; font-weight: 700; line-height: 1.65;
+  border: 1.5px solid rgb(16 185 129 / 38%); background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+  color: #065f46; overflow: hidden; white-space: nowrap; text-decoration: none;
+  transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+  animation: mainStepSoftGlow 2.8s ease-in-out infinite;
+}
+.landing-nav .landing-nav__step-reference:hover { transform: translateY(-2px); border-color: #10b981; }
+.landing-nav .landing-nav__step-reference::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 25%, #ffffffd9 50%, transparent 75%); transform: translateX(140%); animation: mainStepShimmer 3.4s ease-in-out infinite; pointer-events: none; }
+.landing-nav .landing-nav__step-reference bdi { font-family: Inter, system-ui, sans-serif; }
+.landing-nav .landing-nav__sparkle { width: 16px; height: 16px; flex-shrink: 0; animation: mainStepTwinkle 2.2s ease-in-out infinite; }
+.landing-nav .landing-nav__new-tag { font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: #10b981; color: #fff; letter-spacing: .02em; }
+.landing-nav .landing-nav__step-reference:focus-visible { outline: 2px solid #14735e; outline-offset: 4px; }
+@keyframes mainStepSoftGlow { 0%,100% { box-shadow: 0 0 0 0 #10b98161, 0 4px 14px #10b98133; } 50% { box-shadow: 0 0 0 6px #10b98100, 0 6px 20px #10b98159; } }
+@keyframes mainStepShimmer { 0%,55% { transform: translateX(140%); } 100% { transform: translateX(-140%); } }
+@keyframes mainStepTwinkle { 0%,100% { transform: scale(1) rotate(0); opacity: 1; } 50% { transform: scale(1.22) rotate(18deg); opacity: .78; } }
+@media (min-width: 961px) { .landing-nav .landing-nav__toggle, .landing-nav .landing-nav__mobile { display: none; } }
+@media (max-width: 960px) { .landing-nav .landing-nav__desktop { display: none; } .landing-nav .landing-nav__toggle { display: flex; } }
+@media (max-width: 599px) {
+  .landing-nav .landing-nav__step-action { display: none; }
+  .landing-nav .landing-nav__shell { padding-inline: 16px; gap: 12px; }
+  .landing-nav .landing-nav__actions { gap: 6px; }
+  .landing-nav .landing-nav__action, .landing-nav .landing-nav__action[href="/login"] { padding: 9px 12px; font-size: 12px; }
+  .landing-nav .landing-nav__mobile { background: #fff; }
+  .landing-nav .landing-nav__mobile .landing-nav__step-reference { align-self: flex-start; font-size: 13.5px; margin-bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-nav .landing-nav__step-reference, .landing-nav .landing-nav__step-reference::after, .landing-nav .landing-nav__sparkle { animation: none; }
+  .landing-nav .landing-nav__step-reference, .landing-nav .landing-nav__action, .landing-nav .landing-nav__shell > a img { transition: none; transform: none; translate: none; }
+}
